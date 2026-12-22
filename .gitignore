@@ -1,6 +1,8 @@
 # 資料：約 2.3 GB，用 pipeline/s1_etl.py 重新下載（見 README）
 /data/
 /raw/M06A/
+# 字型原檔 51 MB，來源寫在 web-next/build_fonts.py；網頁用的子集在 web-next/fonts/
+/raw/fonts/
 # 環境與產生物
 .venv/
 node_modules/

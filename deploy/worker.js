@@ -1,8 +1,8 @@
-// freeway.tun9i.com：http 轉 https、/api/plan 把一句話交給 Claude 拆成行程需求，其餘交給靜態檔。
+// freeway.tun9i.com：http 轉 https、/api/trip 把一句話交給 Claude 拆成行程需求，其餘交給靜態檔。
 // wrangler dev 只跑 http，而且會把 request.url 改寫成正式網域，所以本機預覽要加
 // --var LOCAL_DEV:1 關掉轉址（npm run preview 已經帶了）。
 import Anthropic from '@anthropic-ai/sdk';
-import { parseTrip } from './ai.js';
+import { parseAnyTrip } from './ai-trip.js';
 
 const MAX_CHARS = 200;
 
@@ -13,7 +13,7 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === '/api/plan') return planApi(request, env);
+    if (url.pathname === '/api/trip') return tripApi(request, env);
     return env.ASSETS.fetch(request);
   },
 };
@@ -24,7 +24,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 
 // 回 { need } 或 { error }；error 是 off（沒設金鑰）、busy（次數到了）、bad（句子不合格）、ai（Claude 沒回好）。
 // 不論哪種錯，網頁都會改用關鍵字比對，所以這裡不重試。句子不記錄。
-async function planApi(request, env) {
+async function tripApi(request, env) {
   if (request.method !== 'POST') return json({ error: 'bad' }, 405);
   // 只收這個網站自己送來的 JSON（別的網站的網頁送不了 application/json 又沒有 CORS）
   if (!(request.headers.get('content-type') || '').startsWith('application/json')) return json({ error: 'bad' }, 415);
@@ -38,10 +38,10 @@ async function planApi(request, env) {
   try { ({ text } = await request.json()); } catch { return json({ error: 'bad' }, 400); }
   if (typeof text !== 'string' || !text.trim() || text.length > MAX_CHARS) return json({ error: 'bad' }, 400);
 
-  // 本機預覽（LOCAL_DEV）多回 token 用量和錯誤原因，給 deploy/tools/try-ai.mjs 算花費；正式站不回
+  // 本機預覽（LOCAL_DEV）多回 token 用量和錯誤原因，給 deploy/tools/try-trip.mjs 算花費；正式站不回
   const dev = env.LOCAL_DEV === '1';
   try {
-    const { need, usage, stop } = await parseTrip(env.ANTHROPIC_API_KEY, text.trim());
+    const { need, usage, stop } = await parseAnyTrip(env.ANTHROPIC_API_KEY, text.trim());
     const extra = dev ? { usage, stop } : {};
     return need ? json({ need, ...extra }) : json({ error: 'ai', ...extra }, 502);
   } catch (e) {
