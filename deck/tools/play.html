@@ -6,7 +6,9 @@
 <title>連假返鄉幾點出門最不塞</title>
 <style>
   html, body { margin: 0; height: 100%; background: #eceeea; overflow: hidden; }
-  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #eceeea; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #eceeea; overflow: hidden; }
+  html.push, html.push body, html.push #stage { background: #ffffff; }
+  #prev { visibility: hidden; z-index: 1; }
   #stage img, #stage video { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
   #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34%; overflow: auto; padding: 16px 28px 20px; background: rgba(20, 18, 16, 0.92); color: #f3ede2; font: 20px/1.6 "PingFang TC", sans-serif; display: none; }
   #notes b { color: #f4a614; font-weight: 600; margin-right: 10px; }
@@ -17,7 +19,7 @@
 <script src="notes.js"></script>
 </head>
 <body>
-<div id="stage"><img id="still" alt=""><video id="vid" muted playsinline preload="auto"></video></div>
+<div id="stage"><img id="still" alt=""><img id="prev" alt=""><video id="vid" muted playsinline preload="auto"></video></div>
 <video id="pre" muted preload="auto" style="display:none"></video>
 <div id="notes"></div>
 <div id="jump"></div>
@@ -27,7 +29,7 @@
   const N = NOTES.length;   // 頁數以講稿為準：tools/notes.mjs 會同時產生 notes.js 和這個播放頁
   if (!N) { document.body.innerHTML = '<p style="font:24px sans-serif;padding:40px">找不到 notes.js：先在 deck/ 跑 node tools/notes.mjs</p>'; throw new Error('notes.js missing'); }
   const pad = (i) => String(i + 1).padStart(2, '0');
-  const stage = document.getElementById('stage'), still = document.getElementById('still'), vid = document.getElementById('vid'), pre = document.getElementById('pre');
+  const stage = document.getElementById('stage'), still = document.getElementById('still'), prev = document.getElementById('prev'), vid = document.getElementById('vid'), pre = document.getElementById('pre');
   const notesEl = document.getElementById('notes'), jumpEl = document.getElementById('jump');
   let i = 0, playing = false, typed = '';
 
@@ -38,11 +40,29 @@
   function showNotes() { notesEl.innerHTML = `<b>${i + 1} / ${N}</b>${NOTES[i] || ''}`; }
   function settle() { playing = false; vid.style.visibility = 'hidden'; vid.pause(); }
 
+  // 5 分鐘版（notes.js 設 PUSH）沒有逐頁動畫：每頁底部是同一條路，換頁整頁往左推，路就接起來
+  const PUSH = !!window.PUSH, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.toggle('push', PUSH);
+  async function push(d) {
+    const at = still.src;
+    await still.decode().catch(() => {});
+    if (still.src !== at) return;   // 等圖的時候又換頁了，交給後來那一次
+    const o = { duration: 650, easing: 'cubic-bezier(.45, .05, .2, 1)' }, W = 1919;   // 比頁寬少 1px：兩頁重疊一點，中間才不會露出白縫
+    prev.animate([{ transform: 'none' }, { transform: `translateX(${-d * W}px)` }], o).onfinish = () => { prev.style.visibility = 'hidden'; };
+    still.animate([{ transform: `translateX(${d * W}px)` }, { transform: 'none' }], o);
+  }
+
   function go(k, animate) {
+    const was = i, old = still.src;
     i = Math.max(0, Math.min(N - 1, k));
     history.replaceState(null, '', '#' + (i + 1));
+    [prev, still].forEach((e) => e.getAnimations().forEach((a) => a.cancel()));
+    const move = PUSH && old && was !== i && !calm.matches;
+    if (move) { prev.src = old; prev.style.visibility = 'visible'; } else prev.style.visibility = 'hidden';
     still.src = `slides/${pad(i)}.png`;
     showNotes();
+    if (move) push(i > was ? 1 : -1);
+    if (PUSH) { settle(); [i + 1, i - 1].forEach((j) => { if (j >= 0 && j < N) new Image().src = `slides/${pad(j)}.png`; }); return; }
     if (animate) {
       vid.src = `anim/${pad(i)}.mp4`;
       vid.style.visibility = 'visible';

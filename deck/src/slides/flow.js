@@ -21,7 +21,7 @@
     [1, ['problem']],
     [2, ['prep', 'eda-pct']],
     [3, ['train']],
-    [4, ['fc-how', 'answer-N1_TXG_TPE']],
+    [4, ['fc-how', 'fc-test', 'answer-N1_TXG_TPE']],
   ];
   if (D.short) {
     D.flow(SHORT);

@@ -20,10 +20,11 @@ def files():
         yield ROOT / name
     # 混合系統的設計實驗（報告 5.9 節的揭露數字）：四類方法的程式、執行紀錄與 summary.json
     yield from sorted(p for p in (ROOT / "experiments" / "hybrid_design").rglob("*") if p.is_file() and "__pycache__" not in p.parts)
-    # 簡報（deck/）：原始檔、工具、產生好的 data.js 與講稿；不含 node_modules（npm install 會裝）與字型檔
+    # 簡報（deck/）：原始檔、工具、產生好的 data.js 與講稿；不含 node_modules（npm install 會裝）；字型只附 5 分鐘版那一套（子集，OFL）
     d = ROOT / "deck"
-    for name in ("README.md", "index.html", "author.js", "build_data.py", "package.json", "package-lock.json", "講稿.md"):
+    for name in ("README.md", "index.html", "author.js", "build_data.py", "build_trip.py", "build_font.py", "package.json", "package-lock.json", "講稿.md", "講稿_5分鐘.md"):
         yield d / name
+    yield from sorted((d / "fonts").glob("*ChironGoRoundTC*"))
     yield from sorted((d / "src").rglob("*.js"))
     yield from sorted((d / "src").rglob("*.css"))
     yield from sorted((d / "tools").glob("*.mjs"))

@@ -11,6 +11,8 @@
 | `author.js` | 封面的姓名、學號（空著就顯示黃底「請填寫」） |
 | `src/labels.js` | 簡報用的白話模型名稱（例如「決策樹（LightGBM）」）；報告和 `figures/` 的圖仍用 `pipeline/common.py` 的 MODEL_LABEL |
 | `src/core.js`、`src/kit.js` | p5.brush 的筆刷與手繪零件 |
+| `src/road.js` | 5 分鐘版共用的零件：柏油路面、底部那條路、小車、情報板（點陣字）、綠色指示牌 |
+| `build_font.py`、`fonts/` | 5 分鐘版的字型：從原檔挑出用得到的字，做成 `ChironGoRoundTC-deck.woff` |
 | `src/charts.js` | SVG 圖表零件：軸、格線、折線、區間帶、長條、圖例 |
 | `src/deck.js` | 翻頁引擎（鍵盤、逐格輸出用的 `renderAt`） |
 | `src/slides/*.js` | 各頁：`s01_intro` 封面、問題、資料來源、接力法、回測，`s02_eda` 探索，`s03_models` 模型、有沒有死背答案、混合專家、混合系統、運算成本，`s03b_results` 預測準不準與決策樹看什麼，`s04_2027` 預測，`s05_end` 限制與結論，`s_answer` 「幾點出門」頁的共用版型，`s_how` 從頭到尾怎麼做的四頁（前處理 6 步、換成幾成、一題練習題、2027 怎麼預測；原始檔大小由 `pipeline/s1_size.py` 向伺服器查詢） |
@@ -37,15 +39,20 @@ node tools/anim.mjs                          # 可選
 開 `index.html` 直接看（→／空白下一頁、← 上一頁、F 全螢幕）；上台用 `out/播放.html`（N 顯示講稿）。
 交件的 pptx 由 `pipeline/w2_slides.py` 把 `out/slides/` 的 PNG 一頁一張包起來，講稿放備註。
 
-**5 分鐘版**（上台只有 5 分鐘時用，7 頁）：頁序在 `flow.js` 的 `SHORT`，講稿是各頁的 `short`；看網頁開 `index.html?v=5`。
+**5 分鐘版**（上台只有 5 分鐘時用，8 頁）：頁序在 `flow.js` 的 `SHORT`，講稿是各頁的 `short`；看網頁開 `index.html?v=5`。
 `V=5 node tools/shot.mjs`、`V=5 node tools/notes.mjs` 輸出到 `out5/`（上台開 `out5/播放.html`）和 `講稿_5分鐘.md`，`.venv/bin/python -I pipeline/w2_slides.py 5` → `report/連假返鄉幾點出門最不塞_簡報_5分鐘.pptx`。完整版的 `out/` 不受影響。
+改了文字、用到新的字，先跑 `.venv/bin/python -I deck/build_font.py` 重做字型；漏跑的話 `shot.mjs` 會列出缺哪些字。
 
-字型：手寫字是 Hannotate TC（macOS 內建，只在 Mac 上有），沒有就退回粉圓。粉圓（Huninn，SIL OFL）請從
-https://github.com/justfont/Huninn 下載 `Huninn-Regular.ttf` 放在 `fonts/`；壓縮檔不附字型檔。
+字型：5 分鐘版用昭源環方（Chiron GoRound TC，SIL OFL），字型檔跟著 repo，在哪台電腦輸出都一樣；原檔 51 MB 不在 repo，來源和放的位置寫在 `build_font.py`。
+完整版的手寫字是 Hannotate TC（macOS 內建，只在 Mac 上有），沒有就退回粉圓。粉圓（Huninn，SIL OFL）請從
+https://github.com/justfont/Huninn 下載 `Huninn-Regular.ttf` 放在 `fonts/`；壓縮檔不附這兩套。
 
 ## 5 分鐘版的版面（src/slides/s5.js）
 
-- 7 頁是另外寫的，只在 `?v=5` 定義；id 和完整版相同，`D.flow` 以後定義的為準，完整版不受影響。
+- 8 頁是另外寫的，只在 `?v=5` 定義；和完整版同 id 的頁以後定義的為準，完整版不受影響。
+- 路面就是圖表：行車過程、時段、考試成績都畫在柏油路上，位置和長度照數值算。同一個東西整份同一個樣子：情報板的琥珀色字＝預測，紅字＝重點數字，綠牌＝地點或步驟，載行李的綠車＝主角。
+- 每頁底部是同一條路（車停在目前講到的那一段），左右兩頁接得起來，所以 `播放.html` 和 pptx 換頁都是整頁往左推。改底部的路要維持虛線週期 160 px，不然接縫會斷。
+- 一頁只講一件事；大標 100 px 以上、內文 24 px 以上、出處 17 px 以上（`shot.mjs` 會擋）。
 - 第 2、3 頁的「一趟車」資料在 `src/trip.js`，用 `python -I deck/build_trip.py` 從 `data/segment` 重算；分鐘數和 `data.js` 對不上會直接停。
 - 顏色一套：順（綠）、塞（橘，要開不塞時的 1.3 倍以上）、很塞（紅，2 倍以上）；第 2 頁的時速門檻也由這兩個倍數換算。
-- 第 6 頁要寫正式考的實話：會塞時段的誤差、照農曆查表比較準；答案頁返鄉（連假第一天南下）和回程（最塞那天北上）各一張。
+- 第 7 頁要寫正式考的實話：會塞時段的誤差、只翻往年紀錄比較準；成績變了、標題不成立時，頁面會在主控台報錯。第 8 頁答案：返鄉（連假第一天南下）和回程（最塞那天北上）各一張。

@@ -71,13 +71,6 @@
     }
   };
 
-  /** 5 分鐘版每頁底部的路線導覽：一條國道綠的線、每段一個點，小車停在現在這一段（字在 D.navHtml） */
-  K.progress = function (t, sec, n) {
-    const Y = 1014, x = (k) => D.NAVX(k, n), rv = K.at(t, 0.05, 0.7, V.E.io2);
-    V.ink([[x(1) - 140, Y], [x(n) + 140, Y]], { color: K.C.green, w: 0.9, reveal: rv, taper: [3, 3], wob: 0.5, seed: 1201 });
-    for (let k = 1; k <= n; k++) V.dot(x(k), Y, k === sec ? 8 : 6, k <= sec ? K.C.green : K.C.pencil, { seed: 1210 + k });
-  };
-
   // ------------------------------------------------------------ 形狀
 
   /** 圓角矩形的點 */

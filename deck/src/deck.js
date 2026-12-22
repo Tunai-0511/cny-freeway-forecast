@@ -8,20 +8,11 @@
   const qs = new URLSearchParams(location.search);
   D.exportMode = qs.has('export');
   D.short = qs.get('v') === '5';
-  // 5 分鐘版的外觀參考南投客運決賽簡報：白底、每頁底部一條路線導覽（小車停在現在這一段），不放右上角的段落牌
+  // 5 分鐘版：白底，每頁底部是同一條路（路上寫四段的名字），不放右上角的段落牌；零件在 road.js
   if (D.short) { K.C.paper = '#ffffff'; document.documentElement.classList.add('v5'); }
-  D.NAV5 = ['', '問題', '資料', '訓練', '預測'];
-  D.NAVX = (k, n) => 330 + ((1500 - 330) * (k - 1)) / (n - 1);
-  D.navHtml = (sec, page) => {
-    const n = D.NAV5.length - 1;
-    let h = '';
-    if (D.carSvg) h += G.svg(D.carSvg(D.NAVX(sec, n), 1008, 58, K.C.green), 0.3);   // 小車停在現在這一段
-    for (let k = 1; k <= n; k++) h += D.tx('sm c', D.NAVX(k, n), 1032, D.NAV5[k], 0.2, `font-size:20px${k === sec ? ';color:var(--green);font-weight:700' : ''}`);
-    return h + D.tx('sm', 1760, 1032, String(page).padStart(2, '0'), 0.2, 'font-size:20px');
-  };
   D.add = (s) => D.slides.push(Object.assign({ dur: 2.5, html: '', draw() {} }, s));
 
-  D.SECS = D.short ? D.NAV5 : ['', '做什麼', '資料來源', '模型訓練', '視覺化圖表', '結論'];
+  D.SECS = D.short ? ['', '問題', '資料', '訓練', '預測'] : ['', '做什麼', '資料來源', '模型訓練', '視覺化圖表', '結論'];
   /** 整份簡報的段落與頁序只在這裡定：parts＝[[段落, [頁 id…]], …]；每頁的段落（右上角指示牌）由這裡決定，沒列到的頁不播 */
   D.flow = function (parts) {
     const byId = new Map(D.slides.map((s) => [s.id, s])), out = [];
@@ -58,12 +49,12 @@
   /** 標準頁：標題、右上角指示牌（段落，由 D.flow 決定；sign:false 不畫）、底部路面與資料來源 */
   D.page = function (o) {
     let html = '';
-    if (o.title) html += D.tx('h1', 120, 58, o.title, 0);
+    if (o.title) html += D.tx('h1', 120, D.short ? 50 : 58, o.title, 0);
     html += o.html || '';
-    if (o.foot) html += D.short ? D.tx('src', 120, 954, o.foot, 0.6, 'font-size:18px') : D.tx('src', 120, 992, o.foot, 0.6);
+    if (o.foot) html += D.tx('src', 120, D.short ? Rd.Y + 71 : 992, o.foot, 0.6);
     const userDraw = o.draw || (() => {});
     D.add(Object.assign({}, o, { html, draw(t) {
-      if (D.short && this.sec) K.progress(t, this.sec, D.NAV5.length - 1); else if (this.street !== false) K.street(t, { at: 0.05 });
+      if (D.short && this.sec) Rd.base(); else if (this.street !== false) K.street(t, { at: 0.05 });
       if (this.sec && this.sign !== false) K.nav(t);
       userDraw(t);
     } }));
@@ -87,8 +78,9 @@
   function mount() {
     const s = D.slides[D.i];
     const sign = s.sec && s.sign !== false ? D.tx('lab', 1688, 78, D.SECS[s.sec], 0.35, 'color:var(--paper);transform:translateX(-50%)') : '';
-    const nav = D.short && s.sec ? D.navHtml(s.sec, D.i + 1) : '';
+    const nav = D.short && s.sec ? Rd.navHtml(s.sec, D.i + 1, D.slides.length) : '';
     txt.innerHTML = sign + nav + (s.html || '');
+    if (D.short) Rd.paint(txt);
     D.els = [...txt.querySelectorAll('[data-at]')];
     hud.textContent = `${D.i + 1} / ${D.slides.length}`;
     if (!D.exportMode) history.replaceState(null, '', '#' + (D.i + 1));
@@ -138,7 +130,7 @@
     noLoop();
     V.initBrushes();
     K.initBrushes();
-    try { await Promise.all([document.fonts.load('700 40px Hand', '連假返鄉'), document.fonts.load('400 40px Hand', '連假返鄉')]); } catch (e) {}
+    try { await Promise.all((D.short ? ['500 40px GoRound'] : ['700 40px Hand', '400 40px Hand']).map((f) => document.fonts.load(f, '連假返鄉'))); } catch (e) {}
     await document.fonts.ready;
     fit();
     addEventListener('resize', fit);

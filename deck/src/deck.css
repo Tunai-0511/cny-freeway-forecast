@@ -2,6 +2,8 @@
 @font-face { font-family: Hand; font-weight: 400; src: local("HannotateTC-W5"), local("Hannotate TC Regular"), url(../fonts/HannotateTC-W5.ttf) format("truetype"); }
 @font-face { font-family: Hand; font-weight: 700; src: local("HannotateTC-W7"), local("Hannotate TC Bold"), url(../fonts/HannotateTC-W7.ttf) format("truetype"); }
 @font-face { font-family: Huninn; src: url(../fonts/Huninn-Regular.ttf) format("truetype"); }
+/* 昭源環方（SIL OFL）：5 分鐘版用，和網站同一套；build_font.py 產生，只有簡報用到的字 */
+@font-face { font-family: GoRound; font-weight: 400 900; src: url(../fonts/ChironGoRoundTC-deck.woff) format("woff"); }
 
 :root {
   /* 國道的材料：水泥護欄的灰白、柏油、指示牌的綠、煞車燈的紅、資訊可變標誌（情報板）的琥珀色 LED */
@@ -39,7 +41,22 @@ html, body { margin: 0; height: 100%; background: #2a2622; overflow: hidden; }
 #txt .c { transform: translateX(-50%); }
 #txt .mono { font-family: ui-monospace, Menlo, "DejaVu Sans Mono", monospace; letter-spacing: -0.01em; }
 #txt .wht { color: #ffffff; }
-html.v5 { --paper: #ffffff; }   /* 5 分鐘版白底 */
+
+/* 5 分鐘版：白底、昭源環方真的有粗細（不靠瀏覽器加粗）。字級只有這幾級：標題 100、重點句 46、內文 32、標籤 26、出處 20 */
+html.v5 { --paper: #ffffff; --ink2: #50575d; }
+html.v5 #txt { font-family: GoRound, Huninn, "PingFang TC", sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; }
+html.v5 #txt .h1 { font-size: 100px; font-weight: 800; letter-spacing: 0.005em; }
+html.v5 #txt .key { font-size: 46px; font-weight: 700; line-height: 1.3; }
+html.v5 #txt .p { font-size: 32px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+html.v5 #txt .lab { font-size: 32px; font-weight: 700; }
+html.v5 #txt .sm { font-size: 26px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+html.v5 #txt .src { font-size: 20px; font-weight: 500; }
+html.v5 #txt .nav { font-size: 26px; font-weight: 500; color: var(--ink2); line-height: 1.3; }
+html.v5 #txt .nav.cur { font-weight: 800; color: var(--green); }
+html.v5 #txt .wht { color: #ffffff; }
+html.v5 #txt .em { font-weight: 800; font-size: 1.4em; line-height: 0.8; padding: 0 0.04em; }
+html.v5 #txt .led { line-height: 1; letter-spacing: 0; }
+.sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; font-size: 1px; color: transparent; }
 
 /* 進場：data-at（秒）到了才出現 */
 #txt [data-at] { opacity: 0; translate: 0 12px; transition: opacity 0.45s ease, translate 0.45s cubic-bezier(.2,.7,.2,1); }

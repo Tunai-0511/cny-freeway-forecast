@@ -45,6 +45,6 @@ md += `---\n\n總長約 ${fmt(total)}。\n`;
 fs.writeFileSync(path.join(root, MD), md);
 fs.mkdirSync(OUT, { recursive: true });
 fs.copyFileSync(path.join(root, 'tools', 'play.html'), path.join(OUT, '播放.html'));
-fs.writeFileSync(path.join(OUT, 'notes.js'), 'window.NOTES = ' + JSON.stringify(rows.map((r) => r.notes)) + ';\n');
+fs.writeFileSync(path.join(OUT, 'notes.js'), 'window.NOTES = ' + JSON.stringify(rows.map((r) => r.notes)) + ';\n' + (V5 ? 'window.PUSH = true;\n' : ''));   // PUSH：換頁往左推（play.html）
 fs.writeFileSync(path.join(OUT, 'notes.json'), JSON.stringify(rows, null, 1));
 console.log('總長約', fmt(total), '／', rows.length, '頁');

@@ -403,7 +403,7 @@
     if (!V.pending) return;
     fk = (fk + 1) % 10;
     brush.set('ink', '#faf7f' + fk, 0.02);
-    brush.line(2, 2, 3, 2);
+    brush.line(-9, -9, -8, -9);
     V.pending = false;
   };
 

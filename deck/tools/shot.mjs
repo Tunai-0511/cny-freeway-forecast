@@ -3,7 +3,7 @@
 //       node tools/shot.mjs 3 5        → 只輸出第 3、5 頁（1 起算）
 //       node tools/shot.mjs --pdf      → 全部頁＋ out/連假返鄉幾點出門最不塞_簡報.pdf
 //       node tools/shot.mjs --check    → 只做版面檢查、不存圖
-// 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小）和術語檢查（tools/jargon.mjs：畫面、講稿不能有沒解釋的術語），
+// 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小；5 分鐘版再加：字型裡沒有的字）和術語檢查（tools/jargon.mjs：畫面、講稿不能有沒解釋的術語），
 // 有問題就列出來並以代碼 1 結束。
 import { findChrome } from './chrome.mjs';
 import { createRequire } from 'node:module';
@@ -86,12 +86,20 @@ function layoutIssues() {
   return out;
 }
 
+// 5 分鐘版的字型只收用到的字（build_font.py），改了文字沒重做字型，缺的字會悄悄換成別的字型
+const FONT = V5 ? new Set(fs.readFileSync(path.join(root, 'fonts', 'ChironGoRoundTC-deck.txt'), 'utf8')) : null;
+const missing = async () => {
+  if (!FONT) return [];
+  const lack = [...new Set((await pg.evaluate(() => document.getElementById('txt').textContent)).replace(/\s/g, ''))].filter((c) => !FONT.has(c));
+  return lack.length ? [`字型裡沒有這些字（重跑 build_font.py）：${lack.join('')}`] : [];
+};
+
 const files = [];
 let bad = 0;
 for (const p of pages) {
   const t0 = Date.now();
   await pg.evaluate(async (i) => { await window.renderSlide(i); }, p - 1);
-  const issues = [...await pg.evaluate(layoutIssues), ...await pg.evaluate(jargonIssues, RULES, p - 1)];
+  const issues = [...await pg.evaluate(layoutIssues), ...await pg.evaluate(jargonIssues, RULES, p - 1), ...await missing()];
   if (issues.length) { bad++; issues.forEach((m) => console.log(`  第 ${p} 頁 ${m}`)); }
   if (checkOnly) continue;
   const f = path.join(outDir, String(p).padStart(2, '0') + '.png');
