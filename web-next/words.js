@@ -19,6 +19,8 @@ export function clockWord(min, since = -1) {
 }
 /** 88 → 1 小時 28 分 */
 export function dur(min) { const m = Math.round(min), h = Math.floor(m / 60), r = m % 60; return h ? `${h} 小時${r ? ` ${r} 分` : ''}` : `${r} 分鐘`; }
+/** 差幾分鐘：畫面上兩個時間相減，不是拿沒四捨五入的去減（會差一分） */
+export const apart = (a, b) => Math.round(a) - Math.round(b);
 /** 地圖上跟著車跑的時刻 */
 export const tick = (min) => { const m = Math.round(min); return `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; };
 

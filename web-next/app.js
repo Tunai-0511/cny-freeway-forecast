@@ -2,7 +2,7 @@ import { NET, CAL, DATES, routes, loadPack, speedAt, trace, LEVEL, xyAt, icKm } 
 import { ALL, byName, lookup, mentions, norm } from './places.js';
 import { parseLocal, needFromAI, addDays, dayPlan, choose, gone, clockNow, today } from './talk.js';
 import { Scene, skyColor, soft } from './scene.js';
-import { NOW, md, wday, icName, hourWord, clockWord, dur, tick, dayWord, dayRest, dayTag, same, usual, roadWord } from './words.js';
+import { apart, NOW, md, wday, icName, hourWord, clockWord, dur, tick, dayWord, dayRest, dayTag, same, usual, roadWord } from './words.js';
 import { put, plain, flip } from './type.js';
 import ACC from './data/accuracy.js';
 
@@ -18,7 +18,7 @@ CITY.push(['花蓮', [172.2, 157]], ['台東', [126.3, 292.3]]);
 const EAST = ['宜蘭', '花蓮', '台東', '屏東', '基隆'], L = $('#labels'), tags = {};
 const tag = (k, c, t) => { let e = tags[k]; if (!e) { e = tags[k] = el('span', c, c ? '<b></b>' : ''); const x = c ? e.firstChild : e; x.textContent = t; L.append(e); e.w = x.offsetWidth; } return e; };
 let TAKEN = [];
-function relayout() { shade(); TAKEN = ['.ln', '#sub', '#hint', '#try', '#pick', '#name', '#again', '#acc', '#now', '#pause', '#key', '#peak', '#hours', '#axis'].flatMap((q) => [...document.querySelectorAll(q)]).map((e) => [e.getBoundingClientRect(), e.matches('button') ? 8 : 0]).filter(([r]) => r.width).map(([r, v]) => [r.left - 12, r.top - 4 + v, r.width + 24, r.height + 8 - 2 * v]); }   // 按鈕上下多出來的按壓範圍不算
+function relayout() { shade(); TAKEN = ['.ln', '#due', '#sub', '#hint', '#try', '#pick', '#name', '#again', '#acc', '#now', '#pause', '#key', '#peak', '#hours', '#axis'].flatMap((q) => [...document.querySelectorAll(q)]).map((e) => [e.getBoundingClientRect(), e.matches('button') ? 8 : 0]).filter(([r]) => r.width).map(([r, v]) => [r.left - 12, r.top - 4 + v, r.width + 24, r.height + 8 - 2 * v]); }   // 按鈕上下多出來的按壓範圍不算
 const over = (R, X, Y, w, h) => R.some(([a, b, c, d]) => X < a + c && X + w > a && Y < b + d && Y + h > b);
 const show = (e, on) => { const v = on ? '' : 'hidden'; if (e.style.visibility !== v) e.style.visibility = v; };
 const at = (e, x, y) => { e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
@@ -39,17 +39,19 @@ function labels(sc) {
   }
 }
 let scene; try { scene = new Scene($('#map'), labels); } catch { document.body.textContent = '這個瀏覽器不能顯示 3D 地圖，換 Chrome、Edge 或 Safari 新版試試。'; throw new Error('no webgl2'); }
+/** 大字寫到哪裡（期限那一行沒有的時候就是句子） */
+const foot = () => Math.max($('#say').getBoundingClientRect().bottom, $('#due').getBoundingClientRect().bottom);
 /** 照片要壓暗的地方跟著字走：句子的右邊、天色帶的上面；手機是句子底下、小字上面 */
 function shade() {
   const box = (q) => $(q).getBoundingClientRect(), small = narrow(), low = box(S.mode === 'a' ? '#sub' : '#try'), pick = !$('#pick').hidden;
-  if (small) { const b = box('#say').bottom, f = innerHeight - (low.height ? low.top : box('#band').top - 30); scene.want = [-2, -1, b - 10, b + 90, f, f + 70, pick ? 1 : 0]; return; }
-  const R = Math.max(...[...document.querySelectorAll('.ln')].map((e) => e.getBoundingClientRect().right), low.right, pick ? box('#pick').left + 620 : 0), f = innerHeight - box('#band').top;
+  if (small) { const b = foot(), f = innerHeight - (low.height ? low.top : box('#band').top - 30); scene.want = [-2, -1, b - 10, b + 90, f, f + 70, pick ? 1 : 0]; return; }
+  const R = Math.max(...[...document.querySelectorAll('.ln')].map((e) => e.getBoundingClientRect().right), box('#due').right, low.right, pick ? box('#pick').left + 620 : 0), f = innerHeight - box('#band').top;
   scene.want = [R - 150, R + 250, -2, -1, f + 6, f + 130, 0];
 }
 /** 路線（或整個台灣）要擺在字以外的地方 */
 function pads() {
   const b = innerHeight - $('#band').getBoundingClientRect().top, s = $('#say').getBoundingClientRect(), a = S.mode === 'a';
-  if (narrow()) return a ? { t: Math.min(s.bottom + 40, innerHeight * .5), b: Math.max(b + 30, innerHeight - $('#sub').getBoundingClientRect().top + 24), l: 66, r: 66 } : { t: s.bottom + 26, b: innerHeight - $('#try').getBoundingClientRect().top + 2, l: 90, r: 50 };
+  if (narrow()) return a ? { t: Math.min(foot() + 40, innerHeight * .5), b: Math.max(b + 30, innerHeight - $('#sub').getBoundingClientRect().top + 24), l: 66, r: 66 } : { t: s.bottom + 26, b: innerHeight - $('#try').getBoundingClientRect().top + 2, l: 90, r: 50 };
   return a ? { t: 104, b: b + 52, l: clamp(72 + S.wide + 60, innerWidth * .52, innerWidth * .62), r: innerWidth * (S.routes[cell().r].km < 90 ? .04 : .15) } : { t: 62, b: b + 34, l: innerWidth * .5, r: 110 };
 }
 
@@ -64,7 +66,7 @@ function fit() {
     const all = T.filter((x) => small || (x.h > 4 && x.h < 22)).flatMap((x) => { const a = clockWord(x.h * 60 + x.tt, x.h); return [dayWord(S.date) + hourWord(x.h), `開 ${dur(x.tt)}`, t.beyond ? `${a}下國道` : `${a}到${S.need.to}`]; });
     const most = Math.max(...all.map(wide), wide(`從${S.need.from}${byName[S.need.from].beyond ? '上國道' : '走'}`)); big = Math.min(big, col / most); S.wide = big * (most + 1);
   }
-  const root = document.documentElement.style; root.setProperty('--fs', `${big.toFixed(1)}px`); root.setProperty('--col', `${col}px`); root.setProperty('--top', `${small ? 64 : Math.round(clamp(H * .5 - big * .68 * n - H * (S.mode === 'a' ? .10 : .14), 84, 170))}px`);
+  const root = document.documentElement.style; root.setProperty('--fs', `${big.toFixed(1)}px`); root.setProperty('--col', `${col}px`); root.setProperty('--top', `${small ? 64 : Math.round(clamp(H * .5 - big * .68 * (n + (S.mode === 'a' && S.need.arriveBy >= 0 ? .6 : 0)) - H * (S.mode === 'a' ? .10 : .14), 84, 170))}px`);
 }
 
 // ---------- 問：什麼時候，從哪裡，去哪裡 ----------
@@ -141,10 +143,10 @@ const say = () => { const c = cell(), n = S.need; $('#said').textContent = `${da
 function note() {
   const p = cur(), c = cell(), R = S.routes[c.r], n = S.need, k = S.pick, best = k.best, w = k.slow, far = byName[n.to].beyond, near = byName[n.from].beyond, tiny = (far || near) && R.km < 15;
   const jump = (x) => `<button type="button" data-d="${x.date || S.date}" data-h="${x.h}">${x.date && x.date !== S.date ? dayWord(x.date) : ''}${hourWord(x.h)}</button>`;
-  const gap = c.tt - best.tt, isBest = S.date === best.date && S.h === best.h && gap < 1, some = n.after >= 0 || n.before >= 0, mine = k.want && k.want.h === S.h && k.want.date === S.date, out = [];
+  const gap = apart(c.tt, best.tt), isBest = S.date === best.date && S.h === best.h && gap < 1, some = n.after >= 0 || n.before >= 0, mine = k.want && k.want.h === S.h && k.want.date === S.date, out = [];
   out.push(`${S.note || ''}${dayRest(S.date)}，走<button type="button" data-way="1">${roadWord(R.name)}</button>。`);
   if (gone(S.date, S.h, clockNow(), 30)) out.push('這個時間已經過了。'); else if (k.missed && S.date === best.date) out.push(k.missed === 'want' ? `${hourWord(n.want)}已經過了。` : '你說的時段已經過了。');
-  out.push(tiny ? `這趟大半不在國道 1、3、5 號上，這裡只算得到 ${Math.round(R.km)} 公里。` : k.tight ? `${hourWord(n.arriveBy % 24)}前到不了，最早也要這時候到。`
+  out.push(tiny ? `這趟大半不在國道 1、3、5 號上，這裡只算得到 ${Math.round(R.km)} 公里。` : k.tight ? ''
     : S.date === best.date && S.h === best.h && !isBest ? `比走${roadWord(S.routes[best.r].name)}多花 ${dur(gap)}。`
     : !isBest ? (gap >= 3 ? `比${jump(best)}走多花 ${dur(gap)}。` : gap <= -3 ? `比${jump(best)}走還快 ${dur(-gap)}。` : mine ? `照你想的時間走就很順，和${jump(best)}走差不多。` : `和${jump(best)}走差不多。`)
     : k.left === 1 ? '今天只剩這時候能走。'
@@ -152,14 +154,20 @@ function note() {
     : w && w.tt - c.tt >= 5 ? (some ? '你說的時段裡，這時候最順。' : k.many ? '這幾天裡，這時候最順。' : best.h >= 18 ? '早上 6 點到晚上 9 點之間，這時候最順。' : '白天就屬這時候最順。') : '這一天什麼時候走都差不多。');
   if (S.h * 60 + c.tt >= 1440) out.push('到的時候是隔天了。');
   if (!k.tight) {
-    if (k.latest && k.latest.h !== S.h) out.push(`${S.date === best.date && S.h * 60 + c.tt > n.arriveBy * 60 ? `趕不上${hourWord(n.arriveBy % 24)}，` : `${hourWord(n.arriveBy % 24)}前要到，`}最晚${jump(k.latest)}走。`);
     if (k.want && !mine) out.push(k.late ? `你想的${jump(k.want)}走會趕不上。` : `你想的${jump(k.want)}走，要 ${dur(k.want.tt)}。`);
-    if (k.night && k.night.tt < c.tt - 4) out.push(`${jump(k.night)}走更快，只要 ${dur(k.night.tt)}。`);
+    if (k.night && !k.latest && k.night.tt < c.tt - 4) out.push(`${jump(k.night)}走更快，只要 ${dur(k.night.tt)}。`);
   }
   if (far) out.push(`沒算${far}。`); else if (near) out.push('上國道前的路沒算。');
-  $('#sub').innerHTML = out.join('').split(/(?<=[，。])/).map((x) => `<span>${x}</span>`).join('<wbr>');   // 只在標點後面換行，不把詞拆開
+  const wrap = (t) => t.split(/(?<=[，。])/).map((x) => `<span>${x}</span>`).join('<wbr>');   // 只在標點後面換行，不把詞拆開
+  $('#sub').innerHTML = wrap(out.join('')); $('#due').innerHTML = n.arriveBy < 0 ? '' : wrap(due(k, c, `${hourWord(n.arriveBy % 24)}`, jump));
 }
-$('#sub').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.way) return openPick('way', '#w-dur'); jumpTo(b.dataset.d, +b.dataset.h); };
+/** 說了幾點前要到：最晚幾點走，放大寫在答案底下 */
+function due(k, c, by, jump) {
+  if (k.tight) return `${by}前到不了，最早也要這時候到。`;
+  if (k.latest.h === S.h && k.latest.date === S.date) return `${by}前要到，最晚就是<b>這時候</b>走。`;
+  return `${S.date === k.best.date && S.h * 60 + c.tt > S.need.arriveBy * 60 ? `趕不上${by}` : `${by}前要到`}，最晚${jump(k.latest)}走。`;
+}
+$('#sub').onclick = $('#due').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.way) return openPick('way', '#w-dur'); jumpTo(b.dataset.d, +b.dataset.h); };
 async function jumpTo(d, h) { const other = d !== S.date; S.date = d; await plan(d); S.h = h; S.r = null; if (other) fit(); refresh(other); }
 
 /** 換了時刻、日子或路線之後，整頁跟著變 */
@@ -179,7 +187,7 @@ function answer() {
   flip([F.from.w, F.to.w, [$('#ask4'), $('#name')]], go, 620); dial(S.h); refresh(true, 1900, {});
   if (still) return; const soon = (e, d, k, o) => e.animate(k, { duration: 520, delay: d, fill: 'backwards', easing: 'cubic-bezier(.2,.75,.2,1)', ...o }), line = [{ transform: 'scaleX(0)' }, { transform: 'none' }];
   for (const q of ['#w-date', '#w-dur']) soon($(q), D[`${q} .txt`], line, { pseudoElement: '::after' });
-  for (const [e, d] of [[$('.rule'), D['#w-time .txt'] + 160], [$('#tip'), 1100], [$('#sub'), 900], [$('#band'), 400], [$('#again'), 500], [$('#acc'), 500]]) soon(e, d, [{ opacity: 0 }, { opacity: 1 }]);
+  for (const [e, d] of [[$('.rule'), D['#w-time .txt'] + 160], [$('#tip'), 1100], [$('#due'), 800], [$('#sub'), 900], [$('#band'), 400], [$('#again'), 500], [$('#acc'), 500]]) soon(e, d, [{ opacity: 0 }, { opacity: 1 }]);
 }
 
 // ---------- 算 ----------
@@ -262,7 +270,7 @@ async function peek(D) { const me = S.days; for (const d of D) { if (S.days !== 
 $('#w-date').onclick = () => (S.kind === 'date' ? closePick() : openPick('date', '#w-date')); $('#w-dur').onclick = () => (S.kind === 'way' ? closePick() : openPick('way', '#w-dur'));
 $('#w-date').onkeydown = (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], d = s && addDays(S.date, s); if (d && CAL[d] && d >= NOW) { e.preventDefault(); day(d); } };
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#pick').hidden) closePick(); });
-addEventListener('pointerdown', (e) => { if ((S.kind === 'date' || S.kind === 'way') && !e.target.closest('#pick, .w, #hours, #sub, dialog')) closePick(); });
+addEventListener('pointerdown', (e) => { if ((S.kind === 'date' || S.kind === 'way') && !e.target.closest('#pick, .w, #hours, #due, #sub, dialog')) closePick(); });
 
 // ---------- 換時刻：拖大字、拖天色帶、按左右鍵，都是同一件事 ----------
 const thick = (ratio) => 4 + 42 * clamp((ratio - 1.04) / 1.25, 0, 1) ** .9;   // 不塞的時候 4 像素，塞到兩倍多的時間最粗

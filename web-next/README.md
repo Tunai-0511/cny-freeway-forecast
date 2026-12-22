@@ -10,7 +10,7 @@
 - **地名**：`places.js`，地名對到國道 1、3、5 號的交流道。下國道後還有一大段的（墾丁、花蓮、日月潭）會寫清楚沒算。
 - **沒有資料的路**：國道 2、4、6、8、10 號沒有車速，2、4、8、10 只當連絡道，用時速 80 估。
 - **重產資料**：`.venv/bin/python -I web-next/build_data.py`（日曆、車速包）、`web-next/build_terrain.py`（地形，原始圖在 `raw/dem/`）。
-- **測試**：`node web-next/test/talk.mjs`（句子）、`test/merge.mjs`（Claude 的回答和這裡的規則合起來：答對的不能改錯、漏掉的要補，不花錢）、`test/hours.mjs`（說了幾點就照那個時間回答，24 個鐘點都問）、`test/e2e.mjs`（整串）、`test/pack.mjs`（車速檔壞掉不能拿來算）、`test/parity.mjs <答案檔>`（和 Python 對照，答案檔是 `.venv/bin/python -I web-next/test/parity.py > 答案檔`）、`node web-next/tools/shot.mjs <資料夾>`（開瀏覽器操作並截圖）。
+- **測試**：`node web-next/test/talk.mjs`（句子）、`test/merge.mjs`（Claude 的回答和這裡的規則合起來：答對的不能改錯、漏掉的要補，不花錢）、`test/hours.mjs`（說了幾點就照那個時間回答，24 個鐘點都問）、`test/note.mjs`（真的開網頁，24 個鐘點、每條路線：「多花幾分」等於畫面上兩個時間相減，說了幾點前要到就有寫最晚幾點走）、`test/e2e.mjs`（整串）、`test/pack.mjs`（車速檔壞掉不能拿來算）、`test/parity.mjs <答案檔>`（和 Python 對照，答案檔是 `.venv/bin/python -I web-next/test/parity.py > 答案檔`）、`node web-next/tools/shot.mjs <資料夾>`（開瀏覽器操作並截圖）。
 - **用真的 Claude 測**：`deploy/tools/try-trip.mjs`，會花錢、到上限自動停。2026-12-22 測了 56 種說法，最後全對，共花 US$0.0088（平均一句 US$0.00014），中間等 1.5–2 秒，最慢 4.7 秒。上線後在正式網站又問了 3 句（沒有記帳，照同樣的句子估不到 US$0.001）。
 - **本機看**：`python3 -m http.server 8768 --directory web-next`，開 http://localhost:8768 。
 
@@ -29,6 +29,8 @@
 
 畫面用 WebGL2，沒有外部套件。地形一秒重畫約 20 次，鏡頭移動時每格重畫；電腦太慢會自動降解析度。
 - **幾點走**：說了明確的鐘點（白天、半夜都算）就照那個時間回答，小字再說換個時間會不會更快；只有會趕不上「幾點前要到」才換。過了半夜算隔天：「今晚十二點」＝隔天 0 點，「今天半夜」＝接下來這個半夜（現在就是凌晨時除外）。規則在 `talk.js` 的 `clock()`、`parseHours()`、`choose()`。
+- **幾點前要到**：最晚幾點走放大寫在答案底下（`#due`，`app.js` 的 `due()`），點了就換到那個時間；這時候不再提半夜更快，免得同時冒出三個出發時間。
+- **差幾分**：一律用 `words.js` 的 `apart()`，拿畫面上兩個整數相減；直接減沒四捨五入的時間會差一分。
 - **今天**：只建議還沒過的鐘點；自己說的鐘點晚半小時內還算數，過了就直說；今天沒有鐘點可走就改算明天。「現在」是最接近的鐘點，「等一下」是接下來三個鐘點。`test/hours.mjs` 每 10 分鐘問一遍。
 - **上線**：`deploy/build.sh` 打包這個資料夾（少檔案、字型缺字都會停）。本機照正式環境跑：`cd deploy && npx wrangler dev --port 8790 --var LOCAL_DEV:1 --env-file /dev/null`，這樣不帶金鑰、不會花錢。部署 `npm run deploy`，要退回舊的春節版：`npx wrangler rollback 2ef98970-c56a-4c21-a874-165ea9533bba`。
 - **剛部署完的一兩分鐘**，有些伺服器還會給舊檔（2026-12-22 每次部署都遇到），比對線上檔案要等連續幾輪都一樣才算。車速檔抓壞時 `loadPack()` 會重抓一次，還是不對就說「車速資料沒有載到」。

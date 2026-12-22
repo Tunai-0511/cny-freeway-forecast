@@ -63,13 +63,16 @@ body.a .t { color: rgb(255 255 255 / .74); } body.a .t.k { color: #fff; }
 .busy #w-dur, .busy #t-arr { opacity: .5; transition: opacity .3s .15s; }
 
 #hint { margin-top: 14px; font-size: 18px; color: var(--sun); } #hint:empty { display: none; }
+/* 說了幾點前要到，最晚幾點走。字比答案小一半，鐘點是黃的 */
+#due { margin-top: calc(var(--fs) * .2); font: calc(var(--fs) * .54)/1.45 var(--big); word-spacing: -.09em; font-kerning: none; color: rgb(255 255 255 / .74); } #due:empty { display: none; } #due span { white-space: nowrap; } #due b { font-weight: inherit; }
+#due button, #due b { color: var(--sun); } #due button { padding: 6px 0; margin: -6px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px)/100% 2px no-repeat; white-space: nowrap; } #due:not(:empty) + #sub { margin-top: 12px; }
 #sub { margin-top: 28px; max-width: 33em; font-size: 19px; line-height: 1.85; color: #fff; line-break: strict; text-wrap: pretty; } #sub span { white-space: nowrap; }
 #sub button { display: inline; padding: 9px 1px; margin: -9px -1px; background: linear-gradient(var(--rule), var(--rule)) 0 calc(100% - 9px)/100% 1px no-repeat; white-space: nowrap; } #sub button:hover { color: var(--sun); }
 #try { margin-top: 28px; } #try p { font-size: 15px; color: var(--soft); } #try div { display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; column-gap: 40px; width: max-content; }
 #try button { min-height: 40px; font-size: 18px; line-height: 1.5; text-align: left; } #try button:hover { color: var(--sun); }
 
 /* ---------- 改字的時候，選項出現在同一個地方 ---------- */
-#pick { width: min(100%, 640px); margin-top: 22px; font-size: 17px; line-height: 1.4; } body.picking #sub, body.picking #try, body.picking #hint:empty { display: none !important; }
+#pick { width: min(100%, 640px); margin-top: 22px; font-size: 17px; line-height: 1.4; } body.picking #due, body.picking #sub, body.picking #try, body.picking #hint:empty { display: none !important; }
 #pick button { min-width: 44px; min-height: 44px; text-align: left; } #pick button:hover { color: var(--sun); }
 #pick .words { display: flex; flex-wrap: wrap; gap: 2px 26px; max-width: 620px; } #pick .words button { font-size: 19px; }
 #pick .way { display: grid; grid-template-columns: 9.4em 7em auto; justify-content: start; gap: 0 20px; width: 100%; text-align: left; align-items: baseline; font-size: 19px; padding: 7px 0; } #pick .way small { font-size: 15px; color: var(--soft); white-space: nowrap; } #pick .way u { text-decoration: none; }
@@ -103,6 +106,7 @@ dialog { border: 0; padding: 34px 40px 30px; width: min(600px, calc(100vw - 40px
   #go { height: 44px; padding: 0 15px; font: 16px/40px var(--text); margin-left: -.1em; border-radius: 22px; }
   body.a #cap { position: fixed; top: 12px; right: var(--x); bottom: auto; font-size: 15px; } #knob { width: 28px; height: 28px; margin: -14px; font: 16px/26px var(--big); } #end { width: 24px; height: 24px; margin: -12px; font: 14px/22px var(--big); }
   #sub, #hint { font-size: 16px; line-height: 1.75; } #sub { position: fixed; left: var(--x); right: var(--x); bottom: 142px; margin: 0; max-width: none; }
+  #due { font-size: min(calc(var(--fs) * .54), calc((100vw - 40px) / 17)); line-height: 1.6; } #due button { padding: 9px 0; margin: -9px 0; background-position: 0 calc(100% - 10px); background-size: 100% 1px; }
   /* 四句例子排成一行，手指往左滑 */
   #try { position: fixed; left: 0; right: 0; bottom: 156px; margin: 0; } #try p { padding: 0 var(--x); font-size: 14px; } #try div { display: flex; gap: 26px; width: auto; padding: 0 var(--x); overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 82%, transparent); mask: linear-gradient(90deg, #000 82%, transparent); } #try button { min-height: 44px; font-size: 16px; white-space: nowrap; flex: none; }
   #pick { font-size: 16px; } body.picking #labels, body.picking #pin { display: none; } #pick .words { gap: 0 20px; } #pick .way { gap: 0 12px; font-size: 17px; grid-template-columns: 8.6em 6.4em auto; } #pick .way u { display: none; } .days { margin: 0 -6px; } .days button { padding: 5px 6px 0; } .days small { font-size: 13px; } .bar { gap: 0 20px; }
