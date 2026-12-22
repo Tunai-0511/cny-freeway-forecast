@@ -1,0 +1,8 @@
+perturbed 2024春節: 2496 rows; scored on 2024春節 2490 -> 1262
+[cheap_log_n] T=2023中秋+2023國慶+2024元旦+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 63s
+[cheap_log_n] T=2023中秋+2023國慶+2024元旦+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 123s
+[cheap_log_n] T=2023中秋+2023國慶+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 183s
+[cheap_log_n] T=2023中秋+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 243s
+[cheap_log_n] T=2023國慶+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 308s
+[cheap_log_n] T=2023中秋+2023國慶+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 381s
+[cheap_log_n] done in 381s

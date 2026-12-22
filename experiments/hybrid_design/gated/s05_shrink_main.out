@@ -1,0 +1,10 @@
+anchor (best single model on each training set): ['M4_lgbm', 'M5_lstm']
+shrink_all_min_n           nested MAE 6.039  day 7.662  bias -2.721  beats M4 2/6  final=all_min_n+a0.25:rhd:lam=0.003 (LOHO 5.774)  23中秋=6.707 23國慶=4.258 24元旦=4.801 24春節=7.072 24清明=7.502 24端午=5.321
+shrink_all_min_s           nested MAE 6.023  day 7.689  bias -2.124  beats M4 2/6  final=all_min_s+a0.5:r:lam=0.003 (LOHO 5.736)  23中秋=6.615 23國慶=4.286 24元旦=4.839 24春節=7.312 24清明=7.427 24端午=4.965
+shrink_all_log_n           nested MAE 6.068  day 7.704  bias -2.803  beats M4 3/6  final=all_log_n+a0.25:rhdR:lam=0.003 (LOHO 5.773)  23中秋=6.663 23國慶=4.243 24元旦=4.806 24春節=7.165 24清明=7.532 24端午=5.388
+shrink_all_log_s           nested MAE 6.035  day 7.709  bias -2.190  beats M4 2/6  final=all_log_s+a0.5:r:lam=0.003 (LOHO 5.736)  23中秋=6.583 23國慶=4.269 24元旦=4.840 24春節=7.392 24清明=7.415 24端午=4.985
+shrink_l1_min_n            nested MAE 6.037  day 7.661  bias -2.655  beats M4 3/6  final=l1_min_n+a0.25:r:lam=0.03 (LOHO 5.779)  23中秋=6.726 23國慶=4.167 24元旦=4.823 24春節=7.071 24清明=7.535 24端午=5.324
+shrink_l1_min_s            nested MAE 6.029  day 7.682  bias -2.170  beats M4 3/6  final=l1_min_s+a0.25:r:lam=0.0001 (LOHO 5.765)  23中秋=6.679 23國慶=4.150 24元旦=4.853 24春節=7.316 24清明=7.450 24端午=5.037
+shrink_l1_log_n            nested MAE 6.015  day 7.632  bias -2.658  beats M4 3/6  final=l1_log_n+a0.25:r:lam=0.001 (LOHO 5.781)  23中秋=6.727 23國慶=4.161 24元旦=4.821 24春節=6.994 24清明=7.525 24端午=5.309
+shrink_l1_log_s            nested MAE 6.042  day 7.703  bias -2.206  beats M4 3/6  final=l1_log_s+a0.25:r:lam=0.0001 (LOHO 5.764)  23中秋=6.679 23國慶=4.144 24元旦=4.850 24春節=7.382 24清明=7.491 24端午=4.989
+shrink_auto                nested MAE 6.050  day 7.717  bias -2.076  beats M4 2/6  final=all_log_s+a0.5:r:lam=0.003 (LOHO 5.736)  23中秋=6.615 23國慶=4.286 24元旦=4.839 24春節=7.382 24清明=7.491 24端午=4.965

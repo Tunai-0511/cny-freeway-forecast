@@ -1,0 +1,41 @@
+alignment: rows 11328 | mismatching (model, column) pairs vs M4: none
+max |tt_hat(file) - ff*exp(y_hat)| over all models: 0.0
+finite y_hat for all rows/models: True
+usable rows 11076 | tt not null 11243 | scored 11076 | usable == tt-not-null: False
+y == ln(tt/ff) on scored rows: max diff 1.9266446127375048e-07
+rows per holiday: {'2023中秋': 1536, '2023國慶': 1920, '2024元旦': 1728, '2024春節': 2496, '2024清明': 1920, '2024端午': 1728} scored: {'2023中秋': 1536, '2023國慶': 1714, '2024元旦': 1722, '2024春節': 2490, '2024清明': 1918, '2024端午': 1696}
+scorer M4_lgbm (ff*exp)       MAE 5.8175 day 7.3564 bias -2.0658 n 11076
+scorer M4_lgbm (file tt_hat)  MAE 5.8175 day 7.3564 bias -2.0658 n 11076
+scorer ENS                    MAE 5.9217 day 7.4854 bias -2.3462 n 11076
+scorer B1_lookup_norm         MAE 6.2591 day 7.8299 bias -2.2171 n 11076
+
+=== h_minimax_L1_min, independent LP, outer LOHO ===
+held-out 2023中秋: ref=M4_lgbm t*=-0.00421 weights B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252
+held-out 2023國慶: ref=M4_lgbm t*=-0.00421 weights B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252
+held-out 2024元旦: ref=M4_lgbm t*=-0.00421 weights B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252
+held-out 2024春節: ref=M4_lgbm t*=-0.00421 weights B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252
+held-out 2024清明: ref=M4_lgbm t*=-0.08663 weights B1_lookup_naive=0.0165, B1_lookup_norm=0.0241, M2_knn=0.1737, M3_kmeans=0.0032, M4_lgbm=0.7089, M6_moe=0.0737
+held-out 2024端午: ref=M4_lgbm t*=-0.01011 weights B1_lookup_naive=0.0779, M4_lgbm=0.9221
+INDEPENDENT nested MAE 5.8140 day 7.3513 bias -2.233 n 11076 | M4 5.8175 | pooled diff -0.0035
+  2023中秋: minimax 6.7423  M4 6.7671  diff -0.0247
+  2023國慶: minimax 4.2162  M4 4.2436  diff -0.0273
+  2024元旦: minimax 4.8156  M4 4.9121  diff -0.0966
+  2024春節: minimax 6.6180  M4 6.7232  diff -0.1052
+  2024清明: minimax 7.4306  M4 7.1860  diff +0.2446
+  2024端午: minimax 4.5933  M4 4.5901  diff +0.0032
+mean of per-holiday diffs -0.0010; wins 4/6
+max |independent - builder| prediction (h_minimax_L1_min): 3.972729700763011e-09 | builder col nested MAE 5.814
+builder M4 column == M4 tt (ff*exp): 0.0
+eps 1e-09: nested MAE 5.8141
+eps 1e-05: nested MAE 5.8117
+eps 0.001: nested MAE 5.8083
+
+all-6 fit weights: B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252 | in-sample MAE 5.7698 | per-holiday regret vs M4 2023中秋=-0.0247 2023國慶=-0.0273 2024元旦=-0.0966 2024春節=-0.1052 2024清明=-0.0042 2024端午=-0.0042
+members ['B1_lookup_naive', 'B1_lookup_norm', 'M4_lgbm'] cost s 3.91 {'B1_lookup_naive': 0.081, 'B1_lookup_norm': 0.079, 'M4_lgbm': 3.749}
+union of members over outer folds ['B1_lookup_naive', 'B1_lookup_norm', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M6_moe'] cost 55.36
+
+INDEPENDENT d_convex_L2_log+c nested MAE 5.9794 (builder 5.9794) max|pred diff| 1.03e-06
+  per-holiday diff vs M4: -0.0614 -0.2239 -0.1452 +0.5246 +0.3162 +0.3591 | mean +0.1282 | wins 3/6
+
+bootstrap (58 date blocks, 10000 reps): dMAE -0.0035 CI95 [-0.0687, +0.0606] P(better) 0.549
+sign test: 4/6 wins, two-sided p = 0.688

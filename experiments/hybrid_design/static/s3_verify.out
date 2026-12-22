@@ -1,0 +1,7 @@
+c_convex_L1_min      independent nested MAE 5.9968 | s1 5.9968 | max|pred diff| 2.07e-11
+d_convex_L2_log      independent nested MAE 5.9922 | s1 5.9922 | max|pred diff| 6.57e-06
+a_topk_mean_log      independent nested MAE 6.2655 | s1 6.2655 | max|pred diff| 0.00e+00
+e_caruana_min        independent nested MAE 6.0465 | s1 6.0465 | max|pred diff| 0.00e+00
+leakage test held-out 2023中秋: 26 variants, max |pred change| after scrambling its tt/y = 0.000e+00  [117s]
+leakage test held-out 2024春節: 26 variants, max |pred change| after scrambling its tt/y = 0.000e+00  [87s]
+exit 0

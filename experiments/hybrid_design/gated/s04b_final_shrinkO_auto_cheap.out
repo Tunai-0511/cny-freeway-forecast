@@ -1,0 +1,64 @@
+shrinkO_auto_cheap: nested MAE 5.7752  day 7.3361  bias -1.9501  beats M4 4/6
+  2023中秋: 6.621  vs M4 6.767  diff -0.146
+  2023國慶: 4.127  vs M4 4.244  diff -0.117
+  2024元旦: 4.733  vs M4 4.912  diff -0.180
+  2024春節: 6.800  vs M4 6.723  diff +0.076
+  2024清明: 7.303  vs M4 7.186  diff +0.117
+  2024端午: 4.502  vs M4 4.590  diff -0.088
+
+FINAL FIT (all 6): anchor M4_lgbm, alpha 0.5, gate cheap_log_s:r:lam=0.0003 (6-fold LOHO MAE 5.6787, hindsight-optimistic)
+  gate experts ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm']; gate features ['log_r']; space log; overall scale factor mean 1.0039
+  effective weight overall: {'B1_lookup_naive': 0.06, 'B1_lookup': 0.231, 'M2_knn': 0.055, 'M4_lgbm': 0.648, 'n_rows': 11328}
+  by_r_level:
+    r<1.1                  {'B1_lookup_naive': 0.043, 'B1_lookup': 0.345, 'M2_knn': 0.051, 'M4_lgbm': 0.553, 'n_rows': 6825}
+    1.1-1.3                {'B1_lookup_naive': 0.102, 'B1_lookup': 0.085, 'M2_knn': 0.08, 'M4_lgbm': 0.726, 'n_rows': 2979}
+    1.3-1.6                {'B1_lookup_naive': 0.075, 'B1_lookup': 0.002, 'M2_knn': 0.033, 'M4_lgbm': 0.89, 'n_rows': 946}
+    >=1.6                  {'B1_lookup_naive': 0.022, 'B1_lookup': 0.0, 'M2_knn': 0.004, 'M4_lgbm': 0.974, 'n_rows': 578}
+  by_hour_block:
+    00-03                  {'B1_lookup_naive': 0.032, 'B1_lookup': 0.383, 'M2_knn': 0.04, 'M4_lgbm': 0.538, 'n_rows': 1888}
+    04-07                  {'B1_lookup_naive': 0.052, 'B1_lookup': 0.294, 'M2_knn': 0.053, 'M4_lgbm': 0.593, 'n_rows': 1888}
+    08-11                  {'B1_lookup_naive': 0.08, 'B1_lookup': 0.141, 'M2_knn': 0.065, 'M4_lgbm': 0.707, 'n_rows': 1888}
+    12-15                  {'B1_lookup_naive': 0.077, 'B1_lookup': 0.113, 'M2_knn': 0.06, 'M4_lgbm': 0.744, 'n_rows': 1888}
+    16-19                  {'B1_lookup_naive': 0.072, 'B1_lookup': 0.147, 'M2_knn': 0.059, 'M4_lgbm': 0.714, 'n_rows': 1888}
+    20-23                  {'B1_lookup_naive': 0.047, 'B1_lookup': 0.305, 'M2_knn': 0.05, 'M4_lgbm': 0.59, 'n_rows': 1888}
+  by_direction:
+    S (south, going home)  {'B1_lookup_naive': 0.06, 'B1_lookup': 0.236, 'M2_knn': 0.055, 'M4_lgbm': 0.642, 'n_rows': 5664}
+    N (north, returning)   {'B1_lookup_naive': 0.06, 'B1_lookup': 0.225, 'M2_knn': 0.055, 'M4_lgbm': 0.653, 'n_rows': 5664}
+  on 2024春節 rows: {'B1_lookup_naive': 0.059, 'B1_lookup': 0.219, 'M2_knn': 0.053, 'M4_lgbm': 0.663, 'n_rows': 2496}
+  on other rows   : {'B1_lookup_naive': 0.061, 'B1_lookup': 0.234, 'M2_knn': 0.055, 'M4_lgbm': 0.644, 'n_rows': 8832}
+
+COST: models ['B0_weekday', 'B1_lookup', 'B1_lookup_naive', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] -> fit+pred 8.06s ; gate batch fit on all 6 (11 lambdas x 3 seeds) 11.5s
+
+STABILITY (per outer fold: choice and fold-average effective weight over all rows)
+  outer 2023中秋: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.0001 inner 5.5439
+     B1_lookup_=0.057 B1_lookup=0.255 B1_lookup_=0.007 M2_knn=0.029 M3_kmeans=0.011 M4_lgbm=0.635
+  outer 2023國慶: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.001 inner 5.9592
+     B1_lookup_=0.054 B1_lookup=0.260 M2_knn=0.055 M4_lgbm=0.627
+  outer 2024元旦: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8821
+     B1_lookup_=0.050 B1_lookup=0.219 M2_knn=0.042 M4_lgbm=0.684
+  outer 2024春節: anchor M4_lgbm alpha 0.5 gate cheap_log_s:rhbd:lam=0.03 inner 5.4864
+     B1_lookup_=0.210 M2_knn=0.086 M4_lgbm=0.703
+  outer 2024清明: anchor M4_lgbm alpha 0.25 gate cheap_log_s:rhdR:lam=0.0001 inner 5.4339
+     B0_weekday=0.020 B1_lookup_=0.028 B1_lookup=0.081 B1_lookup_=0.023 M1b_ridge=0.008 M2_knn=0.045 M3_kmeans=0.007 M4_lgbm=0.785
+  outer 2024端午: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8896
+     B1_lookup_=0.064 B1_lookup=0.225 B1_lookup_=0.012 M1b_ridge=0.007 M2_knn=0.052 M4_lgbm=0.638
+    B0_weekday       mean 0.004 sd 0.007 range [0.000, 0.020]
+    B1_lookup_naive  mean 0.077 sd 0.060 range [0.028, 0.210]
+    B1_lookup        mean 0.174 sd 0.098 range [0.001, 0.260]
+    B1_lookup_norm   mean 0.008 sd 0.008 range [0.000, 0.023]
+    M1b_ridge        mean 0.004 sd 0.003 range [0.000, 0.008]
+    M2_knn           mean 0.051 sd 0.018 range [0.029, 0.086]
+    M3_kmeans        mean 0.003 sd 0.004 range [0.000, 0.011]
+    M4_lgbm          mean 0.679 sd 0.055 range [0.627, 0.785]
+
+2024春節 HELD OUT: anchor M4_lgbm alpha 0.5 gate cheap_log_s:rhbd:lam=0.03; gate features ['log_r', 'hb00-03', 'hb04-07', 'hb08-11', 'hb12-15', 'hb16-19', 'hb20-23', 'south']
+  effective weights on 2024春節 rows: {'B1_lookup_naive': 0.203, 'M2_knn': 0.082, 'M4_lgbm': 0.713, 'n_rows': 2496}
+    r<1.1      {'B1_lookup_naive': 0.232, 'M2_knn': 0.095, 'M4_lgbm': 0.671, 'n_rows': 1480}
+    1.1-1.3    {'B1_lookup_naive': 0.199, 'M2_knn': 0.084, 'M4_lgbm': 0.715, 'n_rows': 556}
+    1.3-1.6    {'B1_lookup_naive': 0.14, 'M2_knn': 0.051, 'M4_lgbm': 0.808, 'n_rows': 239}
+    >=1.6      {'B1_lookup_naive': 0.09, 'M2_knn': 0.02, 'M4_lgbm': 0.889, 'n_rows': 221}
+    MAE r<1.1    n=1478  shrunk gate   2.758  M4   2.745
+    MAE 1.1-1.3  n= 553  shrunk gate   7.721  M4   8.063
+    MAE 1.3-1.6  n= 238  shrunk gate  15.880  M4  15.505
+    MAE >=1.6    n= 221  shrunk gate  21.745  M4  20.522
+  MAE on 2024春節: 6.800 vs M4 6.723

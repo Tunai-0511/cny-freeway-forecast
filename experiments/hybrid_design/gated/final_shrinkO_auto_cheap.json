@@ -1,0 +1,194 @@
+{
+ "variant": "shrinkO_auto_cheap",
+ "nested_mae": 5.775243749327121,
+ "per_holiday": {
+  "2023中秋": 6.620729923059031,
+  "2023國慶": 4.126776714856793,
+  "2024元旦": 4.732504403085371,
+  "2024春節": 6.799524037689918,
+  "2024清明": 7.303256258727964,
+  "2024端午": 4.502376401098371
+ },
+ "final": {
+  "anchor": "M4_lgbm",
+  "alpha": 0.5,
+  "gate": "cheap_log_s:r:lam=0.0003",
+  "loho": 5.678691019919491,
+  "experts": [
+   "B0_weekday",
+   "B1_lookup_naive",
+   "B1_lookup",
+   "B1_lookup_norm",
+   "M1a_ols_main",
+   "M1b_ridge",
+   "M2_knn",
+   "M3_kmeans",
+   "M4_lgbm"
+  ],
+  "features": [
+   "log_r"
+  ],
+  "space": "log",
+  "summary": {
+   "overall": {
+    "B1_lookup_naive": 0.06,
+    "B1_lookup": 0.231,
+    "M2_knn": 0.055,
+    "M4_lgbm": 0.648,
+    "n_rows": 11328
+   },
+   "by_r_level": {
+    "r<1.1": {
+     "B1_lookup_naive": 0.043,
+     "B1_lookup": 0.345,
+     "M2_knn": 0.051,
+     "M4_lgbm": 0.553,
+     "n_rows": 6825
+    },
+    "1.1-1.3": {
+     "B1_lookup_naive": 0.102,
+     "B1_lookup": 0.085,
+     "M2_knn": 0.08,
+     "M4_lgbm": 0.726,
+     "n_rows": 2979
+    },
+    "1.3-1.6": {
+     "B1_lookup_naive": 0.075,
+     "B1_lookup": 0.002,
+     "M2_knn": 0.033,
+     "M4_lgbm": 0.89,
+     "n_rows": 946
+    },
+    ">=1.6": {
+     "B1_lookup_naive": 0.022,
+     "B1_lookup": 0.0,
+     "M2_knn": 0.004,
+     "M4_lgbm": 0.974,
+     "n_rows": 578
+    }
+   },
+   "by_hour_block": {
+    "00-03": {
+     "B1_lookup_naive": 0.032,
+     "B1_lookup": 0.383,
+     "M2_knn": 0.04,
+     "M4_lgbm": 0.538,
+     "n_rows": 1888
+    },
+    "04-07": {
+     "B1_lookup_naive": 0.052,
+     "B1_lookup": 0.294,
+     "M2_knn": 0.053,
+     "M4_lgbm": 0.593,
+     "n_rows": 1888
+    },
+    "08-11": {
+     "B1_lookup_naive": 0.08,
+     "B1_lookup": 0.141,
+     "M2_knn": 0.065,
+     "M4_lgbm": 0.707,
+     "n_rows": 1888
+    },
+    "12-15": {
+     "B1_lookup_naive": 0.077,
+     "B1_lookup": 0.113,
+     "M2_knn": 0.06,
+     "M4_lgbm": 0.744,
+     "n_rows": 1888
+    },
+    "16-19": {
+     "B1_lookup_naive": 0.072,
+     "B1_lookup": 0.147,
+     "M2_knn": 0.059,
+     "M4_lgbm": 0.714,
+     "n_rows": 1888
+    },
+    "20-23": {
+     "B1_lookup_naive": 0.047,
+     "B1_lookup": 0.305,
+     "M2_knn": 0.05,
+     "M4_lgbm": 0.59,
+     "n_rows": 1888
+    }
+   },
+   "by_direction": {
+    "S (south, going home)": {
+     "B1_lookup_naive": 0.06,
+     "B1_lookup": 0.236,
+     "M2_knn": 0.055,
+     "M4_lgbm": 0.642,
+     "n_rows": 5664
+    },
+    "N (north, returning)": {
+     "B1_lookup_naive": 0.06,
+     "B1_lookup": 0.225,
+     "M2_knn": 0.055,
+     "M4_lgbm": 0.653,
+     "n_rows": 5664
+    }
+   }
+  },
+  "cost_models": [
+   "B0_weekday",
+   "B1_lookup",
+   "B1_lookup_naive",
+   "B1_lookup_norm",
+   "M1a_ols_main",
+   "M1b_ridge",
+   "M2_knn",
+   "M3_kmeans",
+   "M4_lgbm"
+  ],
+  "cost_sec": 8.06184394354932
+ },
+ "stability": {
+  "B0_weekday": [
+   0.004,
+   0.007,
+   0.0,
+   0.02
+  ],
+  "B1_lookup_naive": [
+   0.077,
+   0.06,
+   0.028,
+   0.21
+  ],
+  "B1_lookup": [
+   0.174,
+   0.098,
+   0.001,
+   0.26
+  ],
+  "B1_lookup_norm": [
+   0.008,
+   0.008,
+   0.0,
+   0.023
+  ],
+  "M1b_ridge": [
+   0.004,
+   0.003,
+   0.0,
+   0.008
+  ],
+  "M2_knn": [
+   0.051,
+   0.018,
+   0.029,
+   0.086
+  ],
+  "M3_kmeans": [
+   0.003,
+   0.004,
+   0.0,
+   0.011
+  ],
+  "M4_lgbm": [
+   0.679,
+   0.055,
+   0.627,
+   0.785
+  ]
+ }
+}

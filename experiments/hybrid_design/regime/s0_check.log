@@ -1,0 +1,73 @@
+rows 11328 scored rows 11076
+M4_lgbm          MAE 5.8175 day 7.3564 bias -2.0658 n 11076
+B1_lookup_norm   MAE 6.2591 day 7.8299 bias -2.2171 n 11076
+ENS(recomputed)  MAE 5.9217 day 7.4854 bias -2.3462 n 11076
+  B0_weekday       MAE 9.7593 day 12.9528 bias -6.0765 cost     0.04s
+  B1_lookup_naive  MAE 7.3589 day 9.4299 bias -3.7938 cost     0.08s
+  B1_lookup        MAE 6.3744 day 8.0514 bias -3.5718 cost     0.08s
+  B1_lookup_norm   MAE 6.2591 day 7.8299 bias -2.2171 cost     0.08s
+  M1a_ols_main     MAE 11.2243 day 13.6290 bias -4.0748 cost     0.43s
+  M1b_ridge        MAE 6.5883 day 8.3691 bias -3.0118 cost     1.11s
+  M2_knn           MAE 6.7469 day 8.5996 bias -2.9792 cost     0.38s
+  M3_kmeans        MAE 7.8132 day 10.1639 bias -3.8670 cost     2.12s
+  M4_lgbm          MAE 5.8175 day 7.3564 bias -2.0658 cost     3.75s
+  M5_lstm          MAE 6.2776 day 7.9082 bias -2.8274 cost   386.89s
+  M6_moe           MAE 6.1889 day 7.8400 bias -2.7006 cost    48.95s
+
+usable rows per regime cell, per holiday:
+global
+   all                       1536  1714  1722  2490  1918  1696  total 11076
+cong3
+   r<1.1                      980  1072  1009  1478  1100  1003  total 6642
+   1.1<=r<1.3                 395   420   518   553   544   494  total 2924
+   r>=1.3                     161   222   195   459   274   199  total 1510
+cong4
+   r<1.1                      980  1072  1009  1478  1100  1003  total 6642
+   1.1<=r<1.3                 395   420   518   553   544   494  total 2924
+   1.3<=r<1.6                 110   130   139   238   174   142  total 933
+   r>=1.6                      51    92    56   221   100    57  total 577
+hour4
+   h0-5                       384   431   430   621   480   408  total 2754
+   h6-11                      384   432   432   621   480   432  total 2781
+   h12-17                     384   432   432   624   480   432  total 2784
+   h18-23                     384   419   428   624   478   424  total 2757
+pos3
+   pre+day1                   768   563   762   762   768   742  total 4365
+   middle                     192   383   192   960   384   192  total 2303
+   last+post                  576   768   768   768   766   762  total 4408
+pos5
+   pre                        576   371   570   570   576   550  total 3213
+   day1                       192   192   192   192   192   192  total 1152
+   middle                     192   383   192   960   384   192  total 2303
+   last                       192   192   192   192   192   192  total 1152
+   post                       384   576   576   576   574   570  total 3256
+dir2
+   S(home)                    768   857   858  1246   960   858  total 5547
+   N(return)                  768   857   864  1244   958   838  total 5529
+cong3_dir2
+   r<1.1 & S(home)            510   560   523   737   568   528  total 3426
+   r<1.1 & N(return)          470   512   486   741   532   475  total 3216
+   1.1<=r<1.3 & S(home)       184   199   244   283   260   237  total 1407
+   1.1<=r<1.3 & N(return)     211   221   274   270   284   257  total 1517
+   r>=1.3 & S(home)            74    98    91   226   132    93  total 714
+   r>=1.3 & N(return)          87   124   104   233   142   106  total 796
+pos3_dir2
+   pre+day1 & S(home)         384   281   378   382   384   384  total 2193
+   pre+day1 & N(return)       384   282   384   380   384   358  total 2172
+   middle & S(home)            96   192    96   480   192    96  total 1152
+   middle & N(return)          96   191    96   480   192    96  total 1151
+   last+post & S(home)        288   384   384   384   384   378  total 2202
+   last+post & N(return)      288   384   384   384   382   384  total 2206
+hour4_dir2
+   h0-5 & S(home)             192   215   214   312   240   212  total 1385
+   h0-5 & N(return)           192   216   216   309   240   196  total 1369
+   h6-11 & S(home)            192   216   216   310   240   216  total 1390
+   h6-11 & N(return)          192   216   216   311   240   216  total 1391
+   h12-17 & S(home)           192   216   216   312   240   216  total 1392
+   h12-17 & N(return)         192   216   216   312   240   216  total 1392
+   h18-23 & S(home)           192   210   212   312   240   214  total 1380
+   h18-23 & N(return)         192   209   216   312   238   210  total 1377
+
+LP on all 11076 rows: 0.06s
+{'B1_lookup_naive': 0.0799, 'M2_knn': 0.0932, 'M4_lgbm': 0.6599, 'M5_lstm': 0.167}
+in-sample MAE of that blend (optimistic, all 6 holidays): 5.695464290297607

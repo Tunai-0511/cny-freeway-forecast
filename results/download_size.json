@@ -1,0 +1,13 @@
+{
+ "first_day": "20210622",
+ "last_day": "20261005",
+ "days": 1932,
+ "days_measured": 1932,
+ "missing": [],
+ "bytes_total": 279652989414,
+ "bytes_median": 143475570,
+ "bytes_min": 42346287,
+ "bytes_max": 179281114,
+ "checked": "2026-12-17",
+ "url": "https://tisvcloud.freeway.gov.tw/history/TDCS/M06A/M06A_{d}.tar.gz"
+}

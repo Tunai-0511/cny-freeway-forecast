@@ -1,0 +1,6575 @@
+{
+ "model": "M5_lstm",
+ "selection": "valid 全部時段 MAE（5 個種子預測平均後）最小者",
+ "best": {
+  "tag": "layers2_lr0.01_scopeall_win_w3.0",
+  "cfg": {
+   "target": "resid",
+   "scope": "all",
+   "win_w": 3.0,
+   "hidden": 32,
+   "layers": 2,
+   "dropout": 0.1,
+   "lr": 0.01,
+   "wd": 0.0001,
+   "loss": "l1",
+   "delta": 1.0,
+   "batch": 128,
+   "max_epochs": 300,
+   "patience": 20,
+   "min_epochs": 5,
+   "refit": true,
+   "base_in": false,
+   "wt": "none",
+   "es": "seed"
+  },
+  "valid_mae": 6.277599865126065,
+  "valid_mae_day": 7.908245710305729
+ },
+ "grid": [
+  {
+   "tag": "scopeall_win_w3.0",
+   "stage": 1,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.654365200275778,
+   "mae_day": 8.458018472136404,
+   "mape": 0.05641139427479337,
+   "bias": -3.182300582372364,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.822008266679221,
+     "mae_day": 8.670243177995024
+    },
+    {
+     "seed": 1,
+     "mae": 6.996898971156149,
+     "mae_day": 8.866292310357094
+    },
+    {
+     "seed": 2,
+     "mae": 6.826048418845898,
+     "mae_day": 8.712201165474205
+    },
+    {
+     "seed": 3,
+     "mae": 6.885787759297677,
+     "mae_day": 8.756526871796968
+    },
+    {
+     "seed": 4,
+     "mae": 6.739763520228329,
+     "mae_day": 8.511188630104275
+    }
+   ],
+   "seed_mae_mean": 6.854101387241455,
+   "seed_mae_min": 6.739763520228329,
+   "seed_mae_max": 6.996898971156149,
+   "seed_mae_day_mean": 8.703290431145513,
+   "mae_cny": 8.34631202538357,
+   "mae_day_cny": 10.716697795713673,
+   "fit_sec_total": 219.19122194079682,
+   "pred_sec_total": 0.08757137320935726,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 22.89,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      1,
+      3,
+      27,
+      3,
+      3
+     ],
+     "sec_per_seed": [
+      3.92,
+      3.25,
+      8.37,
+      3.04,
+      3.36
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 35.33,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      28,
+      21,
+      18,
+      22,
+      5
+     ],
+     "sec_per_seed": [
+      9.4,
+      7.21,
+      6.53,
+      8.07,
+      3.8
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 13.81,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      3.01,
+      2.54,
+      2.53,
+      2.67,
+      2.68
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 46.33,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      36,
+      12,
+      21,
+      38,
+      11
+     ],
+     "sec_per_seed": [
+      11.22,
+      5.92,
+      9.16,
+      13.85,
+      5.78
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 75.04,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      39,
+      23,
+      43,
+      56,
+      51
+     ],
+     "sec_per_seed": [
+      15.52,
+      9.89,
+      14.48,
+      17.71,
+      16.93
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 25.78,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      14,
+      18,
+      1,
+      2
+     ],
+     "sec_per_seed": [
+      3.61,
+      6.93,
+      8.07,
+      3.37,
+      3.38
+     ]
+    }
+   ],
+   "wall_sec": 219.38495210499968
+  },
+  {
+   "tag": "targetdirect",
+   "stage": 1,
+   "cfg": {
+    "target": "direct",
+    "scope": "win",
+    "win_w": 1.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.73335611750372,
+   "mae_day": 8.673834824883912,
+   "mape": 0.05564315508864938,
+   "bias": -3.5025374838903582,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 7.4276199832512315,
+     "mae_day": 9.639088311851346
+    },
+    {
+     "seed": 1,
+     "mae": 7.812880588541026,
+     "mae_day": 10.115207078442696
+    },
+    {
+     "seed": 2,
+     "mae": 7.004396660849442,
+     "mae_day": 9.042878323816154
+    },
+    {
+     "seed": 3,
+     "mae": 7.04897250479725,
+     "mae_day": 9.104338676070192
+    },
+    {
+     "seed": 4,
+     "mae": 6.887920280714019,
+     "mae_day": 8.881895359004574
+    }
+   ],
+   "seed_mae_mean": 7.236358003630594,
+   "seed_mae_min": 6.887920280714019,
+   "seed_mae_max": 7.812880588541026,
+   "seed_mae_day_mean": 9.356681549836992,
+   "mae_cny": 9.160857179296482,
+   "mae_day_cny": 12.1028569315774,
+   "fit_sec_total": 89.49600932898466,
+   "pred_sec_total": 0.06605008500628173,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 17.24,
+     "n_seq": 1080,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      43,
+      45,
+      42,
+      75,
+      53
+     ],
+     "sec_per_seed": [
+      4.02,
+      2.97,
+      2.52,
+      4.13,
+      3.07
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 15.47,
+     "n_seq": 1080,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      43,
+      45,
+      42,
+      75,
+      53
+     ],
+     "sec_per_seed": [
+      2.9,
+      2.81,
+      2.49,
+      4.19,
+      3.03
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 12.76,
+     "n_seq": 1160,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      43,
+      22,
+      57,
+      47,
+      30
+     ],
+     "sec_per_seed": [
+      2.74,
+      1.58,
+      3.29,
+      2.99,
+      2.1
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 15.64,
+     "n_seq": 1264,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      42,
+      56,
+      28,
+      50,
+      36
+     ],
+     "sec_per_seed": [
+      3.04,
+      4.05,
+      2.29,
+      3.74,
+      2.48
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 16.59,
+     "n_seq": 1296,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      42,
+      80,
+      46,
+      49,
+      53
+     ],
+     "sec_per_seed": [
+      2.64,
+      4.51,
+      2.81,
+      3.16,
+      3.43
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 11.8,
+     "n_seq": 1392,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      29,
+      30,
+      29,
+      30,
+      35
+     ],
+     "sec_per_seed": [
+      2.18,
+      2.2,
+      2.15,
+      2.3,
+      2.92
+     ]
+    }
+   ],
+   "wall_sec": 89.68820929294452
+  },
+  {
+   "tag": "scopeall_targetdirect_win_w3.0",
+   "stage": 1,
+   "cfg": {
+    "target": "direct",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.825233298644053,
+   "mae_day": 8.794692308746663,
+   "mape": 0.0559864944581949,
+   "bias": -3.90494564490952,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 7.195204857292198,
+     "mae_day": 9.279051864405469
+    },
+    {
+     "seed": 1,
+     "mae": 7.097627908123337,
+     "mae_day": 9.17969954708396
+    },
+    {
+     "seed": 2,
+     "mae": 7.461420292544556,
+     "mae_day": 9.585639176799525
+    },
+    {
+     "seed": 3,
+     "mae": 7.324107184731777,
+     "mae_day": 9.544386489499836
+    },
+    {
+     "seed": 4,
+     "mae": 7.221747174131811,
+     "mae_day": 9.358058096136197
+    }
+   ],
+   "seed_mae_mean": 7.260021483364736,
+   "seed_mae_min": 7.097627908123337,
+   "seed_mae_max": 7.461420292544556,
+   "seed_mae_day_mean": 9.389367034784998,
+   "mae_cny": 8.510482860956754,
+   "mae_day_cny": 11.0626517345895,
+   "fit_sec_total": 360.8102324701613,
+   "pred_sec_total": 0.0688920138636604,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 52.51,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      22,
+      31,
+      20,
+      49,
+      43
+     ],
+     "sec_per_seed": [
+      8.84,
+      9.56,
+      6.96,
+      13.67,
+      12.7
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 54.81,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      43,
+      51,
+      19,
+      42,
+      42
+     ],
+     "sec_per_seed": [
+      11.56,
+      12.38,
+      5.91,
+      12.33,
+      12.55
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 69.45,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      36,
+      40,
+      43,
+      65,
+      44
+     ],
+     "sec_per_seed": [
+      12.64,
+      13.62,
+      13.51,
+      17.52,
+      12.06
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 51.51,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      32,
+      22,
+      30,
+      16,
+      53
+     ],
+     "sec_per_seed": [
+      10.74,
+      7.76,
+      10.15,
+      6.81,
+      15.96
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 87.41,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      60,
+      68,
+      70,
+      39,
+      46
+     ],
+     "sec_per_seed": [
+      17.75,
+      21.01,
+      20.51,
+      12.96,
+      15.1
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 45.11,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      24,
+      20,
+      28,
+      28,
+      10
+     ],
+     "sec_per_seed": [
+      10.37,
+      8.41,
+      10.77,
+      10.12,
+      5.35
+     ]
+    }
+   ],
+   "wall_sec": 360.9788104869658
+  },
+  {
+   "tag": "base",
+   "stage": 1,
+   "cfg": {
+    "target": "resid",
+    "scope": "win",
+    "win_w": 1.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 7.05472378364816,
+   "mae_day": 9.023268019558355,
+   "mape": 0.05939439601888915,
+   "bias": -3.4593987390233556,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 7.656654118530715,
+     "mae_day": 9.846766233150719
+    },
+    {
+     "seed": 1,
+     "mae": 7.1611445418106845,
+     "mae_day": 9.119841222579003
+    },
+    {
+     "seed": 2,
+     "mae": 7.158012978038099,
+     "mae_day": 9.1392691027476
+    },
+    {
+     "seed": 3,
+     "mae": 7.160799039139826,
+     "mae_day": 9.132280794201517
+    },
+    {
+     "seed": 4,
+     "mae": 7.048376314333285,
+     "mae_day": 8.963792780212442
+    }
+   ],
+   "seed_mae_mean": 7.236997398370521,
+   "seed_mae_min": 7.048376314333285,
+   "seed_mae_max": 7.656654118530715,
+   "seed_mae_day_mean": 9.240390026578257,
+   "mae_cny": 10.839487403048478,
+   "mae_day_cny": 14.346142214378627,
+   "fit_sec_total": 60.2689798430074,
+   "pred_sec_total": 0.09708231699187309,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 6.49,
+     "n_seq": 1080,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      8,
+      5,
+      6,
+      7,
+      5
+     ],
+     "sec_per_seed": [
+      2.08,
+      0.84,
+      0.89,
+      0.96,
+      0.82
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 4.28,
+     "n_seq": 1080,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      8,
+      5,
+      6,
+      7,
+      5
+     ],
+     "sec_per_seed": [
+      0.97,
+      0.77,
+      0.67,
+      0.8,
+      0.79
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 3.63,
+     "n_seq": 1160,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "sec_per_seed": [
+      0.7,
+      0.69,
+      0.65,
+      0.63,
+      0.66
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 18.39,
+     "n_seq": 1264,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      65,
+      35,
+      62,
+      35,
+      61
+     ],
+     "sec_per_seed": [
+      4.58,
+      2.81,
+      4.13,
+      2.39,
+      4.11
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 22.43,
+     "n_seq": 1296,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      62,
+      65,
+      49,
+      59,
+      68
+     ],
+     "sec_per_seed": [
+      4.33,
+      4.85,
+      3.73,
+      4.18,
+      4.91
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 5.05,
+     "n_seq": 1392,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      1,
+      7,
+      1,
+      8,
+      2
+     ],
+     "sec_per_seed": [
+      0.65,
+      1.19,
+      0.84,
+      1.16,
+      0.82
+     ]
+    }
+   ],
+   "wall_sec": 60.45869320293423
+  },
+  {
+   "tag": "layers2_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.372409163924344,
+   "mae_day": 8.024716521174764,
+   "mape": 0.0549617846756389,
+   "bias": -2.9588999118069843,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.371781354102297,
+     "mae_day": 7.969671284819736
+    },
+    {
+     "seed": 1,
+     "mae": 6.756219550383317,
+     "mae_day": 8.572895664029948
+    },
+    {
+     "seed": 2,
+     "mae": 7.169321793453342,
+     "mae_day": 9.130305507466296
+    },
+    {
+     "seed": 3,
+     "mae": 6.302094316937732,
+     "mae_day": 7.912856737580849
+    },
+    {
+     "seed": 4,
+     "mae": 6.7289764174962485,
+     "mae_day": 8.433669290956956
+    }
+   ],
+   "seed_mae_mean": 6.665678686474587,
+   "seed_mae_min": 6.302094316937732,
+   "seed_mae_max": 7.169321793453342,
+   "seed_mae_day_mean": 8.403879696970757,
+   "mae_cny": 7.5549372498552705,
+   "mae_day_cny": 9.495719113187803,
+   "fit_sec_total": 427.5784957881551,
+   "pred_sec_total": 0.6032304457621649,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 76.24,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      14,
+      10,
+      1,
+      31,
+      43
+     ],
+     "sec_per_seed": [
+      12.91,
+      10.15,
+      5.84,
+      20.3,
+      25.72
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 63.12,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      11,
+      22,
+      15,
+      2,
+      23
+     ],
+     "sec_per_seed": [
+      11.01,
+      16.29,
+      12.43,
+      6.11,
+      16.92
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 40.66,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      9,
+      1,
+      4,
+      1
+     ],
+     "sec_per_seed": [
+      7.56,
+      10.74,
+      6.74,
+      8.48,
+      6.7
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 105.22,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      13,
+      46,
+      29,
+      18,
+      17
+     ],
+     "sec_per_seed": [
+      14.06,
+      33.58,
+      23.49,
+      16.95,
+      16.71
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 112.74,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      29,
+      35,
+      37,
+      44,
+      60
+     ],
+     "sec_per_seed": [
+      24.6,
+      24.84,
+      19.88,
+      19.6,
+      23.34
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 29.58,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      7,
+      18,
+      1,
+      2
+     ],
+     "sec_per_seed": [
+      4.82,
+      6.39,
+      9.83,
+      3.85,
+      4.23
+     ]
+    }
+   ],
+   "wall_sec": 428.2737294130493
+  },
+  {
+   "tag": "hidden64_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 64,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.429188237647128,
+   "mae_day": 8.123924373406776,
+   "mape": 0.05531988483089738,
+   "bias": -2.692303173169111,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.40363936652724,
+     "mae_day": 8.017840553629254
+    },
+    {
+     "seed": 1,
+     "mae": 6.492965303943169,
+     "mae_day": 8.177015982379565
+    },
+    {
+     "seed": 2,
+     "mae": 6.859786364275304,
+     "mae_day": 8.740038433414066
+    },
+    {
+     "seed": 3,
+     "mae": 6.799828833932144,
+     "mae_day": 8.602005626844186
+    },
+    {
+     "seed": 4,
+     "mae": 6.769718528523089,
+     "mae_day": 8.607386999440948
+    }
+   ],
+   "seed_mae_mean": 6.665187679440189,
+   "seed_mae_min": 6.40363936652724,
+   "seed_mae_max": 6.859786364275304,
+   "seed_mae_day_mean": 8.428857519141605,
+   "mae_cny": 7.798528612997341,
+   "mae_day_cny": 9.831630594783201,
+   "fit_sec_total": 381.49246485496406,
+   "pred_sec_total": 0.5504650541115552,
+   "n_params": 57473,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 57.3,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      18,
+      6,
+      26,
+      1,
+      24
+     ],
+     "sec_per_seed": [
+      13.14,
+      7.12,
+      15.99,
+      5.11,
+      14.61
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 58.2,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      11,
+      15,
+      17,
+      13,
+      21
+     ],
+     "sec_per_seed": [
+      9.65,
+      11.64,
+      12.43,
+      10.42,
+      13.72
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 37.19,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      18,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      13.66,
+      5.89,
+      5.7,
+      5.8,
+      5.7
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 77.8,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      13,
+      17,
+      22,
+      16,
+      25
+     ],
+     "sec_per_seed": [
+      12.42,
+      14.54,
+      17.35,
+      13.94,
+      19.08
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 127.93,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      37,
+      34,
+      33,
+      47,
+      55
+     ],
+     "sec_per_seed": [
+      26.55,
+      25.22,
+      24.82,
+      28.5,
+      22.33
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 23.08,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      12,
+      6,
+      2
+     ],
+     "sec_per_seed": [
+      3.78,
+      3.38,
+      7.27,
+      5.15,
+      3.02
+     ]
+    }
+   ],
+   "wall_sec": 382.1434898339212
+  },
+  {
+   "tag": "hidden16_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 16,
+    "layers": 1,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.525214968616208,
+   "mae_day": 8.248387249235753,
+   "mape": 0.05554676904488647,
+   "bias": -3.2089610987394557,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.816061706745567,
+     "mae_day": 8.63028712846092
+    },
+    {
+     "seed": 1,
+     "mae": 6.5879690020751625,
+     "mae_day": 8.272370090298288
+    },
+    {
+     "seed": 2,
+     "mae": 6.871917935550006,
+     "mae_day": 8.672255392817142
+    },
+    {
+     "seed": 3,
+     "mae": 7.063583439994414,
+     "mae_day": 8.9864431408477
+    },
+    {
+     "seed": 4,
+     "mae": 6.437067995591714,
+     "mae_day": 8.13769479815033
+    }
+   ],
+   "seed_mae_mean": 6.755320015991373,
+   "seed_mae_min": 6.437067995591714,
+   "seed_mae_max": 7.063583439994414,
+   "seed_mae_day_mean": 8.539810110114875,
+   "mae_cny": 8.123082682161874,
+   "mae_day_cny": 10.342757190876354,
+   "fit_sec_total": 320.50662580807693,
+   "pred_sec_total": 0.5732166051166132,
+   "n_params": 8225,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 50.75,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      17,
+      6,
+      13,
+      62,
+      3
+     ],
+     "sec_per_seed": [
+      9.52,
+      5.24,
+      7.44,
+      22.94,
+      4.39
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 54.23,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      55,
+      23,
+      25,
+      2,
+      6
+     ],
+     "sec_per_seed": [
+      21.53,
+      11.05,
+      11.68,
+      4.21,
+      5.38
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 21.27,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      2,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      4.51,
+      4.02,
+      4.07,
+      4.13,
+      4.14
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 75.08,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      27,
+      31,
+      21,
+      49,
+      14
+     ],
+     "sec_per_seed": [
+      14.32,
+      15.55,
+      12.22,
+      23.0,
+      9.49
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 89.27,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      38,
+      13,
+      51,
+      32,
+      27
+     ],
+     "sec_per_seed": [
+      20.2,
+      9.83,
+      25.44,
+      17.71,
+      15.57
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 29.91,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      2,
+      6,
+      1
+     ],
+     "sec_per_seed": [
+      5.98,
+      5.67,
+      5.75,
+      6.99,
+      5.04
+     ]
+    }
+   ],
+   "wall_sec": 321.1659808430122
+  },
+  {
+   "tag": "dropout0.3_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.3,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.631541010215631,
+   "mae_day": 8.425890366567007,
+   "mape": 0.05629078262914714,
+   "bias": -3.315175468891191,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.898793973509317,
+     "mae_day": 8.760321092195973
+    },
+    {
+     "seed": 1,
+     "mae": 6.5363059073278755,
+     "mae_day": 8.219816320885446
+    },
+    {
+     "seed": 2,
+     "mae": 7.183878893214936,
+     "mae_day": 9.191996137978391
+    },
+    {
+     "seed": 3,
+     "mae": 6.852502578835421,
+     "mae_day": 8.712000344933317
+    },
+    {
+     "seed": 4,
+     "mae": 6.909794931873415,
+     "mae_day": 8.769254102382865
+    }
+   ],
+   "seed_mae_mean": 6.876255256952193,
+   "seed_mae_min": 6.5363059073278755,
+   "seed_mae_max": 7.183878893214936,
+   "seed_mae_day_mean": 8.730677599675198,
+   "mae_cny": 8.693240354137853,
+   "mae_day_cny": 11.268789334243499,
+   "fit_sec_total": 356.45294118404854,
+   "pred_sec_total": 0.46271780494134873,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 44.61,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      3,
+      35,
+      21,
+      13
+     ],
+     "sec_per_seed": [
+      5.23,
+      4.47,
+      15.2,
+      10.61,
+      7.82
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 54.55,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      11,
+      7,
+      34,
+      21,
+      37
+     ],
+     "sec_per_seed": [
+      7.12,
+      5.9,
+      14.9,
+      10.55,
+      15.74
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 24.97,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      11,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      4.73,
+      7.55,
+      4.05,
+      4.13,
+      4.1
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 74.68,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      27,
+      12,
+      34,
+      43,
+      25
+     ],
+     "sec_per_seed": [
+      14.33,
+      8.49,
+      16.86,
+      20.56,
+      13.92
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 126.08,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      74,
+      16,
+      69,
+      42,
+      51
+     ],
+     "sec_per_seed": [
+      35.01,
+      11.01,
+      33.18,
+      21.73,
+      24.64
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 31.56,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      9,
+      4,
+      13,
+      1,
+      13
+     ],
+     "sec_per_seed": [
+      7.24,
+      5.38,
+      8.04,
+      3.43,
+      6.96
+     ]
+    }
+   ],
+   "wall_sec": 357.00997783697676
+  },
+  {
+   "tag": "dropout0.5_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.5,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.639589839749166,
+   "mae_day": 8.442197024111978,
+   "mape": 0.055909037905012685,
+   "bias": -3.286603906441855,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.657966871022132,
+     "mae_day": 8.450740832680609
+    },
+    {
+     "seed": 1,
+     "mae": 6.4215073049080384,
+     "mae_day": 8.067332998487643
+    },
+    {
+     "seed": 2,
+     "mae": 7.228534198623911,
+     "mae_day": 9.28395025268489
+    },
+    {
+     "seed": 3,
+     "mae": 7.086474636075427,
+     "mae_day": 9.046964792258096
+    },
+    {
+     "seed": 4,
+     "mae": 6.829796688431469,
+     "mae_day": 8.655950752533132
+    }
+   ],
+   "seed_mae_mean": 6.844855939812196,
+   "seed_mae_min": 6.4215073049080384,
+   "seed_mae_max": 7.228534198623911,
+   "seed_mae_day_mean": 8.700987925728873,
+   "mae_cny": 8.529154535574458,
+   "mae_day_cny": 11.00715179837319,
+   "fit_sec_total": 372.81107749510556,
+   "pred_sec_total": 0.4686024789698422,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 51.63,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      9,
+      39,
+      29,
+      4,
+      13
+     ],
+     "sec_per_seed": [
+      7.48,
+      16.51,
+      13.4,
+      4.95,
+      7.91
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 60.47,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      28,
+      37,
+      42,
+      8,
+      6
+     ],
+     "sec_per_seed": [
+      13.44,
+      16.37,
+      18.17,
+      6.27,
+      5.87
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 40.4,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      2,
+      36,
+      13,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      4.57,
+      17.3,
+      9.19,
+      4.41,
+      4.52
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 100.66,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      27,
+      16,
+      77,
+      24,
+      47
+     ],
+     "sec_per_seed": [
+      15.21,
+      10.96,
+      35.74,
+      14.58,
+      23.75
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 98.76,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      42,
+      63,
+      22,
+      39,
+      27
+     ],
+     "sec_per_seed": [
+      23.11,
+      32.39,
+      13.68,
+      17.78,
+      11.3
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 20.88,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      4,
+      2,
+      6,
+      2
+     ],
+     "sec_per_seed": [
+      4.19,
+      4.59,
+      3.6,
+      4.87,
+      3.17
+     ]
+    }
+   ],
+   "wall_sec": 373.3760046850657
+  },
+  {
+   "tag": "dropout0.0_scopeall_win_w3.0",
+   "stage": 2,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 1,
+    "dropout": 0.0,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.683882176271232,
+   "mae_day": 8.471140528691778,
+   "mape": 0.056569059736369116,
+   "bias": -3.2304344724207557,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.6769226372792465,
+     "mae_day": 8.389999536276092
+    },
+    {
+     "seed": 1,
+     "mae": 6.860823475662186,
+     "mae_day": 8.64717463735216
+    },
+    {
+     "seed": 2,
+     "mae": 7.5193569438023795,
+     "mae_day": 9.653873359859045
+    },
+    {
+     "seed": 3,
+     "mae": 6.69038253476797,
+     "mae_day": 8.471118089639964
+    },
+    {
+     "seed": 4,
+     "mae": 7.152950489002275,
+     "mae_day": 9.040399619694288
+    }
+   ],
+   "seed_mae_mean": 6.980087216102811,
+   "seed_mae_min": 6.6769226372792465,
+   "seed_mae_max": 7.5193569438023795,
+   "seed_mae_day_mean": 8.84051304856431,
+   "mae_cny": 8.472458033929007,
+   "mae_day_cny": 10.875170120884125,
+   "fit_sec_total": 339.32909671694506,
+   "pred_sec_total": 0.5593687110813335,
+   "n_params": 20545,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 43.81,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      3,
+      40,
+      23,
+      4
+     ],
+     "sec_per_seed": [
+      5.01,
+      4.49,
+      16.8,
+      11.24,
+      4.92
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 55.94,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      25,
+      24,
+      34,
+      27,
+      5
+     ],
+     "sec_per_seed": [
+      11.66,
+      11.37,
+      14.9,
+      12.47,
+      5.19
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 21.67,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      4.33,
+      4.19,
+      4.2,
+      4.25,
+      4.28
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 81.23,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      26,
+      9,
+      58,
+      36,
+      26
+     ],
+     "sec_per_seed": [
+      13.99,
+      7.67,
+      26.29,
+      18.49,
+      14.33
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 107.14,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      42,
+      45,
+      43,
+      10,
+      63
+     ],
+     "sec_per_seed": [
+      22.14,
+      23.05,
+      22.28,
+      8.75,
+      30.43
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 29.53,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      10,
+      5,
+      1,
+      2
+     ],
+     "sec_per_seed": [
+      5.88,
+      8.55,
+      5.65,
+      4.29,
+      4.65
+     ]
+    }
+   ],
+   "wall_sec": 339.98547828395385
+  },
+  {
+   "tag": "layers2_lr0.01_scopeall_win_w3.0",
+   "stage": 3,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.277599865126065,
+   "mae_day": 7.908245710305729,
+   "mape": 0.05385000844622464,
+   "bias": -2.8273766385560064,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.451408042993594,
+     "mae_day": 8.149460019788695
+    },
+    {
+     "seed": 1,
+     "mae": 6.654724347039342,
+     "mae_day": 8.432012221133329
+    },
+    {
+     "seed": 2,
+     "mae": 6.90277384640965,
+     "mae_day": 8.76529925733162
+    },
+    {
+     "seed": 3,
+     "mae": 6.433237878198492,
+     "mae_day": 8.044087705579004
+    },
+    {
+     "seed": 4,
+     "mae": 6.634209205706876,
+     "mae_day": 8.37117916075602
+    }
+   ],
+   "seed_mae_mean": 6.615270664069589,
+   "seed_mae_min": 6.433237878198492,
+   "seed_mae_max": 6.90277384640965,
+   "seed_mae_day_mean": 8.352407672917733,
+   "mae_cny": 7.249915774414856,
+   "mae_day_cny": 9.06299259549166,
+   "fit_sec_total": 386.3397857078817,
+   "pred_sec_total": 0.5541839310899377,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 50.25,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      23,
+      10,
+      8,
+      1,
+      23
+     ],
+     "sec_per_seed": [
+      14.57,
+      8.47,
+      7.58,
+      4.72,
+      13.78
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 56.4,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      17,
+      20,
+      23,
+      21
+     ],
+     "sec_per_seed": [
+      5.04,
+      11.35,
+      12.77,
+      13.94,
+      12.96
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 37.21,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      17,
+      4,
+      1
+     ],
+     "sec_per_seed": [
+      6.23,
+      5.84,
+      12.46,
+      6.86,
+      5.47
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 74.8,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      39,
+      12,
+      34,
+      10,
+      5
+     ],
+     "sec_per_seed": [
+      24.08,
+      11.17,
+      21.31,
+      10.04,
+      7.79
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 130.6,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      25,
+      92,
+      27,
+      32,
+      39
+     ],
+     "sec_per_seed": [
+      18.38,
+      52.69,
+      19.39,
+      19.73,
+      19.98
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 37.06,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      9,
+      10,
+      2,
+      4,
+      13
+     ],
+     "sec_per_seed": [
+      8.1,
+      8.75,
+      5.31,
+      5.54,
+      8.9
+     ]
+    }
+   ],
+   "wall_sec": 386.9791321819648
+  },
+  {
+   "tag": "layers2_scopeall_wd0.1_win_w3.0",
+   "stage": 3,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.1,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.301486461749492,
+   "mae_day": 7.92648893547261,
+   "mape": 0.05391691629448489,
+   "bias": -2.8290228021191446,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.413170589694102,
+     "mae_day": 8.068415134036066
+    },
+    {
+     "seed": 1,
+     "mae": 6.539968445351612,
+     "mae_day": 8.252416962859822
+    },
+    {
+     "seed": 2,
+     "mae": 6.687572885400532,
+     "mae_day": 8.417524639212688
+    },
+    {
+     "seed": 3,
+     "mae": 6.6776600451754815,
+     "mae_day": 8.414441870590057
+    },
+    {
+     "seed": 4,
+     "mae": 6.745491485528429,
+     "mae_day": 8.495000246718398
+    }
+   ],
+   "seed_mae_mean": 6.612772690230031,
+   "seed_mae_min": 6.413170589694102,
+   "seed_mae_max": 6.745491485528429,
+   "seed_mae_day_mean": 8.329559770683407,
+   "mae_cny": 7.149527236998631,
+   "mae_day_cny": 8.919236696209156,
+   "fit_sec_total": 395.5631340321852,
+   "pred_sec_total": 0.5439758289139718,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 69.64,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      17,
+      24,
+      1,
+      40,
+      32
+     ],
+     "sec_per_seed": [
+      12.03,
+      13.87,
+      4.82,
+      20.45,
+      17.33
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 78.25,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      24,
+      29,
+      26,
+      56,
+      4
+     ],
+     "sec_per_seed": [
+      14.07,
+      16.26,
+      14.62,
+      26.94,
+      6.01
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 38.54,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      5,
+      1,
+      20,
+      1
+     ],
+     "sec_per_seed": [
+      6.32,
+      7.22,
+      5.44,
+      13.84,
+      5.33
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 70.2,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      32,
+      15,
+      17,
+      10,
+      20
+     ],
+     "sec_per_seed": [
+      19.78,
+      12.28,
+      12.92,
+      10.16,
+      14.63
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 100.53,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      42,
+      34,
+      7,
+      75,
+      4
+     ],
+     "sec_per_seed": [
+      26.54,
+      22.94,
+      8.9,
+      35.85,
+      5.89
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 38.4,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      35,
+      4,
+      2
+     ],
+     "sec_per_seed": [
+      5.73,
+      5.35,
+      17.9,
+      4.59,
+      4.37
+     ]
+    }
+   ],
+   "wall_sec": 396.19384117994923
+  },
+  {
+   "tag": "layers2_scopeall_wd1.0_win_w3.0",
+   "stage": 3,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 1.0,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.382752840196352,
+   "mae_day": 8.026771293365222,
+   "mape": 0.054275805644091825,
+   "bias": -2.8365261739152423,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.301311299410943,
+     "mae_day": 7.888583941856984
+    },
+    {
+     "seed": 1,
+     "mae": 6.585553177197301,
+     "mae_day": 8.273776657699944
+    },
+    {
+     "seed": 2,
+     "mae": 6.517013884223915,
+     "mae_day": 8.210177620855784
+    },
+    {
+     "seed": 3,
+     "mae": 6.504188989916385,
+     "mae_day": 8.192371018089586
+    },
+    {
+     "seed": 4,
+     "mae": 6.546240142214886,
+     "mae_day": 8.222128721764886
+    }
+   ],
+   "seed_mae_mean": 6.490861498592686,
+   "seed_mae_min": 6.301311299410943,
+   "seed_mae_max": 6.585553177197301,
+   "seed_mae_day_mean": 8.157407592053437,
+   "mae_cny": 7.001883697135013,
+   "mae_day_cny": 8.618126019274563,
+   "fit_sec_total": 430.14214372308925,
+   "pred_sec_total": 0.48847444797866046,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 109.87,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      29,
+      56,
+      28,
+      74,
+      22
+     ],
+     "sec_per_seed": [
+      17.54,
+      27.5,
+      15.79,
+      34.69,
+      13.2
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 92.07,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      32,
+      66,
+      18,
+      17,
+      30
+     ],
+     "sec_per_seed": [
+      17.67,
+      32.68,
+      12.39,
+      11.89,
+      17.08
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 58.76,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      27,
+      14,
+      13,
+      4,
+      11
+     ],
+     "sec_per_seed": [
+      17.77,
+      11.81,
+      11.45,
+      7.1,
+      10.24
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 77.7,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      39,
+      8,
+      21,
+      21,
+      21
+     ],
+     "sec_per_seed": [
+      25.02,
+      9.53,
+      15.8,
+      14.52,
+      12.4
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 50.02,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      13,
+      18,
+      13,
+      27,
+      6
+     ],
+     "sec_per_seed": [
+      9.8,
+      11.41,
+      9.79,
+      13.47,
+      5.12
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 41.71,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      2,
+      15,
+      18,
+      18,
+      13
+     ],
+     "sec_per_seed": [
+      4.76,
+      9.11,
+      9.78,
+      9.14,
+      8.48
+     ]
+    }
+   ],
+   "wall_sec": 430.7093116720207
+  },
+  {
+   "tag": "layers2_lr0.001_scopeall_win_w3.0",
+   "stage": 3,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.585454010539485,
+   "mae_day": 8.301014949101592,
+   "mape": 0.05659772097588484,
+   "bias": -2.796227427331205,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.384168027369021,
+     "mae_day": 8.003993818838518
+    },
+    {
+     "seed": 1,
+     "mae": 7.261425047541269,
+     "mae_day": 9.171000216537928
+    },
+    {
+     "seed": 2,
+     "mae": 6.795009183291917,
+     "mae_day": 8.601415151050725
+    },
+    {
+     "seed": 3,
+     "mae": 7.03727714392691,
+     "mae_day": 8.941263245775014
+    },
+    {
+     "seed": 4,
+     "mae": 6.740986079745681,
+     "mae_day": 8.506065249683548
+    }
+   ],
+   "seed_mae_mean": 6.843773096374958,
+   "seed_mae_min": 6.384168027369021,
+   "seed_mae_max": 7.261425047541269,
+   "seed_mae_day_mean": 8.644747536377148,
+   "mae_cny": 7.956012789139227,
+   "mae_day_cny": 10.112647256998747,
+   "fit_sec_total": 372.36465109384153,
+   "pred_sec_total": 0.5547599048586562,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 54.64,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      17,
+      6,
+      3,
+      31,
+      20
+     ],
+     "sec_per_seed": [
+      12.06,
+      6.73,
+      5.67,
+      16.69,
+      12.33
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 42.84,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      26,
+      4,
+      2,
+      17,
+      1
+     ],
+     "sec_per_seed": [
+      15.02,
+      5.85,
+      5.33,
+      11.58,
+      4.71
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 27.11,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "sec_per_seed": [
+      5.29,
+      5.35,
+      5.36,
+      5.45,
+      5.28
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 65.13,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      8,
+      31,
+      17,
+      17,
+      9
+     ],
+     "sec_per_seed": [
+      8.97,
+      19.97,
+      13.24,
+      13.26,
+      9.27
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 144.38,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      29,
+      60,
+      13,
+      67,
+      63
+     ],
+     "sec_per_seed": [
+      20.2,
+      36.26,
+      12.11,
+      40.11,
+      35.28
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 38.25,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      16,
+      4,
+      2,
+      12,
+      2
+     ],
+     "sec_per_seed": [
+      11.27,
+      6.32,
+      5.24,
+      9.78,
+      5.18
+     ]
+    }
+   ],
+   "wall_sec": 373.01410808297805
+  },
+  {
+   "tag": "layers2_losshuber_scopeall_win_w3.0",
+   "stage": 3,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.003,
+    "wd": 0.0001,
+    "loss": "huber",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.6132522036922134,
+   "mae_day": 8.337570472188261,
+   "mape": 0.056404407960656176,
+   "bias": -2.970235832083358,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.948868957990139,
+     "mae_day": 8.820724661889594
+    },
+    {
+     "seed": 1,
+     "mae": 7.097871718847552,
+     "mae_day": 8.962242498605208
+    },
+    {
+     "seed": 2,
+     "mae": 6.908019313742029,
+     "mae_day": 8.652115408331262
+    },
+    {
+     "seed": 3,
+     "mae": 6.995857697283613,
+     "mae_day": 8.825635894480422
+    },
+    {
+     "seed": 4,
+     "mae": 6.7746258703229145,
+     "mae_day": 8.568976239761218
+    }
+   ],
+   "seed_mae_mean": 6.945048711637249,
+   "seed_mae_min": 6.7746258703229145,
+   "seed_mae_max": 7.097871718847552,
+   "seed_mae_day_mean": 8.765938940613541,
+   "mae_cny": 8.118657346453233,
+   "mae_day_cny": 10.3841148017853,
+   "fit_sec_total": 321.4075132472208,
+   "pred_sec_total": 0.6233362547354773,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 46.26,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      18,
+      10,
+      1,
+      1,
+      28
+     ],
+     "sec_per_seed": [
+      12.12,
+      8.15,
+      4.66,
+      4.74,
+      15.42
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 46.66,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      23,
+      13,
+      17,
+      5
+     ],
+     "sec_per_seed": [
+      5.24,
+      13.41,
+      9.75,
+      11.3,
+      6.63
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 28.78,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      1,
+      2,
+      3
+     ],
+     "sec_per_seed": [
+      6.07,
+      5.73,
+      4.96,
+      5.56,
+      6.08
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 77.43,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      38,
+      19,
+      21,
+      18,
+      15
+     ],
+     "sec_per_seed": [
+      22.64,
+      14.01,
+      14.97,
+      13.31,
+      12.08
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 76.5,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      17,
+      28,
+      19,
+      14,
+      21
+     ],
+     "sec_per_seed": [
+      13.79,
+      19.14,
+      14.96,
+      12.31,
+      15.88
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 45.76,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      2,
+      3,
+      17,
+      4,
+      4
+     ],
+     "sec_per_seed": [
+      6.92,
+      7.52,
+      15.01,
+      7.89,
+      7.91
+     ]
+    }
+   ],
+   "wall_sec": 322.1196283750469
+  },
+  {
+   "tag": "layers2_lr0.01_scopeall_win_w10.0",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 10.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.2892110999327056,
+   "mae_day": 7.923296023175465,
+   "mape": 0.05353392508404102,
+   "bias": -2.68034664696416,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.708848231516687,
+     "mae_day": 8.427660668171798
+    },
+    {
+     "seed": 1,
+     "mae": 6.268616604246558,
+     "mae_day": 7.85865313258213
+    },
+    {
+     "seed": 2,
+     "mae": 7.020940008218737,
+     "mae_day": 8.959414549031644
+    },
+    {
+     "seed": 3,
+     "mae": 6.6553055960333145,
+     "mae_day": 8.421483271392333
+    },
+    {
+     "seed": 4,
+     "mae": 6.358394071081706,
+     "mae_day": 7.995640892219786
+    }
+   ],
+   "seed_mae_mean": 6.602420902219402,
+   "seed_mae_min": 6.268616604246558,
+   "seed_mae_max": 7.020940008218737,
+   "seed_mae_day_mean": 8.33257050267954,
+   "mae_cny": 7.633471105719703,
+   "mae_day_cny": 9.626760744536254,
+   "fit_sec_total": 507.5066441129893,
+   "pred_sec_total": 0.7166839090641588,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 87.71,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      15,
+      34,
+      33,
+      15
+     ],
+     "sec_per_seed": [
+      7.8,
+      14.56,
+      25.25,
+      24.12,
+      14.43
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 74.98,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      18,
+      11,
+      1,
+      46
+     ],
+     "sec_per_seed": [
+      7.23,
+      16.13,
+      12.4,
+      6.66,
+      32.22
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 53.7,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      4,
+      2,
+      21,
+      2,
+      3
+     ],
+     "sec_per_seed": [
+      9.09,
+      8.0,
+      19.54,
+      8.02,
+      8.64
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 126.2,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      38,
+      24,
+      30,
+      28,
+      17
+     ],
+     "sec_per_seed": [
+      32.31,
+      22.69,
+      26.93,
+      25.6,
+      18.24
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 130.18,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      41,
+      34,
+      34,
+      23,
+      33
+     ],
+     "sec_per_seed": [
+      36.86,
+      27.9,
+      27.54,
+      18.83,
+      18.59
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 34.74,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      5,
+      2,
+      3,
+      13
+     ],
+     "sec_per_seed": [
+      5.7,
+      6.87,
+      5.37,
+      5.88,
+      10.45
+     ]
+    }
+   ],
+   "wall_sec": 508.30885102192406
+  },
+  {
+   "tag": "layers2_lr0.01_scopeall_wd1.0_win_w3.0",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 1.0,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.299352660451139,
+   "mae_day": 7.921046116099277,
+   "mape": 0.05311556681666426,
+   "bias": -2.670925630081798,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.18104387639897,
+     "mae_day": 7.713483523879069
+    },
+    {
+     "seed": 1,
+     "mae": 6.5814602274440315,
+     "mae_day": 8.295703249080837
+    },
+    {
+     "seed": 2,
+     "mae": 6.2992888496129185,
+     "mae_day": 7.931102728286033
+    },
+    {
+     "seed": 3,
+     "mae": 6.398548068061282,
+     "mae_day": 8.038415734340333
+    },
+    {
+     "seed": 4,
+     "mae": 6.378961847381961,
+     "mae_day": 7.974338413445313
+    }
+   ],
+   "seed_mae_mean": 6.367860573779833,
+   "seed_mae_min": 6.18104387639897,
+   "seed_mae_max": 6.5814602274440315,
+   "seed_mae_day_mean": 7.990608729806317,
+   "mae_cny": 6.87237037687657,
+   "mae_day_cny": 8.467009348968878,
+   "fit_sec_total": 456.2089473049855,
+   "pred_sec_total": 0.9894161351257935,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 74.76,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      31,
+      33,
+      4,
+      1,
+      5
+     ],
+     "sec_per_seed": [
+      24.24,
+      24.84,
+      8.42,
+      6.74,
+      8.93
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 54.0,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      19,
+      5,
+      5,
+      3,
+      7
+     ],
+     "sec_per_seed": [
+      17.2,
+      9.05,
+      9.03,
+      8.03,
+      10.33
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 67.4,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      7,
+      26,
+      10,
+      2,
+      9
+     ],
+     "sec_per_seed": [
+      11.0,
+      22.88,
+      12.89,
+      7.97,
+      12.28
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 84.1,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      3,
+      35,
+      16,
+      13,
+      5
+     ],
+     "sec_per_seed": [
+      9.07,
+      30.03,
+      18.08,
+      15.6,
+      10.86
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 79.39,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      25,
+      2,
+      1,
+      7,
+      23
+     ],
+     "sec_per_seed": [
+      25.19,
+      9.1,
+      8.47,
+      12.38,
+      23.8
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 96.55,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      4,
+      23,
+      36,
+      9,
+      21
+     ],
+     "sec_per_seed": [
+      10.96,
+      23.95,
+      30.01,
+      12.89,
+      18.27
+     ]
+    }
+   ],
+   "wall_sec": 457.30863860307727
+  },
+  {
+   "tag": "esens_layers2_lr0.01_scopeall_win_w3.0",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "ens"
+   },
+   "mae": 6.303083645874651,
+   "mae_day": 7.942874763498576,
+   "mape": 0.05368526203367589,
+   "bias": -2.8559951472302347,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.299756686237797,
+     "mae_day": 7.860679578902247
+    },
+    {
+     "seed": 1,
+     "mae": 6.61922471287222,
+     "mae_day": 8.391076750105162
+    },
+    {
+     "seed": 2,
+     "mae": 7.186672689000343,
+     "mae_day": 9.142394638683822
+    },
+    {
+     "seed": 3,
+     "mae": 6.341191402837361,
+     "mae_day": 7.924650681631838
+    },
+    {
+     "seed": 4,
+     "mae": 6.8429763737144835,
+     "mae_day": 8.682068636731334
+    }
+   ],
+   "seed_mae_mean": 6.65796437293244,
+   "seed_mae_min": 6.299756686237797,
+   "seed_mae_max": 7.186672689000343,
+   "seed_mae_day_mean": 8.400174057210881,
+   "mae_cny": 7.786602314788282,
+   "mae_day_cny": 9.884728261993887,
+   "fit_sec_total": 531.7169601799687,
+   "pred_sec_total": 0.6989221720723435,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 105.4,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      28,
+      28,
+      28,
+      28,
+      28
+     ],
+     "sec_per_seed": [
+      20.62,
+      20.78,
+      20.82,
+      20.72,
+      20.88
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 109.94,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      29,
+      29,
+      29,
+      29,
+      29
+     ],
+     "sec_per_seed": [
+      21.8,
+      21.88,
+      21.8,
+      22.05,
+      22.02
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 46.44,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sec_per_seed": [
+      9.06,
+      9.25,
+      9.25,
+      9.25,
+      9.22
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 145.17,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      35,
+      35,
+      35,
+      35,
+      35
+     ],
+     "sec_per_seed": [
+      29.57,
+      29.69,
+      29.3,
+      27.96,
+      28.2
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 102.73,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      33,
+      33,
+      33,
+      33,
+      33
+     ],
+     "sec_per_seed": [
+      20.43,
+      20.48,
+      20.74,
+      20.45,
+      20.16
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 22.03,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "sec_per_seed": [
+      4.35,
+      4.35,
+      4.32,
+      4.25,
+      4.3
+     ]
+    }
+   ],
+   "wall_sec": 532.5106962139253
+  },
+  {
+   "tag": "layers2_lr0.01_scopeall",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 1.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.3374846863498275,
+   "mae_day": 7.983136964963706,
+   "mape": 0.0544284700526536,
+   "bias": -2.784207123114319,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.64695104449564,
+     "mae_day": 8.353832370519958
+    },
+    {
+     "seed": 1,
+     "mae": 6.530182346337367,
+     "mae_day": 8.219982260537716
+    },
+    {
+     "seed": 2,
+     "mae": 6.555526834561241,
+     "mae_day": 8.22040969699724
+    },
+    {
+     "seed": 3,
+     "mae": 6.478836207399202,
+     "mae_day": 8.154694572534318
+    },
+    {
+     "seed": 4,
+     "mae": 6.521722862510602,
+     "mae_day": 8.19852544101996
+    }
+   ],
+   "seed_mae_mean": 6.5466438590608105,
+   "seed_mae_min": 6.478836207399202,
+   "seed_mae_max": 6.64695104449564,
+   "seed_mae_day_mean": 8.22948886832184,
+   "mae_cny": 7.018372480221742,
+   "mae_day_cny": 8.714119767282806,
+   "fit_sec_total": 520.7759819428902,
+   "pred_sec_total": 0.7775037331739441,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 61.02,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      27,
+      3,
+      1,
+      14
+     ],
+     "sec_per_seed": [
+      8.14,
+      21.88,
+      8.0,
+      7.0,
+      14.38
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 67.72,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      6,
+      23,
+      26,
+      2,
+      3
+     ],
+     "sec_per_seed": [
+      10.0,
+      19.88,
+      21.45,
+      7.72,
+      8.3
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 51.01,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      7,
+      2,
+      2,
+      2,
+      11
+     ],
+     "sec_per_seed": [
+      11.41,
+      8.38,
+      8.4,
+      8.37,
+      14.06
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 130.74,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      2,
+      41,
+      29,
+      40,
+      25
+     ],
+     "sec_per_seed": [
+      8.62,
+      34.77,
+      27.59,
+      34.43,
+      24.9
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 167.0,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      58,
+      34,
+      43,
+      47,
+      37
+     ],
+     "sec_per_seed": [
+      49.32,
+      31.23,
+      33.18,
+      33.1,
+      19.74
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 43.28,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      7,
+      37,
+      3,
+      1,
+      4
+     ],
+     "sec_per_seed": [
+      7.98,
+      21.37,
+      5.02,
+      3.79,
+      4.65
+     ]
+    }
+   ],
+   "wall_sec": 521.645613557077
+  },
+  {
+   "tag": "layers2_lr0.01_refitFalse_scopeall_win_w3.0",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": false,
+    "base_in": false,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.362219000631847,
+   "mae_day": 7.990029709211638,
+   "mape": 0.054351734192951376,
+   "bias": -2.7752592445067683,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.866776698749575,
+     "mae_day": 8.605226589553126
+    },
+    {
+     "seed": 1,
+     "mae": 6.676461775226016,
+     "mae_day": 8.39866781704136
+    },
+    {
+     "seed": 2,
+     "mae": 6.770165464324735,
+     "mae_day": 8.58696708449618
+    },
+    {
+     "seed": 3,
+     "mae": 6.327226838081799,
+     "mae_day": 7.941749398357051
+    },
+    {
+     "seed": 4,
+     "mae": 6.549742137408783,
+     "mae_day": 8.191586413841643
+    }
+   ],
+   "seed_mae_mean": 6.638074582758182,
+   "seed_mae_min": 6.327226838081799,
+   "seed_mae_max": 6.866776698749575,
+   "seed_mae_day_mean": 8.344839460657871,
+   "mae_cny": 7.201515551390769,
+   "mae_day_cny": 8.916593530451955,
+   "fit_sec_total": 384.231614526012,
+   "pred_sec_total": 0.4338102319743484,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 50.86,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      23,
+      10,
+      8,
+      1,
+      23
+     ],
+     "sec_per_seed": [
+      13.1,
+      8.91,
+      8.26,
+      6.33,
+      12.61
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 53.86,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      2,
+      17,
+      20,
+      23,
+      21
+     ],
+     "sec_per_seed": [
+      6.61,
+      10.73,
+      11.58,
+      12.53,
+      12.03
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 41.48,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      3,
+      2,
+      17,
+      4,
+      1
+     ],
+     "sec_per_seed": [
+      7.31,
+      7.24,
+      11.72,
+      7.87,
+      6.95
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 68.25,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      39,
+      12,
+      34,
+      10,
+      5
+     ],
+     "sec_per_seed": [
+      19.94,
+      10.82,
+      18.27,
+      10.18,
+      8.61
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 114.4,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      25,
+      92,
+      27,
+      32,
+      39
+     ],
+     "sec_per_seed": [
+      16.02,
+      40.42,
+      17.05,
+      19.01,
+      21.41
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 55.38,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      9,
+      10,
+      2,
+      4,
+      13
+     ],
+     "sec_per_seed": [
+      11.38,
+      11.93,
+      8.66,
+      9.69,
+      13.2
+     ]
+    }
+   ],
+   "wall_sec": 384.75697478302754
+  },
+  {
+   "tag": "layers2_lr0.01_scopeall_win_w3.0_wttt",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": false,
+    "wt": "tt",
+    "es": "seed"
+   },
+   "mae": 6.463756147908022,
+   "mae_day": 8.134922395405368,
+   "mape": 0.055521638331985354,
+   "bias": -2.4992283460141977,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.825225055127478,
+     "mae_day": 8.608192637264432
+    },
+    {
+     "seed": 1,
+     "mae": 6.800189982110457,
+     "mae_day": 8.58176137402916
+    },
+    {
+     "seed": 2,
+     "mae": 6.640212574798501,
+     "mae_day": 8.35420424870613
+    },
+    {
+     "seed": 3,
+     "mae": 6.639938942749048,
+     "mae_day": 8.34471734839787
+    },
+    {
+     "seed": 4,
+     "mae": 6.802171102669803,
+     "mae_day": 8.630828748696329
+    }
+   ],
+   "seed_mae_mean": 6.741547531491056,
+   "seed_mae_min": 6.639938942749048,
+   "seed_mae_max": 6.825225055127478,
+   "seed_mae_day_mean": 8.503940871418786,
+   "mae_cny": 7.644605142491284,
+   "mae_day_cny": 9.58770845352032,
+   "fit_sec_total": 515.5664623861667,
+   "pred_sec_total": 0.703245381009765,
+   "n_params": 45633,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 84.35,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      25,
+      12,
+      19,
+      15,
+      23
+     ],
+     "sec_per_seed": [
+      20.6,
+      12.64,
+      16.66,
+      14.29,
+      18.6
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 80.96,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      6,
+      22,
+      33,
+      12,
+      16
+     ],
+     "sec_per_seed": [
+      9.57,
+      18.34,
+      24.64,
+      12.79,
+      15.27
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 58.72,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      13,
+      5,
+      1,
+      4,
+      17
+     ],
+     "sec_per_seed": [
+      14.63,
+      9.86,
+      7.25,
+      9.35,
+      17.22
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 117.01,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      34,
+      31,
+      26,
+      7,
+      25
+     ],
+     "sec_per_seed": [
+      29.82,
+      27.15,
+      24.37,
+      11.65,
+      23.59
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 130.05,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      37,
+      24,
+      31,
+      39,
+      37
+     ],
+     "sec_per_seed": [
+      33.3,
+      22.23,
+      24.9,
+      28.34,
+      20.84
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 44.48,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      7,
+      24,
+      2,
+      15,
+      4
+     ],
+     "sec_per_seed": [
+      7.47,
+      15.16,
+      5.23,
+      10.7,
+      5.45
+     ]
+    }
+   ],
+   "wall_sec": 516.3585427020444
+  },
+  {
+   "tag": "base_inTrue_layers2_lr0.01_scopeall_win_w3.0",
+   "stage": 4,
+   "cfg": {
+    "target": "resid",
+    "scope": "all",
+    "win_w": 3.0,
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.01,
+    "wd": 0.0001,
+    "loss": "l1",
+    "delta": 1.0,
+    "batch": 128,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_epochs": 5,
+    "refit": true,
+    "base_in": true,
+    "wt": "none",
+    "es": "seed"
+   },
+   "mae": 6.596128047152468,
+   "mae_day": 8.438440468093644,
+   "mape": 0.055046456429758146,
+   "bias": -3.620513608628778,
+   "n": 11076,
+   "seeds": [
+    {
+     "seed": 0,
+     "mae": 6.894468600878685,
+     "mae_day": 8.786216620768542
+    },
+    {
+     "seed": 1,
+     "mae": 7.030259932046596,
+     "mae_day": 9.04303526818355
+    },
+    {
+     "seed": 2,
+     "mae": 7.071472131553626,
+     "mae_day": 9.109488401250937
+    },
+    {
+     "seed": 3,
+     "mae": 6.758657512952592,
+     "mae_day": 8.575808577787539
+    },
+    {
+     "seed": 4,
+     "mae": 6.697003232259642,
+     "mae_day": 8.537664050662709
+    }
+   ],
+   "seed_mae_mean": 6.8903722819382285,
+   "seed_mae_min": 6.697003232259642,
+   "seed_mae_max": 7.071472131553626,
+   "seed_mae_day_mean": 8.810442583730657,
+   "mae_cny": 8.861421863426115,
+   "mae_day_cny": 11.52329767924031,
+   "fit_sec_total": 442.62579759792425,
+   "pred_sec_total": 0.9902434431714937,
+   "n_params": 45889,
+   "folds": [
+    {
+     "holiday": "2023中秋",
+     "fit_sec": 71.86,
+     "n_seq": 5629,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      10,
+      10,
+      31,
+      10,
+      11
+     ],
+     "sec_per_seed": [
+      12.11,
+      11.43,
+      23.21,
+      11.45,
+      12.12
+     ]
+    },
+    {
+     "holiday": "2023國慶",
+     "fit_sec": 83.92,
+     "n_seq": 5693,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023二二八",
+      "2023清明"
+     ],
+     "best_epochs": [
+      24,
+      17,
+      31,
+      12,
+      13
+     ],
+     "sec_per_seed": [
+      19.05,
+      15.11,
+      23.06,
+      12.84,
+      13.47
+     ]
+    },
+    {
+     "holiday": "2024元旦",
+     "fit_sec": 38.5,
+     "n_seq": 6341,
+     "n_inner_val_seq": 168,
+     "inner_windows": [
+      "2023清明",
+      "2023端午"
+     ],
+     "best_epochs": [
+      1,
+      2,
+      1,
+      2,
+      1
+     ],
+     "sec_per_seed": [
+      7.36,
+      7.99,
+      7.39,
+      7.96,
+      7.37
+     ]
+    },
+    {
+     "holiday": "2024春節",
+     "fit_sec": 90.27,
+     "n_seq": 6637,
+     "n_inner_val_seq": 104,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      11,
+      19,
+      30,
+      13,
+      11
+     ],
+     "sec_per_seed": [
+      14.0,
+      19.28,
+      26.86,
+      15.42,
+      14.26
+     ]
+    },
+    {
+     "holiday": "2024清明",
+     "fit_sec": 106.89,
+     "n_seq": 7085,
+     "n_inner_val_seq": 136,
+     "inner_windows": [
+      "2023中秋",
+      "2023國慶"
+     ],
+     "best_epochs": [
+      9,
+      29,
+      20,
+      16,
+      27
+     ],
+     "sec_per_seed": [
+      13.61,
+      27.42,
+      21.15,
+      18.79,
+      25.44
+     ]
+    },
+    {
+     "holiday": "2024端午",
+     "fit_sec": 51.19,
+     "n_seq": 7601,
+     "n_inner_val_seq": 96,
+     "inner_windows": [
+      "2024元旦",
+      "2024春節"
+     ],
+     "best_epochs": [
+      3,
+      6,
+      9,
+      4,
+      4
+     ],
+     "sec_per_seed": [
+      8.68,
+      10.41,
+      12.82,
+      9.34,
+      9.44
+     ]
+    }
+   ],
+   "wall_sec": 443.70633990189526
+  }
+ ],
+ "valid": {
+  "mae": 6.277599865126065,
+  "mae_day": 7.908245710305729,
+  "mape": 0.05385000844622464,
+  "bias": -2.8273766385560064,
+  "n": 11076,
+  "seeds": [
+   {
+    "seed": 0,
+    "mae": 6.451408042993594,
+    "mae_day": 8.149460019788695
+   },
+   {
+    "seed": 1,
+    "mae": 6.654724347039342,
+    "mae_day": 8.432012221133329
+   },
+   {
+    "seed": 2,
+    "mae": 6.90277384640965,
+    "mae_day": 8.76529925733162
+   },
+   {
+    "seed": 3,
+    "mae": 6.433237878198492,
+    "mae_day": 8.044087705579004
+   },
+   {
+    "seed": 4,
+    "mae": 6.634209205706876,
+    "mae_day": 8.37117916075602
+   }
+  ],
+  "seed_mae_mean": 6.615270664069589,
+  "seed_mae_min": 6.433237878198492,
+  "seed_mae_max": 6.90277384640965,
+  "seed_mae_day_mean": 8.352407672917733,
+  "mae_cny": 7.249915774414856,
+  "mae_day_cny": 9.06299259549166,
+  "fit_sec_total": 386.3397857078817,
+  "pred_sec_total": 0.5541839310899377,
+  "n_params": 45633,
+  "folds": [
+   {
+    "holiday": "2023中秋",
+    "fit_sec": 50.25,
+    "n_seq": 5629,
+    "n_inner_val_seq": 168,
+    "inner_windows": [
+     "2023二二八",
+     "2023清明"
+    ],
+    "best_epochs": [
+     23,
+     10,
+     8,
+     1,
+     23
+    ],
+    "sec_per_seed": [
+     14.57,
+     8.47,
+     7.58,
+     4.72,
+     13.78
+    ]
+   },
+   {
+    "holiday": "2023國慶",
+    "fit_sec": 56.4,
+    "n_seq": 5693,
+    "n_inner_val_seq": 168,
+    "inner_windows": [
+     "2023二二八",
+     "2023清明"
+    ],
+    "best_epochs": [
+     2,
+     17,
+     20,
+     23,
+     21
+    ],
+    "sec_per_seed": [
+     5.04,
+     11.35,
+     12.77,
+     13.94,
+     12.96
+    ]
+   },
+   {
+    "holiday": "2024元旦",
+    "fit_sec": 37.21,
+    "n_seq": 6341,
+    "n_inner_val_seq": 168,
+    "inner_windows": [
+     "2023清明",
+     "2023端午"
+    ],
+    "best_epochs": [
+     3,
+     2,
+     17,
+     4,
+     1
+    ],
+    "sec_per_seed": [
+     6.23,
+     5.84,
+     12.46,
+     6.86,
+     5.47
+    ]
+   },
+   {
+    "holiday": "2024春節",
+    "fit_sec": 74.8,
+    "n_seq": 6637,
+    "n_inner_val_seq": 104,
+    "inner_windows": [
+     "2023中秋",
+     "2023國慶"
+    ],
+    "best_epochs": [
+     39,
+     12,
+     34,
+     10,
+     5
+    ],
+    "sec_per_seed": [
+     24.08,
+     11.17,
+     21.31,
+     10.04,
+     7.79
+    ]
+   },
+   {
+    "holiday": "2024清明",
+    "fit_sec": 130.6,
+    "n_seq": 7085,
+    "n_inner_val_seq": 136,
+    "inner_windows": [
+     "2023中秋",
+     "2023國慶"
+    ],
+    "best_epochs": [
+     25,
+     92,
+     27,
+     32,
+     39
+    ],
+    "sec_per_seed": [
+     18.38,
+     52.69,
+     19.39,
+     19.73,
+     19.98
+    ]
+   },
+   {
+    "holiday": "2024端午",
+    "fit_sec": 37.06,
+    "n_seq": 7601,
+    "n_inner_val_seq": 96,
+    "inner_windows": [
+     "2024元旦",
+     "2024春節"
+    ],
+    "best_epochs": [
+     9,
+     10,
+     2,
+     4,
+     13
+    ],
+    "sec_per_seed": [
+     8.1,
+     8.75,
+     5.31,
+     5.54,
+     8.9
+    ]
+   }
+  ],
+  "wall_sec": 386.9791321819648,
+  "note": "取自調參時 layers2_lr0.01_scopeall_win_w3.0 的預測（改名 M5_lstm）；訓練秒數是調參時最多 7 個行程同時用 GPU 量的（另外可能還有其他模型在調參），比單獨跑慢，單獨跑的秒數看 test 與 cpu_vs_gpu",
+  "by_corridor": [
+   {
+    "corridor": "N1_TPE_TXG",
+    "mae": 6.760301387272354,
+    "mae_day": 8.262619332982014,
+    "mape": 0.05751558240844686,
+    "bias": -2.495498332472033,
+    "n": 1389
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "mae": 10.373203949323166,
+    "mae_day": 12.866217569341075,
+    "mape": 0.04364539824542668,
+    "bias": -5.583360652967442,
+    "n": 1381
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "mae": 5.283126419451511,
+    "mae_day": 6.437654578097794,
+    "mape": 0.04186087879483756,
+    "bias": -2.9571814021059937,
+    "n": 1385
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "mae": 1.5265158998300266,
+    "mae_day": 1.9544653100550209,
+    "mape": 0.052980954878908935,
+    "bias": -0.29820297249018046,
+    "n": 1392
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "mae": 6.636211621824389,
+    "mae_day": 8.450194437692453,
+    "mape": 0.058605342401142166,
+    "bias": -2.9031033555604076,
+    "n": 1374
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "mae": 11.029612125048871,
+    "mae_day": 14.535500505092365,
+    "mape": 0.04554318037534563,
+    "bias": -6.186039290895352,
+    "n": 1372
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "mae": 4.857626446700357,
+    "mae_day": 6.2492018543722185,
+    "mape": 0.04085890332160669,
+    "bias": -2.2641360345829002,
+    "n": 1392
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "mae": 3.853777127200076,
+    "mae_day": 4.562751865264778,
+    "mape": 0.08962463761898343,
+    "bias": -0.0004121823750402981,
+    "n": 1391
+   }
+  ],
+  "by_holiday": [
+   {
+    "hol_ref": "2023中秋",
+    "mae": 5.42159528634188,
+    "mae_day": 6.648953363839546,
+    "mape": 0.04482137051341493,
+    "bias": -2.022004793390393,
+    "n": 1536
+   },
+   {
+    "hol_ref": "2023國慶",
+    "mae": 4.614196578049636,
+    "mae_day": 5.991466338796386,
+    "mape": 0.04531398671610581,
+    "bias": -0.21247260536753662,
+    "n": 1714
+   },
+   {
+    "hol_ref": "2024元旦",
+    "mae": 4.611459087831512,
+    "mae_day": 5.989201013653562,
+    "mape": 0.04375456097221514,
+    "bias": -0.12666605090801633,
+    "n": 1722
+   },
+   {
+    "hol_ref": "2024春節",
+    "mae": 7.249915774414858,
+    "mae_day": 9.06299259549166,
+    "mape": 0.058389079831404324,
+    "bias": -4.718537162184538,
+    "n": 2490
+   },
+   {
+    "hol_ref": "2024清明",
+    "mae": 7.7889295080547685,
+    "mae_day": 9.29920365583884,
+    "mape": 0.06882372841545628,
+    "bias": -2.535143205326581,
+    "n": 1918
+   },
+   {
+    "hol_ref": "2024端午",
+    "mae": 7.288916973791382,
+    "mae_day": 9.644334368111268,
+    "mape": 0.057305908806118584,
+    "bias": -6.4954982895514375,
+    "n": 1696
+   }
+  ]
+ },
+ "baseline_B1_lookup_norm": {
+  "valid": {
+   "mae": 6.259057580023784,
+   "mae_day": 7.829878719630349,
+   "mape": 0.05363576451950906,
+   "bias": -2.217094433507029,
+   "mae_cny": 6.947172411645714,
+   "mae_day_cny": 8.522573110157795,
+   "by_corridor": [
+    {
+     "corridor": "N1_TPE_TXG",
+     "mae": 7.1287208297892795,
+     "mae_day": 8.538507212151332,
+     "mape": 0.06128439096543498,
+     "bias": -1.2320407281207693,
+     "n": 1389
+    },
+    {
+     "corridor": "N1_TPE_KHH",
+     "mae": 10.064621482445444,
+     "mae_day": 12.38608600354997,
+     "mape": 0.041488563279184,
+     "bias": -4.606013610048815,
+     "n": 1381
+    },
+    {
+     "corridor": "N3_TPE_TXG",
+     "mae": 5.488274952586724,
+     "mae_day": 6.697344372341654,
+     "mape": 0.04240792086810932,
+     "bias": -3.0127904068101787,
+     "n": 1385
+    },
+    {
+     "corridor": "N5_TPE_ILA",
+     "mae": 1.4608945487213187,
+     "mae_day": 1.8479644587936428,
+     "mape": 0.050367976079399544,
+     "bias": -0.3341129683963099,
+     "n": 1392
+    },
+    {
+     "corridor": "N1_TXG_TPE",
+     "mae": 6.670947689201527,
+     "mae_day": 8.247660722108144,
+     "mape": 0.05972090954595393,
+     "bias": -1.1826075042415274,
+     "n": 1374
+    },
+    {
+     "corridor": "N1_KHH_TPE",
+     "mae": 10.342512580172007,
+     "mae_day": 13.726498045688825,
+     "mape": 0.041978865886076064,
+     "bias": -5.162250913731184,
+     "n": 1372
+    },
+    {
+     "corridor": "N3_TXG_TPE",
+     "mae": 5.1101138040868745,
+     "mae_day": 6.632382607956232,
+     "mape": 0.04216851277389131,
+     "bias": -2.137302122599798,
+     "n": 1392
+    },
+    {
+     "corridor": "N5_ILA_TPE",
+     "mae": 3.8967451007249876,
+     "mae_day": 4.610295753906774,
+     "mape": 0.08946995419165393,
+     "bias": -0.11782393538531179,
+     "n": 1391
+    }
+   ],
+   "by_holiday": [
+    {
+     "hol_ref": "2023中秋",
+     "mae": 7.179336631580859,
+     "mae_day": 9.119949605042923,
+     "mape": 0.0546643265142113,
+     "bias": -5.1968999625336805,
+     "n": 1536
+    },
+    {
+     "hol_ref": "2023國慶",
+     "mae": 5.500499929876826,
+     "mae_day": 7.180075034479351,
+     "mape": 0.05263685611294457,
+     "bias": 0.10430067114945901,
+     "n": 1714
+    },
+    {
+     "hol_ref": "2024元旦",
+     "mae": 4.908733503285106,
+     "mae_day": 6.334202564780329,
+     "mape": 0.046986665496678334,
+     "bias": 0.5815669038723538,
+     "n": 1722
+    },
+    {
+     "hol_ref": "2024春節",
+     "mae": 6.947172411645716,
+     "mae_day": 8.522573110157795,
+     "mape": 0.05689515102926068,
+     "bias": -3.249426933506373,
+     "n": 2490
+    },
+    {
+     "hol_ref": "2024清明",
+     "mae": 8.076527994258633,
+     "mae_day": 9.630850639633625,
+     "mape": 0.06744438335421599,
+     "bias": -3.0835118046123857,
+     "n": 1918
+    },
+    {
+     "hol_ref": "2024端午",
+     "mae": 4.497597122513864,
+     "mae_day": 5.819887743989446,
+     "mape": 0.04006336060916347,
+     "bias": -2.2105427218237397,
+     "n": 1696
+    }
+   ]
+  },
+  "test": {
+   "mae": 5.203777168625408,
+   "mae_day": 6.40948610599623,
+   "mape": 0.04628222669946977,
+   "bias": 0.47771468290449276,
+   "mae_cny": 5.811334070386627,
+   "mae_day_cny": 7.089069343415895,
+   "note": "本腳本在記憶體裡重算（m0 的 Lookup(normalize=True)），沒有寫預測檔",
+   "by_corridor": [
+    {
+     "corridor": "N1_TPE_TXG",
+     "mae": 5.729390031157724,
+     "mae_day": 7.082455558064374,
+     "mape": 0.05365722444273047,
+     "bias": 0.205288298747029,
+     "n": 3193
+    },
+    {
+     "corridor": "N1_TPE_KHH",
+     "mae": 9.2844004741996,
+     "mae_day": 11.257021883914906,
+     "mape": 0.04212318924686163,
+     "bias": 1.2153321113035205,
+     "n": 3153
+    },
+    {
+     "corridor": "N3_TPE_TXG",
+     "mae": 3.703677222957416,
+     "mae_day": 4.71020746598648,
+     "mape": 0.03304677983728922,
+     "bias": -0.44082119204584597,
+     "n": 3211
+    },
+    {
+     "corridor": "N5_TPE_ILA",
+     "mae": 1.2617605537530288,
+     "mae_day": 1.6345567518208766,
+     "mape": 0.04197980927673971,
+     "bias": -0.2622456788817068,
+     "n": 3216
+    },
+    {
+     "corridor": "N1_TXG_TPE",
+     "mae": 6.074552834449521,
+     "mae_day": 7.230792293582645,
+     "mape": 0.059124881289866336,
+     "bias": 1.884624546955787,
+     "n": 3165
+    },
+    {
+     "corridor": "N1_KHH_TPE",
+     "mae": 8.747788702264609,
+     "mae_day": 10.534911363074917,
+     "mape": 0.03919145393201062,
+     "bias": 1.6863946325463675,
+     "n": 3131
+    },
+    {
+     "corridor": "N3_TXG_TPE",
+     "mae": 4.017395047737664,
+     "mae_day": 5.117089880619909,
+     "mape": 0.03569031114997599,
+     "bias": 0.10389167165780339,
+     "n": 3214
+    },
+    {
+     "corridor": "N5_ILA_TPE",
+     "mae": 2.9979857090124447,
+     "mae_day": 3.802104779592499,
+     "mape": 0.06541641958440629,
+     "bias": -0.5062612265732906,
+     "n": 3214
+    }
+   ],
+   "by_holiday": [
+    {
+     "hol_ref": "2025中秋",
+     "mae": 4.651705353597416,
+     "mae_day": 5.863926938039249,
+     "mape": 0.03907718053532697,
+     "bias": -2.7352632533008063,
+     "n": 1143
+    },
+    {
+     "hol_ref": "2025二二八",
+     "mae": 5.820733483194189,
+     "mae_day": 6.875468994987441,
+     "mape": 0.050237925362099575,
+     "bias": 3.5784855486765945,
+     "n": 1715
+    },
+    {
+     "hol_ref": "2025光復節",
+     "mae": 4.415085907532292,
+     "mae_day": 5.44705476691694,
+     "mape": 0.043997718132544654,
+     "bias": -1.3351365955102332,
+     "n": 1720
+    },
+    {
+     "hol_ref": "2025國慶",
+     "mae": 4.858900055968865,
+     "mae_day": 6.229837405306968,
+     "mape": 0.04372754136720539,
+     "bias": 1.8067712460962981,
+     "n": 1536
+    },
+    {
+     "hol_ref": "2025教師節",
+     "mae": 4.4152617784189845,
+     "mae_day": 5.108242102173407,
+     "mape": 0.04099297980834457,
+     "bias": -1.5660757044200602,
+     "n": 1508
+    },
+    {
+     "hol_ref": "2025春節",
+     "mae": 7.389076044967749,
+     "mae_day": 8.965085941587954,
+     "mape": 0.062194479906496784,
+     "bias": 0.36857588735724567,
+     "n": 2866
+    },
+    {
+     "hol_ref": "2025清明",
+     "mae": 5.559479922256912,
+     "mae_day": 6.855665024306631,
+     "mape": 0.050247024292531486,
+     "bias": 2.507090336489149,
+     "n": 1845
+    },
+    {
+     "hol_ref": "2025端午",
+     "mae": 5.069186550492622,
+     "mae_day": 6.203846056625781,
+     "mape": 0.045776053832898234,
+     "bias": 0.509548874550351,
+     "n": 1726
+    },
+    {
+     "hol_ref": "2026中秋",
+     "mae": 5.931277920619349,
+     "mae_day": 7.278238393026437,
+     "mape": 0.04621468768928395,
+     "bias": -3.75962475388791,
+     "n": 1898
+    },
+    {
+     "hol_ref": "2026二二八",
+     "mae": 5.635084042849269,
+     "mae_day": 7.2752131687868165,
+     "mape": 0.05275404504745601,
+     "bias": 4.580612673602508,
+     "n": 1536
+    },
+    {
+     "hol_ref": "2026勞動節",
+     "mae": 3.5281991901745537,
+     "mae_day": 4.597693202711755,
+     "mape": 0.03202460763864764,
+     "bias": 0.02402717798679446,
+     "n": 1726
+    },
+    {
+     "hol_ref": "2026春節",
+     "mae": 4.127234070703389,
+     "mae_day": 5.081972770525272,
+     "mape": 0.0391187388252481,
+     "bias": 1.6135411417062295,
+     "n": 2685
+    },
+    {
+     "hol_ref": "2026清明",
+     "mae": 6.086502137302888,
+     "mae_day": 7.509453897394108,
+     "mape": 0.055499103951642995,
+     "bias": -0.25864003791168666,
+     "n": 1870
+    },
+    {
+     "hol_ref": "2026端午",
+     "mae": 4.071943741870274,
+     "mae_day": 4.974624882054138,
+     "mape": 0.03585245097815881,
+     "bias": 0.4067580476316991,
+     "n": 1723
+    }
+   ]
+  }
+ },
+ "row_order_check": {
+  "fold": "2024春節",
+  "rows": 2496,
+  "rows_moved": 0.9995993589743589,
+  "max_abs_diff": 0.0,
+  "corr_pred_vs_y": 0.8843335653230687,
+  "passed": true
+ },
+ "cpu_vs_gpu": {
+  "fold": "2024春節",
+  "seed": 0,
+  "torch_threads": 8,
+  "cuda": {
+   "fit_sec": 14.36,
+   "train_sec_seed": 14.02,
+   "pred_sec": 0.011,
+   "epochs_total": 98,
+   "sec_per_epoch": 0.1431,
+   "best_epoch": 39,
+   "fold_mae": 7.053512728178196
+  },
+  "cpu": {
+   "fit_sec": 60.46,
+   "train_sec_seed": 60.14,
+   "pred_sec": 0.018,
+   "epochs_total": 78,
+   "sec_per_epoch": 0.771,
+   "best_epoch": 29,
+   "fold_mae": 7.5499381262266585
+  },
+  "cpu_over_gpu": 5.39
+ },
+ "env": {
+  "torch": "2.14.1+cu130",
+  "device": "NVIDIA GB10",
+  "cuda": "13.0",
+  "torch_threads": 8,
+  "omp_threads": "8"
+ },
+ "test": {
+  "mae": 4.90256749998989,
+  "mae_day": 6.140534397410715,
+  "mape": 0.043480675556523934,
+  "bias": -0.2513449333402727,
+  "n": 25497,
+  "seeds": [
+   {
+    "seed": 0,
+    "mae": 4.9507614470604295,
+    "mae_day": 6.160609729763005
+   },
+   {
+    "seed": 1,
+    "mae": 5.036678972944362,
+    "mae_day": 6.26602893194089
+   },
+   {
+    "seed": 2,
+    "mae": 5.054126406895262,
+    "mae_day": 6.337836868441018
+   },
+   {
+    "seed": 3,
+    "mae": 5.10750253500452,
+    "mae_day": 6.380037727425054
+   },
+   {
+    "seed": 4,
+    "mae": 4.945288513799901,
+    "mae_day": 6.193425536023639
+   }
+  ],
+  "seed_mae_mean": 5.018871575140895,
+  "seed_mae_min": 4.945288513799901,
+  "seed_mae_max": 5.10750253500452,
+  "seed_mae_day_mean": 6.267587758718721,
+  "mae_cny": 5.62067728034276,
+  "mae_day_cny": 6.943046717755734,
+  "fit_sec_total": 625.0985314879799,
+  "pred_sec_total": 0.16199223638977855,
+  "n_params": 45633,
+  "folds": [
+   {
+    "holiday": "2025春節",
+    "fit_sec": 26.59,
+    "n_seq": 9425,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2024清明",
+     "2024端午"
+    ],
+    "best_epochs": [
+     2,
+     2,
+     7,
+     1,
+     1
+    ],
+    "sec_per_seed": [
+     4.65,
+     5.17,
+     6.8,
+     5.0,
+     4.28
+    ]
+   },
+   {
+    "holiday": "2025二二八",
+    "fit_sec": 27.13,
+    "n_seq": 9665,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2024清明",
+     "2024端午"
+    ],
+    "best_epochs": [
+     2,
+     1,
+     1,
+     2,
+     2
+    ],
+    "sec_per_seed": [
+     5.32,
+     5.87,
+     5.41,
+     4.87,
+     5.19
+    ]
+   },
+   {
+    "holiday": "2025清明",
+    "fit_sec": 26.5,
+    "n_seq": 9921,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2024清明",
+     "2024端午"
+    ],
+    "best_epochs": [
+     2,
+     5,
+     1,
+     2,
+     1
+    ],
+    "sec_per_seed": [
+     4.07,
+     6.38,
+     4.73,
+     6.09,
+     4.77
+    ]
+   },
+   {
+    "holiday": "2025端午",
+    "fit_sec": 30.49,
+    "n_seq": 10377,
+    "n_inner_val_seq": 128,
+    "inner_windows": [
+     "2024端午",
+     "2025春節"
+    ],
+    "best_epochs": [
+     1,
+     4,
+     2,
+     8,
+     1
+    ],
+    "sec_per_seed": [
+     4.76,
+     5.22,
+     5.67,
+     8.23,
+     6.11
+    ]
+   },
+   {
+    "holiday": "2025教師節",
+    "fit_sec": 51.23,
+    "n_seq": 11337,
+    "n_inner_val_seq": 96,
+    "inner_windows": [
+     "2025清明",
+     "2025端午"
+    ],
+    "best_epochs": [
+     5,
+     4,
+     14,
+     17,
+     13
+    ],
+    "sec_per_seed": [
+     7.86,
+     6.67,
+     12.75,
+     12.66,
+     10.72
+    ]
+   },
+   {
+    "holiday": "2025中秋",
+    "fit_sec": 38.8,
+    "n_seq": 11401,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2025清明",
+     "2025端午"
+    ],
+    "best_epochs": [
+     8,
+     6,
+     4,
+     2,
+     6
+    ],
+    "sec_per_seed": [
+     8.96,
+     7.47,
+     7.43,
+     5.9,
+     8.47
+    ]
+   },
+   {
+    "holiday": "2025國慶",
+    "fit_sec": 50.85,
+    "n_seq": 11449,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2025清明",
+     "2025端午"
+    ],
+    "best_epochs": [
+     10,
+     8,
+     20,
+     4,
+     10
+    ],
+    "sec_per_seed": [
+     10.06,
+     8.7,
+     13.99,
+     6.39,
+     11.13
+    ]
+   },
+   {
+    "holiday": "2025光復節",
+    "fit_sec": 44.24,
+    "n_seq": 11553,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2025清明",
+     "2025端午"
+    ],
+    "best_epochs": [
+     6,
+     5,
+     7,
+     1,
+     17
+    ],
+    "sec_per_seed": [
+     8.53,
+     6.49,
+     7.66,
+     5.74,
+     15.23
+    ]
+   },
+   {
+    "holiday": "2026春節",
+    "fit_sec": 56.85,
+    "n_seq": 12425,
+    "n_inner_val_seq": 112,
+    "inner_windows": [
+     "2025中秋",
+     "2025國慶"
+    ],
+    "best_epochs": [
+     15,
+     1,
+     17,
+     8,
+     8
+    ],
+    "sec_per_seed": [
+     13.95,
+     6.36,
+     14.74,
+     10.68,
+     10.45
+    ]
+   },
+   {
+    "holiday": "2026二二八",
+    "fit_sec": 43.78,
+    "n_seq": 12537,
+    "n_inner_val_seq": 136,
+    "inner_windows": [
+     "2025國慶",
+     "2025光復節"
+    ],
+    "best_epochs": [
+     11,
+     9,
+     6,
+     1,
+     1
+    ],
+    "sec_per_seed": [
+     12.17,
+     9.79,
+     8.49,
+     5.92,
+     6.71
+    ]
+   },
+   {
+    "holiday": "2026清明",
+    "fit_sec": 42.64,
+    "n_seq": 12793,
+    "n_inner_val_seq": 136,
+    "inner_windows": [
+     "2025國慶",
+     "2025光復節"
+    ],
+    "best_epochs": [
+     14,
+     3,
+     3,
+     1,
+     2
+    ],
+    "sec_per_seed": [
+     13.62,
+     7.17,
+     7.11,
+     6.91,
+     7.14
+    ]
+   },
+   {
+    "holiday": "2026勞動節",
+    "fit_sec": 54.83,
+    "n_seq": 13017,
+    "n_inner_val_seq": 136,
+    "inner_windows": [
+     "2025國慶",
+     "2025光復節"
+    ],
+    "best_epochs": [
+     4,
+     3,
+     5,
+     28,
+     2
+    ],
+    "sec_per_seed": [
+     8.0,
+     7.96,
+     8.28,
+     23.05,
+     6.82
+    ]
+   },
+   {
+    "holiday": "2026端午",
+    "fit_sec": 46.05,
+    "n_seq": 13409,
+    "n_inner_val_seq": 128,
+    "inner_windows": [
+     "2025光復節",
+     "2026春節"
+    ],
+    "best_epochs": [
+     1,
+     1,
+     8,
+     12,
+     5
+    ],
+    "sec_per_seed": [
+     6.62,
+     6.34,
+     10.43,
+     13.75,
+     8.18
+    ]
+   },
+   {
+    "holiday": "2026中秋",
+    "fit_sec": 85.12,
+    "n_seq": 14193,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2026清明",
+     "2026勞動節"
+    ],
+    "best_epochs": [
+     20,
+     3,
+     22,
+     12,
+     27
+    ],
+    "sec_per_seed": [
+     18.21,
+     8.18,
+     20.08,
+     14.41,
+     23.4
+    ]
+   }
+  ],
+  "by_corridor": [
+   {
+    "corridor": "N1_TPE_TXG",
+    "mae": 5.478970244515322,
+    "mae_day": 6.919387930001501,
+    "mape": 0.05011222833208253,
+    "bias": -0.842400823689138,
+    "n": 3193
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "mae": 8.57840858866679,
+    "mae_day": 10.592465195813533,
+    "mape": 0.03819530780047117,
+    "bias": -0.5145777654839775,
+    "n": 3153
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "mae": 3.588299201003674,
+    "mae_day": 4.59840491426623,
+    "mape": 0.03185427862800837,
+    "bias": -0.3585859954238653,
+    "n": 3211
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "mae": 1.23272117097269,
+    "mae_day": 1.5980984700795036,
+    "mape": 0.04073279821527958,
+    "bias": -0.2373410913870069,
+    "n": 3216
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "mae": 5.415414822228709,
+    "mae_day": 6.6181952879363894,
+    "mape": 0.0511587307010533,
+    "bias": 0.33376873422995057,
+    "n": 3165
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "mae": 8.082508473390856,
+    "mae_day": 9.936593131459919,
+    "mape": 0.035528618986741686,
+    "bias": -0.11674257040502643,
+    "n": 3131
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "mae": 4.038676527805872,
+    "mae_day": 5.1565902145948215,
+    "mape": 0.03567986761007919,
+    "bias": 0.12964009490072392,
+    "n": 3214
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "mae": 2.9700687471246847,
+    "mae_day": 3.790276852203173,
+    "mape": 0.06442914846156662,
+    "bias": -0.40109022416629486,
+    "n": 3214
+   }
+  ],
+  "by_holiday": [
+   {
+    "hol_ref": "2025中秋",
+    "mae": 4.965367749568039,
+    "mae_day": 6.220799364898883,
+    "mape": 0.04073241970935802,
+    "bias": -1.7164036405052097,
+    "n": 1143
+   },
+   {
+    "hol_ref": "2025二二八",
+    "mae": 4.620864056932643,
+    "mae_day": 5.683844161795771,
+    "mape": 0.04089338778418228,
+    "bias": 0.9878401721594211,
+    "n": 1715
+   },
+   {
+    "hol_ref": "2025光復節",
+    "mae": 4.56198958950701,
+    "mae_day": 5.792078734868409,
+    "mape": 0.045450850998003556,
+    "bias": -0.8501455746936408,
+    "n": 1720
+   },
+   {
+    "hol_ref": "2025國慶",
+    "mae": 5.3373678179563635,
+    "mae_day": 6.9648076631577585,
+    "mape": 0.04744031503415297,
+    "bias": 2.50355734282039,
+    "n": 1536
+   },
+   {
+    "hol_ref": "2025教師節",
+    "mae": 4.888675299075153,
+    "mae_day": 5.733399254534089,
+    "mape": 0.044184519429948096,
+    "bias": 0.09797431512865858,
+    "n": 1508
+   },
+   {
+    "hol_ref": "2025春節",
+    "mae": 7.362940598665012,
+    "mae_day": 8.940218917677218,
+    "mape": 0.0621127148756378,
+    "bias": 0.21415371787177812,
+    "n": 2866
+   },
+   {
+    "hol_ref": "2025清明",
+    "mae": 4.746610629760562,
+    "mae_day": 5.966358103028024,
+    "mape": 0.04353043950147509,
+    "bias": 1.0394542824421427,
+    "n": 1845
+   },
+   {
+    "hol_ref": "2025端午",
+    "mae": 4.949891955098178,
+    "mae_day": 6.399706906616679,
+    "mape": 0.042109186066384544,
+    "bias": -2.331107830078849,
+    "n": 1726
+   },
+   {
+    "hol_ref": "2026中秋",
+    "mae": 5.3776496853297155,
+    "mae_day": 6.66076731189788,
+    "mape": 0.04166066241094347,
+    "bias": -2.3911875775201605,
+    "n": 1898
+   },
+   {
+    "hol_ref": "2026二二八",
+    "mae": 4.074910595259027,
+    "mae_day": 5.49368609619253,
+    "mape": 0.03965943370361332,
+    "bias": 1.8418049307579443,
+    "n": 1536
+   },
+   {
+    "hol_ref": "2026勞動節",
+    "mae": 3.4332234965995756,
+    "mae_day": 4.470515086499975,
+    "mape": 0.03117552533470633,
+    "bias": -1.9507200678960819,
+    "n": 1726
+   },
+   {
+    "hol_ref": "2026春節",
+    "mae": 3.760965298848691,
+    "mae_day": 4.8063292271745635,
+    "mape": 0.03610785040455355,
+    "bias": 0.6653500977730611,
+    "n": 2685
+   },
+   {
+    "hol_ref": "2026清明",
+    "mae": 5.930465437527226,
+    "mae_day": 7.2296222435428446,
+    "mape": 0.05323494742976871,
+    "bias": -1.5917324198238774,
+    "n": 1870
+   },
+   {
+    "hol_ref": "2026端午",
+    "mae": 3.4826925876594905,
+    "mae_day": 4.333873411722746,
+    "mape": 0.030735667400428438,
+    "bias": -0.5301124494651507,
+    "n": 1723
+   }
+  ]
+ },
+ "forecast": {
+  "fit_sec_total": 73.79355501802638,
+  "pred_sec_total": 0.01243458001408726,
+  "n_params": 45633,
+  "folds": [
+   {
+    "holiday": "2027春節",
+    "fit_sec": 73.79,
+    "n_seq": 15217,
+    "n_inner_val_seq": 152,
+    "inner_windows": [
+     "2026端午",
+     "2026中秋"
+    ],
+    "best_epochs": [
+     23,
+     8,
+     9,
+     14,
+     5
+    ],
+    "sec_per_seed": [
+     22.75,
+     11.06,
+     12.26,
+     17.06,
+     9.52
+    ]
+   }
+  ],
+  "summary": [
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-01",
+    "min_tt": 81.20729310427232,
+    "max_tt": 114.7392031682337
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-02",
+    "min_tt": 81.23788111035904,
+    "max_tt": 113.57190576540684
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-03",
+    "min_tt": 81.08407462659481,
+    "max_tt": 123.26209518427625
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-04",
+    "min_tt": 84.35444423072663,
+    "max_tt": 127.73454751024431
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-05",
+    "min_tt": 82.44723048314422,
+    "max_tt": 91.87974813951394
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-06",
+    "min_tt": 81.46509655978073,
+    "max_tt": 167.49810198883497
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-07",
+    "min_tt": 82.04680777584731,
+    "max_tt": 165.94063083385169
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-08",
+    "min_tt": 81.65876588047978,
+    "max_tt": 154.32701876546463
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-09",
+    "min_tt": 82.09236559441078,
+    "max_tt": 116.20797883882902
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-10",
+    "min_tt": 80.64520987029397,
+    "max_tt": 93.47033107791238
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-11",
+    "min_tt": 81.04989965896611,
+    "max_tt": 95.1623440701747
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-12",
+    "min_tt": 80.53667947357282,
+    "max_tt": 97.52401814033472
+   },
+   {
+    "corridor": "N1_TPE_TXG",
+    "date": "2027-02-13",
+    "min_tt": 80.4052887606092,
+    "max_tt": 103.24149149551828
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-01",
+    "min_tt": 182.54037034478154,
+    "max_tt": 243.44519368881228
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-02",
+    "min_tt": 181.84136455787763,
+    "max_tt": 259.0989500426244
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-03",
+    "min_tt": 181.93374788608384,
+    "max_tt": 274.2713623982416
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-04",
+    "min_tt": 185.78764110550833,
+    "max_tt": 247.39814354315635
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-05",
+    "min_tt": 184.84108694524969,
+    "max_tt": 204.63187012049
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-06",
+    "min_tt": 182.5816025529172,
+    "max_tt": 333.59682830508507
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-07",
+    "min_tt": 183.77531290410997,
+    "max_tt": 330.38117706005426
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-08",
+    "min_tt": 182.86211771558857,
+    "max_tt": 296.0271931015578
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-09",
+    "min_tt": 183.78019728940376,
+    "max_tt": 251.39969152544654
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-10",
+    "min_tt": 182.02687299468082,
+    "max_tt": 207.74432231007805
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-11",
+    "min_tt": 181.95491775961852,
+    "max_tt": 201.77079818965248
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-12",
+    "min_tt": 181.40306028911846,
+    "max_tt": 210.7975111008524
+   },
+   {
+    "corridor": "N1_TPE_KHH",
+    "date": "2027-02-13",
+    "min_tt": 180.88078547985342,
+    "max_tt": 214.37515253296564
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-01",
+    "min_tt": 88.76759125461572,
+    "max_tt": 98.96875039978761
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-02",
+    "min_tt": 88.7873240706328,
+    "max_tt": 104.09076660403392
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-03",
+    "min_tt": 88.75591722600902,
+    "max_tt": 119.22349632235169
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-04",
+    "min_tt": 89.33546042598104,
+    "max_tt": 127.3185950738516
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-05",
+    "min_tt": 89.14874357982615,
+    "max_tt": 95.51908690680413
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-06",
+    "min_tt": 88.37389320055696,
+    "max_tt": 179.34913422727985
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-07",
+    "min_tt": 88.873012430418,
+    "max_tt": 182.89471907533698
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-08",
+    "min_tt": 88.74553628263082,
+    "max_tt": 155.38720784622993
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-09",
+    "min_tt": 89.0707430743602,
+    "max_tt": 119.34599258834834
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-10",
+    "min_tt": 88.3139556989793,
+    "max_tt": 94.8797867592297
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-11",
+    "min_tt": 88.42720325795715,
+    "max_tt": 94.90133722552254
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-12",
+    "min_tt": 88.78246976114193,
+    "max_tt": 94.32807631455492
+   },
+   {
+    "corridor": "N3_TPE_TXG",
+    "date": "2027-02-13",
+    "min_tt": 88.53997745307896,
+    "max_tt": 97.17692082256698
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-01",
+    "min_tt": 20.83947560497053,
+    "max_tt": 26.17129937543545
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-02",
+    "min_tt": 20.922280903880505,
+    "max_tt": 29.65221416083533
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-03",
+    "min_tt": 20.758807560447472,
+    "max_tt": 28.060896297685787
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-04",
+    "min_tt": 21.34147176540055,
+    "max_tt": 30.739534425681043
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-05",
+    "min_tt": 21.14577700575134,
+    "max_tt": 27.64900284706206
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-06",
+    "min_tt": 21.47496720446335,
+    "max_tt": 39.682673952159874
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-07",
+    "min_tt": 21.250184293748486,
+    "max_tt": 33.83950676818276
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-08",
+    "min_tt": 20.998921861453162,
+    "max_tt": 37.417951065316615
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-09",
+    "min_tt": 20.877753504547783,
+    "max_tt": 28.905617490758257
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-10",
+    "min_tt": 20.671563972965874,
+    "max_tt": 22.68032213021893
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-11",
+    "min_tt": 20.50976027767275,
+    "max_tt": 41.30317871284461
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-12",
+    "min_tt": 20.784797555489323,
+    "max_tt": 27.116761011395297
+   },
+   {
+    "corridor": "N5_TPE_ILA",
+    "date": "2027-02-13",
+    "min_tt": 20.70985623379353,
+    "max_tt": 36.663259621065684
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-01",
+    "min_tt": 80.69575601377764,
+    "max_tt": 124.74669200917224
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-02",
+    "min_tt": 81.41191991733336,
+    "max_tt": 121.00821121627746
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-03",
+    "min_tt": 81.938454678213,
+    "max_tt": 108.4382856529655
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-04",
+    "min_tt": 83.55768098399531,
+    "max_tt": 90.4622130725964
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-05",
+    "min_tt": 83.10074011742711,
+    "max_tt": 91.91550124440221
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-06",
+    "min_tt": 81.00459224457805,
+    "max_tt": 101.48063319004488
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-07",
+    "min_tt": 81.75538171114925,
+    "max_tt": 158.79229700401694
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-08",
+    "min_tt": 81.79680125554188,
+    "max_tt": 198.9147844006763
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-09",
+    "min_tt": 82.17881984630306,
+    "max_tt": 194.93580224025112
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-10",
+    "min_tt": 81.4664238544186,
+    "max_tt": 102.30471895567433
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-11",
+    "min_tt": 80.64124389860918,
+    "max_tt": 100.4981508916708
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-12",
+    "min_tt": 81.23436323602355,
+    "max_tt": 100.43227082909792
+   },
+   {
+    "corridor": "N1_TXG_TPE",
+    "date": "2027-02-13",
+    "min_tt": 80.71509711186066,
+    "max_tt": 105.71631854275866
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-01",
+    "min_tt": 182.14239137728006,
+    "max_tt": 246.35103068209034
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-02",
+    "min_tt": 183.82190870157686,
+    "max_tt": 239.2528778941317
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-03",
+    "min_tt": 184.125799337333,
+    "max_tt": 221.16774672069917
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-04",
+    "min_tt": 185.78578037805437,
+    "max_tt": 202.13155579209814
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-05",
+    "min_tt": 186.03886192303733,
+    "max_tt": 197.37341232917385
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-06",
+    "min_tt": 182.33337284731994,
+    "max_tt": 240.3964544614813
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-07",
+    "min_tt": 183.47576924753702,
+    "max_tt": 347.8198856485832
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-08",
+    "min_tt": 183.4738624760537,
+    "max_tt": 401.0738101967855
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-09",
+    "min_tt": 184.26575133478144,
+    "max_tt": 384.0829535714745
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-10",
+    "min_tt": 182.239459213827,
+    "max_tt": 221.01810625168397
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-11",
+    "min_tt": 181.61526870216213,
+    "max_tt": 230.93685741514292
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-12",
+    "min_tt": 182.27572826973548,
+    "max_tt": 215.07745748090298
+   },
+   {
+    "corridor": "N1_KHH_TPE",
+    "date": "2027-02-13",
+    "min_tt": 181.98646267894955,
+    "max_tt": 222.94141981667482
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-01",
+    "min_tt": 89.00871746862617,
+    "max_tt": 113.36843904141739
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-02",
+    "min_tt": 89.8278939290513,
+    "max_tt": 109.01412593877426
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-03",
+    "min_tt": 89.65684625516431,
+    "max_tt": 97.4059773681078
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-04",
+    "min_tt": 91.25935052849799,
+    "max_tt": 94.25385847110758
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-05",
+    "min_tt": 90.47717893928677,
+    "max_tt": 99.56314150867428
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-06",
+    "min_tt": 88.99619678677419,
+    "max_tt": 105.03878123850458
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-07",
+    "min_tt": 89.52488837736654,
+    "max_tt": 164.43633406492927
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-08",
+    "min_tt": 88.80388300712404,
+    "max_tt": 208.05988754670022
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-09",
+    "min_tt": 88.65586549870208,
+    "max_tt": 204.8387258465344
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-10",
+    "min_tt": 87.92173550683906,
+    "max_tt": 98.9271662604214
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-11",
+    "min_tt": 88.30361311077914,
+    "max_tt": 108.98668986563318
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-12",
+    "min_tt": 89.56335451192697,
+    "max_tt": 106.32905281835278
+   },
+   {
+    "corridor": "N3_TXG_TPE",
+    "date": "2027-02-13",
+    "min_tt": 89.2578957295753,
+    "max_tt": 99.37347627233086
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-01",
+    "min_tt": 28.238593759394778,
+    "max_tt": 46.72594958665466
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-02",
+    "min_tt": 28.229624042200832,
+    "max_tt": 48.560312651513016
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-03",
+    "min_tt": 28.073962202692805,
+    "max_tt": 33.83671732162329
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-04",
+    "min_tt": 28.683987677279532,
+    "max_tt": 31.67330187197208
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-05",
+    "min_tt": 28.40333958027622,
+    "max_tt": 30.47777206288174
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-06",
+    "min_tt": 28.535780661212463,
+    "max_tt": 70.5837952205061
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-07",
+    "min_tt": 28.782951017594744,
+    "max_tt": 75.3045747422585
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-08",
+    "min_tt": 28.833798214713198,
+    "max_tt": 80.61851350682461
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-09",
+    "min_tt": 29.24096041336383,
+    "max_tt": 89.03960713444113
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-10",
+    "min_tt": 29.038387581192453,
+    "max_tt": 44.98836136017562
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-11",
+    "min_tt": 28.2134376887417,
+    "max_tt": 61.307198159975044
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-12",
+    "min_tt": 28.097093213828412,
+    "max_tt": 63.8903237587996
+   },
+   {
+    "corridor": "N5_ILA_TPE",
+    "date": "2027-02-13",
+    "min_tt": 27.97419660311263,
+    "max_tt": 74.67614079189438
+   }
+  ],
+  "rows": 2496
+ }
+}

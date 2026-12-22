@@ -1,0 +1,42 @@
+reference: M4_lgbm {'mae': 5.818, 'mae_day': 7.356, 'bias': -2.066, 'n': 11076}  per holiday {'2023中秋': 6.767, '2023國慶': 4.244, '2024元旦': 4.912, '2024春節': 6.723, '2024清明': 7.186, '2024端午': 4.59}
+LP_convex                    LOHO MAE 5.997  day 7.617  bias -2.727  beats M4 3/6
+LP_nonneg                    LOHO MAE 6.092  day 7.769  bias -2.404  beats M4 3/6
+M4_scale                     LOHO MAE 5.835  day 7.378  bias -1.877  beats M4 4/6
+
+static_all_min_n             nested MAE 5.999  day 7.620  bias -2.730  beats M4 3/6  final=all_min_n:static (LOHO 5.999)
+gate_all_min_n               nested MAE 6.039  day 7.651  bias -2.780  beats M4 2/6  final=all_min_n:r:lam=0.1 (LOHO 5.938)
+gateonly_all_min_n           nested MAE 6.038  day 7.650  bias -2.779  beats M4 2/6  final=all_min_n:r:lam=0.1 (LOHO 5.938)
+static_all_min_s             nested MAE 6.084  day 7.757  bias -2.405  beats M4 3/6  final=all_min_s:static (LOHO 6.084)
+gate_all_min_s               nested MAE 6.050  day 7.732  bias -2.231  beats M4 2/6  final=all_min_s:r:lam=0.003 (LOHO 5.884)
+gateonly_all_min_s           nested MAE 6.050  day 7.732  bias -2.231  beats M4 2/6  final=all_min_s:r:lam=0.003 (LOHO 5.884)
+static_all_log_n             nested MAE 6.036  day 7.672  bias -2.820  beats M4 3/6  final=all_log_n:static (LOHO 6.036)
+gate_all_log_n               nested MAE 6.050  day 7.680  bias -2.854  beats M4 3/6  final=all_log_n:r:lam=0.001 (LOHO 5.936)
+gateonly_all_log_n           nested MAE 6.050  day 7.680  bias -2.854  beats M4 3/6  final=all_log_n:r:lam=0.001 (LOHO 5.936)
+static_all_log_s             nested MAE 6.124  day 7.816  bias -2.491  beats M4 3/6  final=all_log_s:static (LOHO 6.124)
+gate_all_log_s               nested MAE 6.061  day 7.752  bias -2.296  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+gateonly_all_log_s           nested MAE 6.061  day 7.752  bias -2.296  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+static_l1_min_n              nested MAE 5.997  day 7.617  bias -2.728  beats M4 3/6  final=l1_min_n:static (LOHO 5.997)
+gate_l1_min_n                nested MAE 5.991  day 7.606  bias -2.706  beats M4 3/6  final=l1_min_n:r:lam=0.1 (LOHO 5.937)
+gateonly_l1_min_n            nested MAE 5.991  day 7.606  bias -2.705  beats M4 3/6  final=l1_min_n:r:lam=0.1 (LOHO 5.937)
+static_l1_min_s              nested MAE 6.081  day 7.750  bias -2.425  beats M4 3/6  final=l1_min_s:static (LOHO 6.081)
+gate_l1_min_s                nested MAE 6.059  day 7.718  bias -2.146  beats M4 3/6  final=l1_min_s:r:lam=0.1 (LOHO 6.018)
+gateonly_l1_min_s            nested MAE 6.059  day 7.718  bias -2.146  beats M4 3/6  final=l1_min_s:r:lam=0.1 (LOHO 6.018)
+static_l1_log_n              nested MAE 6.031  day 7.666  bias -2.817  beats M4 3/6  final=l1_log_n:static (LOHO 6.031)
+gate_l1_log_n                nested MAE 5.974  day 7.580  bias -2.763  beats M4 3/6  final=l1_log_n:r:lam=0.1 (LOHO 5.948)
+gateonly_l1_log_n            nested MAE 5.974  day 7.580  bias -2.763  beats M4 3/6  final=l1_log_n:r:lam=0.1 (LOHO 5.948)
+static_l1_log_s              nested MAE 6.113  day 7.796  bias -2.515  beats M4 3/6  final=l1_log_s:static (LOHO 6.113)
+gate_l1_log_s                nested MAE 6.090  day 7.766  bias -2.225  beats M4 3/6  final=l1_log_s:r:lam=0.001 (LOHO 6.011)
+gateonly_l1_log_s            nested MAE 6.090  day 7.766  bias -2.225  beats M4 3/6  final=l1_log_s:r:lam=0.001 (LOHO 6.011)
+auto                         nested MAE 6.083  day 7.764  bias -2.146  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+
+fixed-config LOHO MAE (NOT nested; insight only) - best lambda per feature set:
+  all_min_n  static=5.999  r=5.938@0.1  h=6.000@10  rh=5.976@0.3  rhd=5.974@0.3  rhbd=5.980@0.3  rhdR=5.982@0.3  rhdRp=6.003@10
+  all_min_s  static=6.084  r=5.884@0.003  h=6.091@10  rh=5.970@0.001  rhd=6.045@0.003  rhbd=6.055@0.003  rhdR=6.030@0.003  rhdRp=6.091@10
+  all_log_n  static=6.036  r=5.936@0.001  h=6.036@1  rh=5.981@0.003  rhd=6.007@0.3  rhbd=6.016@0.3  rhdR=6.001@0.1  rhdRp=6.036@10
+  all_log_s  static=6.124  r=5.881@0.003  h=6.123@0.1  rh=5.960@0.001  rhd=6.039@0.003  rhbd=6.036@0.003  rhdR=6.028@0.003  rhdRp=6.125@10
+  l1_min_n   static=5.997  r=5.937@0.1  h=5.997@10  rh=5.980@0.1  rhd=5.980@0.3  rhbd=5.986@0.3  rhdR=5.986@0.3  rhdRp=6.001@10
+  l1_min_s   static=6.081  r=6.018@0.1  h=6.080@10  rh=6.059@0.1  rhd=6.079@10  rhbd=6.081@10  rhdR=6.073@0.3  rhdRp=6.080@10
+  l1_log_n   static=6.031  r=5.948@0.1  h=6.031@10  rh=5.993@0.1  rhd=6.012@0.3  rhbd=6.022@0.3  rhdR=6.000@0.1  rhdRp=6.031@10
+  l1_log_s   static=6.113  r=6.011@0.001  h=6.110@0.1  rh=6.068@0.1  rhd=6.087@0.3  rhbd=6.087@0.3  rhdR=6.080@0.3  rhdRp=6.113@3
+
+hindsight-best fixed config over 624 configs: all_log_s:r:lam=0.003  LOHO MAE 5.8809  (M4_lgbm 5.8175); configs with LOHO MAE < M4: 0

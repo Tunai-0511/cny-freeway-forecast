@@ -1,0 +1,4 @@
+cheap_min_n: shape (22, 78, 11328)  max |agent - rerun| 0.00e+00 min  mean 0.00e+00  cells > 1e-3: 0  NaN in rerun: 0
+cheap_min_s: shape (22, 78, 11328)  max |agent - rerun| 0.00e+00 min  mean 0.00e+00  cells > 1e-3: 0  NaN in rerun: 0
+cheap_log_n: shape (22, 78, 11328)  max |agent - rerun| 0.00e+00 min  mean 0.00e+00  cells > 1e-3: 0  NaN in rerun: 0
+cheap_log_s: shape (22, 78, 11328)  max |agent - rerun| 0.00e+00 min  mean 0.00e+00  cells > 1e-3: 0  NaN in rerun: 0

@@ -1,0 +1,7 @@
+per-holiday in-sample convex LAD weights (tt-weighted, log space, intercept) -- each fitted on that holiday ALONE
+2023中秋: in-sample MAE 5.355 (M4 6.767)  b=+0.0011  M2_knn=0.19, M5_lstm=0.81
+2023國慶: in-sample MAE 3.764 (M4 4.244)  b=+0.0045  B0_weekday=0.15, B1_lookup_naive=0.05, M1a_ols_main=0.06, M4_lgbm=0.48, M5_lstm=0.27
+2024元旦: in-sample MAE 4.021 (M4 4.912)  b=+0.0049  B1_lookup_naive=0.86, M2_knn=0.14
+2024春節: in-sample MAE 6.352 (M4 6.723)  b=+0.0063  B1_lookup=0.07, M3_kmeans=0.14, M4_lgbm=0.69, M6_moe=0.10
+2024清明: in-sample MAE 7.179 (M4 7.186)  b=+0.0044  M4_lgbm=1.00
+2024端午: in-sample MAE 4.334 (M4 4.590)  b=+0.0120  B1_lookup=0.23, B1_lookup_norm=0.44, M2_knn=0.25, M4_lgbm=0.08

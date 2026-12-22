@@ -1,0 +1,60 @@
+running REG_A noM5|cong3
+running REG_B noM5M6|cong3
+running REG_A' noM5,noB0|cong3
+running REG_B' noM5M6,noB0|cong3
+running GLOB noM5|global
+running GLOB noM5M6|global
+project HYB.valid.parquet columns: ['corridor', 't', 'date', 'hour', 'hol_ref', 'pos_key', 'y', 'tt', 'ff', 'usable', 'y_hat', 'model', 'tt_hat', 'fit_sec', 'pred_sec'] rows 11328 model ['HYB']
+recomputed REG_A vs agent file: max |diff| 0.00e+00
+project HYB.valid vs REG_A (with B0 in pool): max |diff| 1.42e-13
+project HYB.valid vs REG_A' (B0 dropped):    max |diff| 5.68e-14
+REG_B vs REG_B' (B0 dropped):                max |diff| 5.68e-14
+inner-LOHO s per outer fold: {'REG_A noM5|cong3': [0.55, 0.55, 0.55, 0.5, 0.65, 0.5], 'REG_B noM5M6|cong3': [0.55, 0.6, 0.6, 0.55, 0.7, 0.55], "REG_A' noM5,noB0|cong3": [0.55, 0.55, 0.55, 0.5, 0.65, 0.5], "REG_B' noM5M6,noB0|cong3": [0.55, 0.6, 0.6, 0.55, 0.7, 0.55], 'GLOB noM5|global': [0.75, 0.75, 0.8, 0.6, 0.7, 0.75], 'GLOB noM5M6|global': [0.75, 0.75, 0.75, 0.6, 0.75, 0.75]}
+
+variant                          MAE     day    bias     dM4 wins    2023中秋   2023國慶   2024元旦   2024春節   2024清明   2024端午
+M4_lgbm                       5.8175  7.3564  -2.066 +0.0000    0   +0.0000  +0.0000  +0.0000  +0.0000  +0.0000  +0.0000
+REG_A noM5|cong3              5.7380  7.2613  -2.382 -0.0796    4   -0.0697  -0.0636  -0.1665  -0.1943  +0.0522  +0.0030
+REG_B noM5M6|cong3            5.7480  7.2771  -2.324 -0.0695    4   -0.0475  -0.0491  -0.1429  -0.1899  +0.0467  +0.0095
+REG_A' noM5,noB0|cong3        5.7380  7.2613  -2.382 -0.0796    4   -0.0697  -0.0636  -0.1665  -0.1943  +0.0522  +0.0030
+REG_B' noM5M6,noB0|cong3      5.7480  7.2771  -2.324 -0.0695    4   -0.0475  -0.0491  -0.1429  -0.1899  +0.0467  +0.0095
+GLOB noM5|global              5.7950  7.3269  -2.216 -0.0225    5   -0.0173  -0.0045  -0.0476  -0.0939  +0.0661  -0.0151
+GLOB noM5M6|global            5.7935  7.3249  -2.211 -0.0240    4   -0.0110  +0.0078  -0.0564  -0.0939  +0.0447  -0.0101
+GATE shrinkO_auto_cheap       5.7752  7.3361  -1.950 -0.0423    4   -0.1463  -0.1168  -0.1796  +0.0763  +0.1173  -0.0877
+STACK S4                      5.7951  7.3304  -1.914 -0.0224    4   -0.0601  -0.0548  +0.0694  -0.0571  +0.0243  -0.0505
+STATIC h_minimax              5.8140  7.3513  -2.233 -0.0035    4   -0.0247  -0.0273  -0.0966  -0.1052  +0.2446  +0.0032
+PROJECT HYB.valid             5.7380  7.2613  -2.382 -0.0796    4   -0.0697  -0.0636  -0.1665  -0.1943  +0.0522  +0.0030
+
+paired comparisons (a - b): pooled diff, day-block bootstrap 95% CI, P(diff>=0); per-holiday mean, t, sign-flip p (2-sided), wins of a
+  REG_A noM5|cong3         - M4_lgbm                  pooled -0.0796  CI [-0.1516, -0.0082]  P>=0 0.016  (58 days) | per-hol mean -0.0731 t -1.89 signflip p 0.125 wins 4/6  -0.070 -0.064 -0.166 -0.194 +0.052 +0.003
+  REG_B noM5M6|cong3       - M4_lgbm                  pooled -0.0695  CI [-0.1376, -0.0016]  P>=0 0.022  (58 days) | per-hol mean -0.0622 t -1.70 signflip p 0.188 wins 4/6  -0.047 -0.049 -0.143 -0.190 +0.047 +0.010
+  REG_A noM5|cong3         - REG_B noM5M6|cong3       pooled -0.0100  CI [-0.0258, +0.0048]  P>=0 0.096  (58 days) | per-hol mean -0.0109 t -2.38 signflip p 0.094 wins 5/6  -0.022 -0.014 -0.024 -0.004 +0.006 -0.006
+  REG_B noM5M6|cong3       - GLOB noM5M6|global       pooled -0.0455  CI [-0.0823, -0.0073]  P>=0 0.011  (58 days) | per-hol mean -0.0424 t -2.22 signflip p 0.125 wins 4/6  -0.037 -0.057 -0.086 -0.096 +0.002 +0.020
+  REG_A noM5|cong3         - GLOB noM5|global         pooled -0.0571  CI [-0.1029, -0.0102]  P>=0 0.009  (58 days) | per-hol mean -0.0544 t -2.59 signflip p 0.094 wins 5/6  -0.052 -0.059 -0.119 -0.100 -0.014 +0.018
+  REG_B noM5M6|cong3       - STACK S4                 pooled -0.0472  CI [-0.1003, +0.0000]  P>=0 0.025  (58 days) | per-hol mean -0.0407 t -0.93 signflip p 0.500 wins 2/6  +0.013 +0.006 -0.212 -0.133 +0.022 +0.060
+  REG_A noM5|cong3         - STACK S4                 pooled -0.0572  CI [-0.1175, -0.0023]  P>=0 0.021  (58 days) | per-hol mean -0.0517 t -1.13 signflip p 0.406 wins 4/6  -0.010 -0.009 -0.236 -0.137 +0.028 +0.054
+  REG_B noM5M6|cong3       - GATE shrinkO_auto_cheap  pooled -0.0273  CI [-0.1321, +0.0701]  P>=0 0.303  (58 days) | per-hol mean -0.0060 t -0.10 signflip p 0.938 wins 2/6  +0.099 +0.068 +0.037 -0.266 -0.071 +0.097
+  REG_A noM5|cong3         - GATE shrinkO_auto_cheap  pooled -0.0373  CI [-0.1450, +0.0613]  P>=0 0.240  (58 days) | per-hol mean -0.0170 t -0.31 signflip p 0.906 wins 2/6  +0.077 +0.053 +0.013 -0.271 -0.065 +0.091
+  REG_B noM5M6|cong3       - STATIC h_minimax         pooled -0.0661  CI [-0.1217, -0.0117]  P>=0 0.007  (58 days) | per-hol mean -0.0612 t -2.04 signflip p 0.062 wins 5/6  -0.023 -0.022 -0.046 -0.085 -0.198 +0.006
+  STACK S4                 - M4_lgbm                  pooled -0.0224  CI [-0.0662, +0.0227]  P>=0 0.166  (58 days) | per-hol mean -0.0215 t -0.96 signflip p 0.375 wins 4/6  -0.060 -0.055 +0.069 -0.057 +0.024 -0.050
+  GATE shrinkO_auto_cheap  - M4_lgbm                  pooled -0.0423  CI [-0.1824, +0.0906]  P>=0 0.264  (58 days) | per-hol mean -0.0562 t -1.12 signflip p 0.312 wins 4/6  -0.146 -0.117 -0.180 +0.076 +0.117 -0.088
+  STATIC h_minimax         - M4_lgbm                  pooled -0.0035  CI [-0.0674, +0.0599]  P>=0 0.469  (58 days) | per-hol mean -0.0010 t -0.02 signflip p 1.000 wins 4/6  -0.025 -0.027 -0.097 -0.105 +0.245 +0.003
+  GLOB noM5M6|global       - M4_lgbm                  pooled -0.0240  CI [-0.1075, +0.0498]  P>=0 0.281  (58 days) | per-hol mean -0.0198 t -0.99 signflip p 0.312 wins 4/6  -0.011 +0.008 -0.056 -0.094 +0.045 -0.010
+
+per predicted-congestion regime (r = exp(y_hat B1_lookup_norm)); MAE of variant minus M4, all holidays | 2024春節 only
+  REG_A noM5|cong3         r<1.1 n=6642 -0.093 | CNY n=1478 -0.199;  1.1<=r<1.3 n=2924 -0.187 | CNY n=553 -0.568;  r>=1.3 n=1510 +0.186 | CNY n=459 +0.270
+  REG_B noM5M6|cong3       r<1.1 n=6642 -0.086 | CNY n=1478 -0.181;  1.1<=r<1.3 n=2924 -0.146 | CNY n=553 -0.532;  r>=1.3 n=1510 +0.152 | CNY n=459 +0.192
+  GLOB noM5M6|global       r<1.1 n=6642 -0.042 | CNY n=1478 -0.140;  1.1<=r<1.3 n=2924 -0.094 | CNY n=553 -0.444;  r>=1.3 n=1510 +0.192 | CNY n=459 +0.476
+  STACK S4                 r<1.1 n=6642 -0.011 | CNY n=1478 -0.042;  1.1<=r<1.3 n=2924 -0.071 | CNY n=553 -0.211;  r>=1.3 n=1510 +0.022 | CNY n=459 +0.079
+  GATE shrinkO_auto_cheap  r<1.1 n=6642 -0.091 | CNY n=1478 +0.013;  1.1<=r<1.3 n=2924 -0.154 | CNY n=553 -0.342;  r>=1.3 n=1510 +0.389 | CNY n=459 +0.784
+  STATIC h_minimax         r<1.1 n=6642 -0.029 | CNY n=1478 -0.087;  1.1<=r<1.3 n=2924 -0.028 | CNY n=553 -0.214;  r>=1.3 n=1510 +0.157 | CNY n=459 -0.034
+  M4 MAE in r<1.1: 2.298; REG_B 2.212; REG_A 2.205
+  M4 MAE in 1.1<=r<1.3: 8.203; REG_B 8.057; REG_A 8.017
+  M4 MAE in r>=1.3: 16.679; REG_B 16.832; REG_A 16.866
+  REG_A noM5|cong3 r>=1.3 by holiday: 2023中秋 +0.349, 2023國慶 -0.146, 2024元旦 +0.141, 2024春節 +0.270, 2024清明 +0.307, 2024端午 +0.110
+  REG_B noM5M6|cong3 r>=1.3 by holiday: 2023中秋 +0.349, 2023國慶 -0.130, 2024元旦 +0.125, 2024春節 +0.192, 2024清明 +0.258, 2024端午 +0.097
+  by ACTUAL tt/ff (analysis only): <1.1: A -0.134 B -0.116; 1.1-1.3: A -0.056 B -0.023; 1.3-1.6: A -0.316 B -0.322; >=1.6: A +0.654 B +0.528
+
+forward-in-time (fit only on earlier validation holidays; s by inner LOHO among them):
+  REG_A noM5|cong3         pooled 6.2801 vs M4 5.9759 (+0.3042); per holiday 2024元旦 -0.4006 (s=1.0, groups=[0, 1, 1], anchor=['M2_knn']), 2024春節 +0.9619 (s=0.05, groups=[0, 1, 2], anchor=['M2_knn']), 2024清明 +0.3494 (s=0.0, groups=[0, 1, 2], anchor=['M4_lgbm']), 2024端午 +0.0030 (s=0.5, groups=[0, 1, 2], anchor=['M4_lgbm'])
+  REG_B noM5M6|cong3       pooled 6.2940 vs M4 5.9759 (+0.3181); per holiday 2024元旦 -0.4006 (s=1.0, groups=[0, 1, 1], anchor=['M2_knn']), 2024春節 +0.9968 (s=0.05, groups=[0, 1, 2], anchor=['M2_knn']), 2024清明 +0.3553 (s=0.0, groups=[0, 1, 2], anchor=['M4_lgbm']), 2024端午 +0.0095 (s=0.55, groups=[0, 1, 2], anchor=['M4_lgbm'])
+saved (11328, 20)

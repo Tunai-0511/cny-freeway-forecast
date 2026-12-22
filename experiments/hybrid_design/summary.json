@@ -1,0 +1,106 @@
+{
+ "anchor": {
+  "model": "M4_lgbm",
+  "mae": 5.817507400113623,
+  "per_holiday": {
+   "2023中秋": 6.767064169066461,
+   "2023國慶": 4.2435503046678384,
+   "2024元旦": 4.912147641166563,
+   "2024春節": 6.723195432909962,
+   "2024清明": 7.1860014976333435,
+   "2024端午": 4.590112287309173
+  }
+ },
+ "families": [
+  {
+   "key": "static",
+   "name": "固定權重",
+   "desc": "每個模型一個固定權重，所有情況都一樣",
+   "best": "h_minimax_L1_min",
+   "best_mae": 5.8140430981238795,
+   "honest": "sel_all",
+   "honest_mae": 6.309078556030063,
+   "n_scored": 24
+  },
+  {
+   "key": "gated",
+   "name": "門控",
+   "desc": "用一個小模型依情況連續調整各模型的權重（混合專家的門控）",
+   "best": "shrinkO_auto_cheap",
+   "best_mae": 5.7752,
+   "honest": "auto",
+   "honest_mae": 6.083,
+   "honest_note": "everything (expert set all-11 or L1-selected, space, scale, feature set, lambda) chosen by inner LOHO"
+  },
+  {
+   "key": "stacking",
+   "name": "堆疊",
+   "desc": "再訓練一個第二層模型，學怎麼合併各模型的預測",
+   "best": "S4_l2_convex_shrunk_to_M4_cheap",
+   "best_mae": 5.795126395925829,
+   "honest": "AUTO_all",
+   "honest_mae": 5.91031117687757,
+   "n_scored": 48
+  },
+  {
+   "key": "regime",
+   "name": "分情況加權",
+   "desc": "依事前預測的塞車程度分情況，每種情況一組權重",
+   "best": "noM5/best|cong3:soft",
+   "best_mae": 5.737955240401318,
+   "honest": "AUTO[all candidates]",
+   "honest_mae": 5.898156370244041,
+   "honest_noM5": "AUTO[noM5 pools]",
+   "honest_noM5_mae": 5.74563390619166,
+   "with_M5": "all11/best|cong3:soft",
+   "with_M5_mae": 5.947328930127036,
+   "auto_picks_all": {
+    "2023中秋": [
+     "noM5/best|cong3:soft",
+     5.5933
+    ],
+    "2023國慶": [
+     "noM5/best|cong3:soft",
+     6.0353
+    ],
+    "2024元旦": [
+     "noM5/best|cong3:soft",
+     5.9428
+    ],
+    "2024春節": [
+     "noM5/best|cong3:soft",
+     5.5019
+    ],
+    "2024清明": [
+     "noM5/best|cong3_dir2:soft",
+     5.4381
+    ],
+    "2024端午": [
+     "top2/global|pos3:soft",
+     5.9413
+    ]
+   }
+  }
+ ],
+ "chosen": "regime",
+ "adopted": {
+  "family": "regime",
+  "members": [
+   "B1_lookup_naive",
+   "B1_lookup",
+   "B1_lookup_norm",
+   "M1a_ols_main",
+   "M1b_ridge",
+   "M2_knn",
+   "M3_kmeans",
+   "M4_lgbm"
+  ],
+  "nested_mae": 5.747959294429865,
+  "wins": 4,
+  "s": 0.55,
+  "with_M6_mae": 5.737955240401318,
+  "cost_sec": 8.025697355507873,
+  "M6_cost_sec": 48.94785465893801
+ },
+ "note": "best_mae 是看過各設定的巢狀結果後挑的（偏樂觀）；honest_mae 連挑設定也放進巢狀留一連假。regime 的 honest_noM5_mae 是事先排除 M5（LSTM）時的分數。只用驗證期，沒有讀測試期。"
+}

@@ -1,0 +1,14 @@
+shrinkO_all_min_n    final: alpha=0.25 gate=all_min_n:rhd:lam=0.003      LOHO 5.7741  n_params 78
+shrinkO_all_min_s    final: alpha=0.5 gate=all_min_s:r:lam=0.003        LOHO 5.7364  n_params 24
+shrinkO_all_log_n    final: alpha=0.25 gate=all_log_n:rhdR:lam=0.003     LOHO 5.7731  n_params 111
+shrinkO_all_log_s    final: alpha=0.5 gate=all_log_s:r:lam=0.003        LOHO 5.7360  n_params 24
+shrinkO_l1_min_n     final: alpha=0.25 gate=l1_min_n:r:lam=0.03          LOHO 5.7791  n_params 9
+shrinkO_l1_min_s     final: alpha=0.25 gate=l1_min_s:r:lam=0.0001        LOHO 5.7652  n_params 10
+shrinkO_l1_log_n     final: alpha=0.25 gate=l1_log_n:r:lam=0.001         LOHO 5.7812  n_params 9
+shrinkO_l1_log_s     final: alpha=0.25 gate=l1_log_s:r:lam=0.0001        LOHO 5.7640  n_params 10
+shrinkO_cheap_min_n  final: alpha=0.5 gate=cheap_min_n:r:lam=0.0001     LOHO 5.7297  n_params 19
+shrinkO_cheap_min_s  final: alpha=0.5 gate=cheap_min_s:r:lam=0.001      LOHO 5.6807  n_params 20
+shrinkO_cheap_log_n  final: alpha=0.5 gate=cheap_log_n:r:lam=0.0001     LOHO 5.7294  n_params 19
+shrinkO_cheap_log_s  final: alpha=0.5 gate=cheap_log_s:r:lam=0.0003     LOHO 5.6787  n_params 20
+shrinkO_auto         final: alpha=0.5 gate=all_log_s:r:lam=0.003        LOHO 5.7360  n_params 24
+shrinkO_auto_cheap   final: alpha=0.5 gate=cheap_log_s:r:lam=0.0003     LOHO 5.6787  n_params 20

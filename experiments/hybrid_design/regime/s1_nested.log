@@ -1,0 +1,77 @@
+== scorer check (11,076 scored rows expected) ==
+  M4_lgbm          MAE 5.8175  day 7.3564  bias -2.0658  n 11076
+  ENS              MAE 5.9217  day 7.4854  bias -2.3462  n 11076
+  B1_lookup_norm   MAE 6.2591  day 7.8299  bias -2.2171  n 11076
+  nested global       done in   0.8s (LPs so far 21)
+  nested cong3        done in   0.7s (LPs so far 84)
+  nested cong4        done in   0.8s (LPs so far 150)
+  nested hour4        done in   0.7s (LPs so far 234)
+  nested pos3         done in   1.3s (LPs so far 297)
+  nested pos5         done in   0.9s (LPs so far 402)
+  nested dir2         done in   0.8s (LPs so far 444)
+  nested cong3_dir2   done in   0.9s (LPs so far 556)
+  nested pos3_dir2    done in   0.9s (LPs so far 678)
+  nested hour4_dir2   done in   1.0s (LPs so far 846)
+
+== nested LOHO results (pooled over 6 held-out holidays; 11076 scored rows) ==
+  variant                    MAE     day    bias beatM4 params    2023中秋   2023國慶   2024元旦   2024春節   2024清明   2024端午
+  M4_lgbm (reference)     5.8175  7.3564  -2.066                  6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  global:hard             5.8175  7.3564  -2.066      0      1    6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  cong4:soft              5.9324  7.5310  -2.837      3     51    6.5852   4.2092   4.5722   6.8757   7.4406   5.3729
+  cong3:soft              5.9376  7.5373  -2.837      3     41    6.6486   4.2092   4.5751   6.8757   7.4406   5.3464
+  cong4:soft_s0           5.9403  7.5397  -2.919      3     40    6.5852   4.2092   4.5605   6.8541   7.4733   5.4313
+  cong3:soft_s0           5.9412  7.5393  -2.913      3     30    6.6486   4.2092   4.5640   6.8541   7.4733   5.3760
+  cong3_dir2:soft         5.9616  7.5748  -2.741      3     71    6.5550   4.1576   4.5908   7.0706   7.4278   5.3526
+  cong3_dir2:soft_s0      5.9678  7.5852  -2.910      3     60    6.4425   4.1983   4.5224   7.1286   7.4404   5.4244
+  global:soft             5.9968  7.6170  -2.727      3     10    6.7058   4.1793   4.6628   7.0706   7.4477   5.3289
+  pos3:soft               5.9968  7.6170  -2.727      3     41    6.7058   4.1793   4.6628   7.0706   7.4477   5.3289
+  pos5:soft               5.9968  7.6170  -2.727      3     61    6.7058   4.1793   4.6628   7.0706   7.4477   5.3289
+  pos3_dir2:soft          5.9968  7.6170  -2.727      3     71    6.7058   4.1793   4.6628   7.0706   7.4477   5.3289
+  hour4:soft              5.9988  7.6201  -2.729      3     51    6.7200   4.1793   4.6628   7.0706   7.4477   5.3289
+  hour4_dir2:soft         6.0021  7.6242  -2.735      3     91    6.7058   4.1793   4.6654   7.0706   7.4757   5.3289
+  hour4:hard              6.0024  7.6327  -2.371      0      4    6.7671   4.2436   4.9121   6.7232   7.1860   5.7976
+  auto:select             6.0064  7.6242  -2.769      1   None    6.7671   4.2092   4.9121   6.8757   7.4406   5.3464
+  dir2:soft               6.0141  7.6383  -2.760      3     31    6.7058   4.1793   4.6628   7.0706   7.5474   5.3289
+  dir2:soft_s0            6.0747  7.7154  -2.712      3     20    6.6435   4.1799   4.6836   7.2570   7.6768   5.3394
+  hour4:soft_s0           6.1087  7.7694  -2.750      2     40    6.7584   4.2459   4.6711   7.2761   7.6538   5.4014
+  hour4_dir2:soft_s0      6.1335  7.8082  -2.766      3     80    6.6256   4.1991   4.7116   7.4154   7.7821   5.3400
+  dir2:hard               6.1873  7.8392  -2.636      0      2    6.7671   4.2436   4.9121   6.7232   8.0210   6.0608
+  cong3_dir2:hard         6.2221  7.9214  -2.514      0      6    6.7671   4.4689   4.9584   6.8124   8.0300   5.8719
+  pos5:hard               6.2225  7.8994  -2.772      1      5    6.8472   4.8449   4.7316   7.3245   8.1157   4.8039
+  cong3:hard              6.2286  7.9351  -2.595      0      3    6.7671   4.2436   4.9121   6.9430   7.8109   6.2455
+  pos3:hard               6.2341  7.9083  -2.542      0      3    6.7671   4.7581   4.9121   7.2171   7.5720   5.6293
+  cong4:hard              6.2996  8.0412  -2.716      0      4    6.7671   4.2436   4.9121   6.9430   7.8109   6.7093
+  pos3_dir2:soft_s0       6.3521  8.1040  -3.194      2     60    6.6991   4.3440   4.4464   7.9814   7.9044   5.8547
+  pos5:soft_s0            6.3895  8.1689  -3.149      2     50    6.6447   4.3399   4.5871   8.3103   7.9655   5.4573
+  pos3:soft_s0            6.4442  8.2346  -3.211      2     30    6.6455   4.4192   4.5113   8.2688   7.9887   5.8455
+  hour4_dir2:hard         6.4648  8.2074  -2.491      0      8    6.7671   4.4239   4.9121   8.1706   7.9579   5.6373
+  pos3_dir2:hard          6.7693  8.6417  -2.816      1      6    6.8966   4.7554   4.8096   9.4463   7.5497   5.8663
+
+== auto-select picks per outer fold (chosen with inner LOHO only) ==
+  held-out 2023中秋: cong3:hard s=None inner MAE 5.6646
+  held-out 2023國慶: cong3:soft s=0.0 inner MAE 6.2361
+  held-out 2024元旦: cong3:hard s=None inner MAE 5.9842
+  held-out 2024春節: cong3:soft s=0.45 inner MAE 5.7754
+  held-out 2024清明: cong3:soft s=0.5 inner MAE 5.8142
+  held-out 2024端午: cong3:soft s=0.4 inner MAE 6.0807
+
+== inner-LOHO shrinkage s per outer fold (soft variants) and merged groups ==
+  cong3        s per fold [0.0, 0.0, 0.15, 0.45, 0.5, 0.4]  groups per fold [3, 3, 3, 3, 3, 3]  final s(all-6 LOHO)=0.25 final groups 3
+  cong4        s per fold [0.0, 0.0, 0.15, 0.45, 0.5, 0.4]  groups per fold [4, 3, 4, 3, 3, 4]  final s(all-6 LOHO)=0.25 final groups 4
+  hour4        s per fold [0.7, 1.0, 1.0, 1.0, 1.0, 1.0]  groups per fold [4, 4, 4, 4, 4, 4]  final s(all-6 LOHO)=1.0 final groups 4
+  pos3         s per fold [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]  groups per fold [3, 3, 3, 3, 3, 3]  final s(all-6 LOHO)=1.0 final groups 3
+  pos5         s per fold [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]  groups per fold [5, 5, 5, 5, 5, 5]  final s(all-6 LOHO)=1.0 final groups 5
+  dir2         s per fold [1.0, 1.0, 1.0, 1.0, 0.5, 1.0]  groups per fold [2, 2, 2, 2, 2, 2]  final s(all-6 LOHO)=1.0 final groups 2
+  cong3_dir2   s per fold [0.5, 0.7, 0.55, 1.0, 0.6, 0.5]  groups per fold [6, 6, 6, 5, 6, 6]  final s(all-6 LOHO)=0.4 final groups 6
+  pos3_dir2    s per fold [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]  groups per fold [6, 6, 6, 6, 6, 6]  final s(all-6 LOHO)=1.0 final groups 6
+  hour4_dir2   s per fold [1.0, 1.0, 0.9, 1.0, 0.9, 1.0]  groups per fold [8, 8, 8, 8, 8, 8]  final s(all-6 LOHO)=1.0 final groups 8
+
+== inner-LOHO MAE per outer fold: best soft vs best hard per definition ==
+  2023中秋: global:5.893/5.665 cong3:5.701/5.665 cong4:5.701/5.665 hour4:5.887/5.665 pos3:5.893/5.964 pos5:5.893/5.866 dir2:5.893/5.665 cong3_dir2:5.839/5.773 pos3_dir2:5.893/6.549 hour4_dir2:5.893/6.762
+  2023國慶: global:6.398/6.595 cong3:6.236/6.592 cong4:6.236/6.592 hour4:6.398/7.431 pos3:6.398/6.742 pos5:6.398/6.835 dir2:6.398/7.455 cong3_dir2:6.386/7.177 pos3_dir2:6.398/7.537 hour4_dir2:6.398/7.351
+  2024元旦: global:6.153/5.984 cong3:6.104/5.984 cong4:6.104/5.984 hour4:6.153/6.203 pos3:6.153/6.346 pos5:6.153/6.384 dir2:6.153/6.422 cong3_dir2:6.127/6.282 pos3_dir2:6.153/6.515 hour4_dir2:6.152/6.311
+  2024春節: global:5.789/6.088 cong3:5.775/6.146 cong4:5.775/6.146 hour4:5.789/6.389 pos3:5.789/6.438 pos5:5.789/6.272 dir2:5.789/6.353 cong3_dir2:5.789/6.363 pos3_dir2:5.789/6.319 hour4_dir2:5.789/6.236
+  2024清明: global:5.841/6.031 cong3:5.814/6.056 cong4:5.814/6.056 hour4:5.841/6.184 pos3:5.841/6.228 pos5:5.841/6.432 dir2:5.833/5.820 cong3_dir2:5.818/6.072 pos3_dir2:5.841/6.866 hour4_dir2:5.840/5.964
+  2024端午: global:6.120/6.370 cong3:6.081/6.316 cong4:6.081/6.316 hour4:6.120/6.302 pos3:6.120/6.568 pos5:6.120/6.473 dir2:6.120/6.226 cong3_dir2:6.086/6.251 pos3_dir2:6.120/6.470 hour4_dir2:6.120/6.535
+
+LPs solved: 888; total 9.6s

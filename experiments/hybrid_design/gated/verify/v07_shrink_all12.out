@@ -1,0 +1,8 @@
+tags: ['all_min_n', 'all_min_s', 'all_log_n', 'all_log_s', 'l1_min_n', 'l1_min_s', 'l1_log_n', 'l1_log_s', 'cheap_min_n', 'cheap_min_s', 'cheap_log_n', 'cheap_log_s']
+shrinkO over all 12 tags: nested MAE 5.7752 n 11076  day 7.3361  beats M4 4/6  2023中秋=6.621 2023國慶=4.127 2024元旦=4.733 2024春節=6.800 2024清明=7.303 2024端午=4.502
+  outer 2023中秋: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.0001 inner 5.5439
+  outer 2023國慶: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.001 inner 5.9592
+  outer 2024元旦: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8821
+  outer 2024春節: anchor M4_lgbm alpha 0.5 gate cheap_log_s:rhbd:lam=0.03 inner 5.4864
+  outer 2024清明: anchor M4_lgbm alpha 0.25 gate cheap_log_s:rhdR:lam=0.0001 inner 5.4339
+  outer 2024端午: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8896

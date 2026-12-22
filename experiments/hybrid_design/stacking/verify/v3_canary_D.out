@@ -1,0 +1,15 @@
+
+### D1_lgbm_resid_l1: rerun nested MAE 5.8234 (saved 5.8234); max |rerun - saved| nested = 0.00e+00; chosen ['obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=50', 'obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=150', 'obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30', 'obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30', 'obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30', 'obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30']
+   scramble 2023中秋: fold-0 inner scores max change 0.00e+00; fold-0 nested prediction max change 0.00e+00; same pick True; (other folds max change 7.57e-02)  -> PASS
+   scramble 2023國慶: fold-1 inner scores max change 0.00e+00; fold-1 nested prediction max change 0.00e+00; same pick True; (other folds max change 2.47e-02)  -> PASS
+   scramble 2024元旦: fold-2 inner scores max change 0.00e+00; fold-2 nested prediction max change 0.00e+00; same pick True; (other folds max change 6.35e-02)  -> PASS
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 7.57e-02)  -> PASS
+   scramble 2024清明: fold-4 inner scores max change 0.00e+00; fold-4 nested prediction max change 0.00e+00; same pick True; (other folds max change 7.57e-02)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 7.57e-02)  -> PASS
+   [519s]
+
+### D2_lgbm_resid_l2: rerun nested MAE 5.8175 (saved 5.8175); max |rerun - saved| nested = 0.00e+00; chosen ['obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0', 'obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0', 'obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0', 'obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0', 'obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0', 'obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0']
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 0.00e+00)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 0.00e+00)  -> PASS
+   [234s]
+DONE

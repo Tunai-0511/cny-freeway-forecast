@@ -1,0 +1,20 @@
+
+### BC_lad_convex_per_dir  nested MAE 6.216  mae_day 7.937  bias -2.593  beats M4 on 3/6  (grid 2, 34s)
+   per-holiday nested: 2023中秋:6.612  2023國慶:4.120  2024元旦:4.778  2024春節:7.846  2024清明:7.738  2024端午:5.322
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: w=tt | w=tt | w=1 | w=1 | w=1 | w=tt
+   final (LOHO-6 6.162) w=tt: {'groups': {0: {'w': {'B1_lookup_naive': 0.0514, 'M2_knn': 0.021, 'M3_kmeans': 0.0197, 'M4_lgbm': 0.7703, 'M5_lstm': 0.1376}, 'intercept': 0.0039, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.0615, 'M2_knn': 0.0915, 'M4_lgbm': 0.6087, 'M5_lstm': 0.235, 'M6_moe': 0.0032}, 'intercept': 0.005, 'sum_w': 1.0}}, 'cuts': {}}
+
+### BC_lad_convex_per_hour  nested MAE 6.200  mae_day 7.925  bias -2.446  beats M4 on 2/6  (grid 2, 19s)
+   per-holiday nested: 2023中秋:6.580  2023國慶:4.338  2024元旦:4.709  2024春節:7.675  2024清明:7.735  2024端午:5.347
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: w=tt | w=tt | w=1 | w=1 | w=1 | w=tt
+   final (LOHO-6 6.176) w=tt: {'groups': {0: {'w': {'B1_lookup_naive': 0.0519, 'B1_lookup': 0.1654, 'B1_lookup_norm': 0.0391, 'M1b_ridge': 0.0482, 'M2_knn': 0.2477, 'M4_lgbm': 0.4476}, 'intercept': 0.0049, 'sum_w': 1.0}, 1: {'w': {'M2_knn': 0.0603, 'M4_lgbm': 0.7556, 'M5_lstm': 0.1841}, 'intercept': 0.0058, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.173, 'M4_lgbm': 0.5186, 'M5_lstm': 0.3084}, 'intercept': 0.0175, 'sum_w': 1.0}, 3: {'w': {'B1_lookup_naive': 0.0651, 'B1_lookup': 0.0097, 'M1b_ridge': 0.0547, 'M4_lgbm': 0.5976, 'M5_lstm': 0.273}, 'intercept': 0.0032, 'sum_w': 1.0}}, 'cuts': {}}
+
+### BC_lad_convex_per_cong  nested MAE 6.108  mae_day 7.820  bias -2.127  beats M4 on 1/6  (grid 2, 25s)
+   per-holiday nested: 2023中秋:6.412  2023國慶:4.477  2024元旦:5.315  2024春節:7.375  2024清明:7.390  2024端午:4.975
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: w=tt | w=tt | w=tt | w=1 | w=1 | w=tt
+   final (LOHO-6 5.973) w=tt: {'groups': {0: {'w': {'B1_lookup_naive': 0.0291, 'B1_lookup': 0.4253, 'B1_lookup_norm': 0.0774, 'M1b_ridge': 0.1082, 'M2_knn': 0.1267, 'M4_lgbm': 0.2332}, 'intercept': 0.0052, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.1879, 'B1_lookup': 0.3494, 'M1b_ridge': 0.0112, 'M2_knn': 0.1112, 'M4_lgbm': 0.2678, 'M6_moe': 0.0727}, 'intercept': 0.0052, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.0305, 'M3_kmeans': 0.0595, 'M4_lgbm': 0.6293, 'M5_lstm': 0.2806}, 'intercept': 0.0287, 'sum_w': 1.0}}, 'cuts': {'cong': [0.04, 0.1231]}}
+
+group bc done in 78s

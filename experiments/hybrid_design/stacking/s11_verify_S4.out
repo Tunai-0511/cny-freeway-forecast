@@ -1,0 +1,7 @@
+outer 2023中秋: chosen w=1 lam=0.2 (inner 5.652); held-out MAE 6.707 vs M4 6.767
+outer 2023國慶: chosen w=1 lam=0.1 (inner 6.086); held-out MAE 4.189 vs M4 4.244
+outer 2024元旦: chosen w=1 lam=0.2 (inner 5.942); held-out MAE 4.982 vs M4 4.912
+outer 2024春節: chosen w=1 lam=0.2 (inner 5.538); held-out MAE 6.666 vs M4 6.723
+outer 2024清明: chosen w=1 lam=0.2 (inner 5.483); held-out MAE 7.210 vs M4 7.186
+outer 2024端午: chosen w=1 lam=0.2 (inner 6.021); held-out MAE 4.540 vs M4 4.590
+nested MAE 5.795  mae_day 7.330  bias -1.914  (M4 5.818)  n 11076

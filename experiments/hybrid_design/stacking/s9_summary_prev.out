@@ -1,0 +1,101 @@
+M4_lgbm reference: MAE 5.818  per-holiday 6.767 4.244 4.912 6.723 7.186 4.590
+
+variant                                nestedMAE     day    bias beat  npar  cost_s  per-holiday (2023中秋, 2023國慶, 2024元旦, 2024春節, 2024清明, 2024端午)
+S4_l2_convex_shrunk_to_M4_cheap            5.795   7.330  -1.914    4     6     5.3  6.707 4.189 4.982 6.666 7.210 4.540
+S2_l2_convex_shrunk_to_M4                  5.803   7.344  -1.933    3     6   391.1  6.707 4.184 4.979 6.673 7.206 4.596
+D2_lgbm_resid_l2                           5.818   7.356  -2.066    0     0     3.7  6.767 4.244 4.912 6.723 7.186 4.590
+D1_lgbm_resid_l1                           5.823   7.422  -1.881    3   210   443.9  6.665 4.479 4.949 6.643 7.160 4.592
+S1_lad_convex_shrunk_to_M4                 5.838   7.391  -2.320    3     8   440.1  6.748 4.244 4.869 6.636 7.224 4.867
+S3_lad_convex_shrunk_to_M4_cheap           5.841   7.399  -2.261    3     6     4.3  6.732 4.255 4.862 6.842 7.252 4.566
+A0_M4_plus_shift                           5.842   7.382  -1.913    2     1     3.7  6.783 4.261 5.010 6.758 7.178 4.579
+C6_qr_towardM4                             5.952   7.549  -1.715    2     1     3.7  6.783 4.971 5.010 6.758 7.178 4.579
+B_lasso_towardM4_x_cong                    5.986   7.484  -0.763    1     3     3.8  6.641 4.316 5.669 6.874 7.308 4.600
+B_lasso_towardM4_x_hour                    6.007   7.482  -0.798    1     2     3.8  6.641 4.311 5.691 6.874 7.401 4.615
+A8_lasso_towardM4                          6.007   7.475  -0.801    1     2     3.8  6.641 4.311 5.691 6.874 7.403 4.615
+A9_lasso_towardM4_nonneg                   6.007   7.475  -0.801    1     2     3.8  6.641 4.311 5.691 6.874 7.403 4.615
+B_lasso_towardM4_x_dir+hour+cong           6.009   7.505  -0.765    1     3     3.8  6.641 4.316 5.750 6.891 7.320 4.633
+A10_enet_towardM4                          6.014   7.485  -0.809    1     2     3.8  6.641 4.309 5.719 6.874 7.423 4.614
+B_lasso_towardM4_x_dir                     6.023   7.497  -0.792    1     2     3.8  6.641 4.311 5.750 6.891 7.403 4.633
+B_ridge_towardM4_x_cong                    6.027   7.559  -0.708    1    33   443.9  6.643 4.425 5.717 6.875 7.379 4.632
+A7_ridge_towardM4                          6.043   7.535  -0.810    1    11   443.9  6.642 4.423 5.750 6.874 7.454 4.617
+B_ridge_towardM4_x_hour                    6.050   7.560  -0.752    1    11   393.7  6.642 4.432 5.750 6.875 7.475 4.633
+B_ridge_towardM4_x_dir+hour+cong           6.052   7.561  -0.799    1    18   393.7  6.643 4.343 5.749 6.879 7.558 4.633
+B_ridge_towardM4_x_dir                     6.060   7.550  -0.832    1     7   393.7  6.642 4.344 5.750 6.897 7.583 4.632
+C5_lad_minutes_nonneg                      6.092   7.769  -2.404    3     4   391.1  6.661 4.216 4.813 7.463 7.406 5.270
+A12_convex_l2_noint                        6.101   7.742  -2.948    3     3   390.7  6.747 4.194 4.759 7.273 7.536 5.465
+BC_lad_convex_per_cong                     6.108   7.820  -2.127    1    19   443.4  6.412 4.477 5.315 7.375 7.390 4.975
+C4_lad_convex_noint                        6.128   7.796  -2.931    3     4   391.1  6.750 4.147 4.719 7.455 7.544 5.448
+C3_lad_convex                              6.184   7.889  -2.570    2     5   391.1  6.654 4.134 4.971 7.726 7.516 5.292
+BC_lad_convex_per_hour                     6.200   7.925  -2.446    2    21   392.4  6.580 4.338 4.709 7.675 7.735 5.347
+BC_lad_convex_per_dir                      6.216   7.937  -2.593    3    12   442.2  6.612 4.120 4.778 7.846 7.738 5.322
+A11_convex_l2                              6.221   7.757  -1.282    1     5   391.1  6.644 4.383 5.515 7.509 7.807 4.728
+C2_lad_nonneg                              6.266   7.988  -1.761    1     6   393.2  6.252 5.004 5.260 7.734 7.464 5.068
+A4_lasso_nonneg                            6.308   7.880  -0.770    1     5   392.8  6.136 5.163 5.471 7.870 7.632 4.677
+C1_qr                                      6.334   8.097  -2.143    1     5   391.1  6.665 5.262 4.993 7.693 7.446 5.229
+B_lasso_nonneg_pergroup_hour               6.365   8.001  -1.230    1    25   393.7  6.616 4.537 5.445 8.003 7.823 4.863
+A6_enet_nonneg                             6.368   7.956  -0.849    1     5   392.8  6.136 5.164 5.470 8.138 7.633 4.677
+A2_ridge_nonneg                            6.390   7.981  -0.822    1     5   392.8  6.136 5.311 5.492 8.121 7.632 4.677
+B_lasso_nonneg_pergroup_cong               6.426   8.179  -0.868    1    17   394.3  6.681 5.447 5.553 7.790 7.618 4.718
+B_lasso_nonneg_pergroup_dir+hour+cong      6.447   8.155  -1.154    1    31   394.8  6.609 4.547 5.740 8.084 7.961 4.821
+B_lasso_nonneg_pergroup_dir                6.468   8.139  -1.151    1    14   394.4  6.662 4.544 5.527 8.315 7.837 4.929
+B_ridge_x_hour                             6.482   8.141  -1.063    1    48   443.9  6.520 4.832 5.506 8.351 7.793 4.879
+B_ridge_x_dir                              6.513   8.113  -1.133    1    24   443.9  6.634 4.906 5.435 8.330 7.765 5.039
+A3_lasso                                   6.571   8.168  -0.789    0     6   391.1  6.802 5.081 5.515 8.570 7.659 4.771
+B_lasso_x_hour                             6.607   8.275  -0.732    1    10   393.3  6.732 5.078 5.518 8.743 7.685 4.789
+B_lasso_x_cong                             6.617   8.368  -0.735    1    11   393.3  6.615 5.076 5.724 8.794 7.627 4.747
+A5_enet                                    6.625   8.228  -0.483    1     4   390.7  6.291 5.556 5.546 8.717 7.739 4.770
+B_ridge_x_dir+hour+cong                    6.633   8.368  -0.919    1    84   443.9  6.496 5.029 5.760 8.528 8.061 4.864
+B_ridge_x_cong                             6.667   8.471  -0.642    1    36   443.9  6.409 5.715 5.753 8.810 7.541 4.657
+B_lasso_x_dir                              6.675   8.292  -0.620    0    10   393.3  6.952 5.080 5.677 8.830 7.659 4.771
+B_lasso_x_dir+hour+cong                    6.705   8.423  -0.530    0    16   393.3  6.768 5.067 5.946 8.911 7.657 4.757
+A1_ridge                                   6.722   8.377  -0.699    1    12   443.9  6.528 5.947 5.429 8.702 7.733 4.944
+
+AUTO_a                                     5.973   7.568  -2.232    2                6.747 4.261 5.010 6.758 7.178 5.465
+      outer 2023中秋: A12_convex_l2_noint[w=tt] inner 5.688
+      outer 2023國慶: A0_M4_plus_shift[w=1] inner 6.134
+      outer 2024元旦: A0_M4_plus_shift[w=1] inner 5.970
+      outer 2024春節: A0_M4_plus_shift[w=tt] inner 5.580
+      outer 2024清明: A0_M4_plus_shift[w=1] inner 5.559
+      outer 2024端午: A12_convex_l2_noint[w=tt] inner 6.026
+AUTO_b                                     6.022   7.548  -0.717    1                6.641 4.425 5.669 6.897 7.379 4.615
+      outer 2023中秋: B_lasso_towardM4_x_hour[alpha=0.003,w=1] inner 5.769
+      outer 2023國慶: B_ridge_towardM4_x_cong[alpha=100,w=1] inner 6.263
+      outer 2024元旦: B_lasso_towardM4_x_cong[alpha=0.001,w=1] inner 6.168
+      outer 2024春節: B_ridge_towardM4_x_dir[alpha=10000,w=1] inner 5.698
+      outer 2024清明: B_ridge_towardM4_x_cong[alpha=100,w=1] inner 5.725
+      outer 2024端午: B_lasso_towardM4_x_hour[alpha=0.001,w=1] inner 6.303
+AUTO_bc                                    6.168   7.898  -2.302    1                6.412 4.477 5.315 7.375 7.738 4.975
+      outer 2023中秋: BC_lad_convex_per_cong[w=tt] inner 5.742
+      outer 2023國慶: BC_lad_convex_per_cong[w=tt] inner 6.291
+      outer 2024元旦: BC_lad_convex_per_cong[w=tt] inner 6.039
+      outer 2024春節: BC_lad_convex_per_cong[w=1] inner 5.765
+      outer 2024清明: BC_lad_convex_per_dir[w=1] inner 5.842
+      outer 2024端午: BC_lad_convex_per_cong[w=tt] inner 6.150
+AUTO_c                                     5.952   7.549  -1.715    2                6.783 4.971 5.010 6.758 7.178 4.579
+      outer 2023中秋: C6_qr_towardM4[alpha=0.01,w=1] inner 5.690
+      outer 2023國慶: C6_qr_towardM4[alpha=0.001,w=tt] inner 6.093
+      outer 2024元旦: C6_qr_towardM4[alpha=0.01,w=1] inner 5.970
+      outer 2024春節: C6_qr_towardM4[alpha=0.01,w=tt] inner 5.580
+      outer 2024清明: C6_qr_towardM4[alpha=0.01,w=1] inner 5.559
+      outer 2024端午: C6_qr_towardM4[alpha=0.01,w=1] inner 6.068
+AUTO_d                                     5.823   7.422  -1.881    3                6.665 4.479 4.949 6.643 7.160 4.592
+      outer 2023中秋: D1_lgbm_resid_l1[obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=50] inner 5.634
+      outer 2023國慶: D1_lgbm_resid_l1[obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=150] inner 6.068
+      outer 2024元旦: D1_lgbm_resid_l1[obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30] inner 5.925
+      outer 2024春節: D1_lgbm_resid_l1[obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30] inner 5.532
+      outer 2024清明: D1_lgbm_resid_l1[obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30] inner 5.460
+      outer 2024端午: D1_lgbm_resid_l1[obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30] inner 5.967
+AUTO_s                                     5.906   7.487  -2.330    1                6.732 4.255 4.982 6.842 7.252 4.867
+      outer 2023中秋: S3_lad_convex_shrunk_to_M4_cheap[w=1,lam=0.2] inner 5.643
+      outer 2023國慶: S3_lad_convex_shrunk_to_M4_cheap[w=1,lam=0.2] inner 6.072
+      outer 2024元旦: S4_l2_convex_shrunk_to_M4_cheap[w=1,lam=0.2] inner 5.942
+      outer 2024春節: S3_lad_convex_shrunk_to_M4_cheap[w=1,lam=0.5] inner 5.488
+      outer 2024清明: S3_lad_convex_shrunk_to_M4_cheap[w=1,lam=0.3] inner 5.481
+      outer 2024端午: S1_lad_convex_shrunk_to_M4[w=tt,lam=0.5] inner 5.962
+AUTO_all                                   5.910   7.527  -2.093    2                6.665 4.479 4.949 6.842 7.160 4.867
+      outer 2023中秋: D1_lgbm_resid_l1[obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=50] inner 5.634
+      outer 2023國慶: D1_lgbm_resid_l1[obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=150] inner 6.068
+      outer 2024元旦: D1_lgbm_resid_l1[obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30] inner 5.925
+      outer 2024春節: S3_lad_convex_shrunk_to_M4_cheap[w=1,lam=0.5] inner 5.488
+      outer 2024清明: D1_lgbm_resid_l1[obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30] inner 5.460
+      outer 2024端午: S1_lad_convex_shrunk_to_M4[w=tt,lam=0.5] inner 5.962

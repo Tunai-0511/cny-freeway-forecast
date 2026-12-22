@@ -1,0 +1,14 @@
+
+### S1_lad_convex_shrunk_to_M4  nested MAE 5.838  mae_day 7.391  bias -2.320  beats M4 on 3/6  (grid 14, 66s)
+   per-holiday nested: 2023中秋:6.748  2023國慶:4.244  2024元旦:4.869  2024春節:6.636  2024清明:7.224  2024端午:4.867
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: w=1,lam=0.1 | w=1,lam=0.1 | w=1,lam=0.2 | w=1,lam=0.3 | w=1,lam=0.2 | w=tt,lam=0.5
+   final (LOHO-6 5.799) w=1,lam=0.2: {'convex_mix': {'B1_lookup_naive': 0.1015, 'B1_lookup': 0.1242, 'M2_knn': 0.0859, 'M4_lgbm': 0.5495, 'M5_lstm': 0.1135, 'M6_moe': 0.0254}, 'mix_intercept': 0.0024, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0203, 'B1_lookup': 0.0248, 'M2_knn': 0.0172, 'M4_lgbm': 0.9099, 'M5_lstm': 0.0227, 'M6_moe': 0.0051}, 'effective_intercept': 0.0005}
+
+### S2_l2_convex_shrunk_to_M4  nested MAE 5.803  mae_day 7.344  bias -1.933  beats M4 on 3/6  (grid 14, 0s)
+   per-holiday nested: 2023中秋:6.707  2023國慶:4.184  2024元旦:4.979  2024春節:6.673  2024清明:7.206  2024端午:4.596
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: w=1,lam=0.2 | w=1,lam=0.1 | w=1,lam=0.2 | w=1,lam=0.1 | w=1,lam=0.2 | w=1,lam=0.2
+   final (LOHO-6 5.792) w=1,lam=0.2: {'convex_mix': {'B1_lookup_naive': 0.1503, 'M2_knn': 0.0801, 'M4_lgbm': 0.5895, 'M5_lstm': 0.1802}, 'mix_intercept': 0.0153, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0301, 'M2_knn': 0.016, 'M4_lgbm': 0.9179, 'M5_lstm': 0.036}, 'effective_intercept': 0.0031}
+
+group s done in 66s

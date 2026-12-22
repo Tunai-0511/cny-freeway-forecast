@@ -1,0 +1,31 @@
+M4_lgbm 5.8175
+in-fold M5 choice, cong3 + best anchor only {all11,noM5}   nested 5.7380  wins 4/6  mean hol diff -0.0731
+      picks: 2023中秋:noM5/best|cong3:soft; 2023國慶:noM5/best|cong3:soft; 2024元旦:noM5/best|cong3:soft; 2024春節:noM5/best|cong3:soft; 2024清明:noM5/best|cong3:soft; 2024端午:noM5/best|cong3:soft
+in-fold M5 + anchor choice, cong3 only                     nested 5.7380  wins 4/6  mean hol diff -0.0731
+      picks: 2023中秋:noM5/best|cong3:soft; 2023國慶:noM5/best|cong3:soft; 2024元旦:noM5/best|cong3:soft; 2024春節:noM5/best|cong3:soft; 2024清明:noM5/best|cong3:soft; 2024端午:noM5/best|cong3:soft
+in-fold M5 + anchor + definition (soft only)               nested 5.7456  wins 4/6  mean hol diff -0.0657
+      picks: 2023中秋:noM5/best|cong3:soft; 2023國慶:noM5/best|cong3:soft; 2024元旦:noM5/best|cong3:soft; 2024春節:noM5/best|cong3:soft; 2024清明:noM5/best|cong3_dir2:soft; 2024端午:noM5/best|cong3:soft
+in-fold M5 + anchor + definition + soft/hard               nested 5.7456  wins 4/6  mean hol diff -0.0657
+      picks: 2023中秋:noM5/best|cong3:soft; 2023國慶:noM5/best|cong3:soft; 2024元旦:noM5/best|cong3:soft; 2024春節:noM5/best|cong3:soft; 2024清明:noM5/best|cong3_dir2:soft; 2024端午:noM5/best|cong3:soft
+specified pool+anchor only (all11/global)                  nested 6.0064  wins 1/6  mean hol diff +0.1882
+      picks: 2023中秋:all11/global|cong3:hard; 2023國慶:all11/global|cong3:soft; 2024元旦:all11/global|cong3:hard; 2024春節:all11/global|cong3:soft; 2024清明:all11/global|cong3:soft; 2024端午:all11/global|cong3:soft
+
+Inner-LOHO MAE, all11/best|cong3 vs noM5/best|cong3, per outer fold:
+   2023中秋: all11 5.6014  noM5 5.5933  -> noM5
+   2023國慶: all11 6.2357  noM5 6.0353  -> noM5
+   2024元旦: all11 5.9639  noM5 5.9428  -> noM5
+   2024春節: all11 5.7866  noM5 5.5019  -> noM5
+   2024清明: all11 5.7819  noM5 5.4610  -> noM5
+   2024端午: all11 6.1041  noM5 5.9446  -> noM5
+
+Paired tests, noM5/best|cong3:soft vs M4_lgbm:
+noM5/best|cong3:soft (post-hoc)                            nested 5.7380  wins 4/6  mean hol diff -0.0731
+   per-holiday diffs: {'2023中秋': np.float64(-0.0697), '2023國慶': np.float64(-0.0636), '2024元旦': np.float64(-0.1665), '2024春節': np.float64(-0.1943), '2024清明': np.float64(0.0522), '2024端午': np.float64(0.003)}
+   paired t over 6 holidays: t=-1.888, two-sided p=0.118
+   exact sign-flip randomization (64 patterns): P(mean <= observed -0.0731) = 0.062 one-sided, two-sided 0.125
+   sign test 4/6 wins: one-sided p = 0.344
+   Wilcoxon signed-rank: p=0.156
+
+real	0m34.764s
+user	3m21.521s
+sys	0m0.529s

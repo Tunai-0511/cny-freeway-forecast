@@ -1,0 +1,12 @@
+=== perturbed holiday 2024元旦
+  cheap_min_n: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_min_s: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_log_n: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_log_s: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  outer 2024元旦 rebuilt from perturbed caches: cheap_log_s ci=1 alpha=0.5 inner 5.8821; max |diff vs reproduction outer pred| 0.00e+00; MAE on real tt 4.7325 vs reproduction 4.7325
+=== perturbed holiday 2024春節
+  cheap_min_n: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_min_s: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_log_n: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  cheap_log_s: max |perturbed - reproduction| over 6 training sets x 78 configs x 11,328 rows = 0.00e+00 min
+  outer 2024春節 rebuilt from perturbed caches: cheap_log_s ci=50 alpha=0.5 inner 5.4864; max |diff vs reproduction outer pred| 0.00e+00; MAE on real tt 6.7995 vs reproduction 6.7995

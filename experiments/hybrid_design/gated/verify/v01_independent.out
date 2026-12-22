@@ -1,0 +1,46 @@
+M4 columns: ['corridor', 't', 'date', 'hour', 'hol_ref', 'pos_key', 'y', 'tt', 'ff', 'usable', 'y_hat', 'model', 'tt_hat', 'fit_sec', 'pred_sec'] rows 11328
+  B0_weekday       join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  B1_lookup_naive  join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  B1_lookup        join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  B1_lookup_norm   join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M1a_ols_main     join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M1b_ridge        join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M2_knn           join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M3_kmeans        join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M4_lgbm          join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M5_lstm          join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+  M6_moe           join ok; max|tt_hat-ff*exp(y_hat)|=0.00e+00; null/NaN tt_hat on scored rows: 0/0
+
+scored rows: 11076
+  M4_lgbm          {'mae': 5.8175, 'mae_day': 7.3564, 'bias': -2.0658, 'n': 11076}
+  B1_lookup_norm   {'mae': 6.2591, 'mae_day': 7.8299, 'bias': -2.2171, 'n': 11076}
+  ENS              {'mae': 5.9217, 'mae_day': 7.4854, 'bias': -2.3462, 'n': 11076}
+  M4 per holiday: {'2023中秋': 6.7671, '2023國慶': 4.2436, '2024元旦': 4.9121, '2024春節': 6.7232, '2024清明': 7.186, '2024端午': 4.5901}
+
+context columns on validation rows: nulls
+shape: (1, 11)
+┌──────────┬─────┬─────────┬───────────┬───┬─────────────────┬─────┬─────────────┬──────┐
+│ corridor ┆ t   ┆ hol_ref ┆ direction ┆ … ┆ festival_offset ┆ cny ┆ holiday_day ┆ hour │
+│ ---      ┆ --- ┆ ---     ┆ ---       ┆   ┆ ---             ┆ --- ┆ ---         ┆ ---  │
+│ u32      ┆ u32 ┆ u32     ┆ u32       ┆   ┆ u32             ┆ u32 ┆ u32         ┆ u32  │
+╞══════════╪═════╪═════════╪═══════════╪═══╪═════════════════╪═════╪═════════════╪══════╡
+│ 0        ┆ 0   ┆ 0       ┆ 0         ┆ … ┆ 0               ┆ 0   ┆ 6720        ┆ 0    │
+└──────────┴─────┴─────────┴───────────┴───┴─────────────────┴─────┴─────────────┴──────┘
+shape: (6, 7)
+┌──────────┬─────┬────────┬────────┬───────────┬─────────┬──────────┐
+│ hol_ref  ┆ cny ┆ fo_min ┆ fo_max ┆ rel_start ┆ rel_end ┆ in_hol   │
+│ ---      ┆ --- ┆ ---    ┆ ---    ┆ ---       ┆ ---     ┆ ---      │
+│ str      ┆ f64 ┆ i8     ┆ i8     ┆ i8        ┆ i8      ┆ f64      │
+╞══════════╪═════╪════════╪════════╪═══════════╪═════════╪══════════╡
+│ 2023中秋 ┆ 0.0 ┆ -3     ┆ 4      ┆ -3        ┆ 2       ┆ 0.375    │
+│ 2023國慶 ┆ 0.0 ┆ -6     ┆ 3      ┆ -3        ┆ 3       ┆ 0.4      │
+│ 2024元旦 ┆ 0.0 ┆ -5     ┆ 3      ┆ -3        ┆ 3       ┆ 0.333333 │
+│ 2024春節 ┆ 1.0 ┆ -5     ┆ 7      ┆ -3        ┆ 3       ┆ 0.538462 │
+│ 2024清明 ┆ 0.0 ┆ -3     ┆ 6      ┆ -3        ┆ 3       ┆ 0.4      │
+│ 2024端午 ┆ 0.0 ┆ -5     ┆ 3      ┆ -3        ┆ 3       ┆ 0.333333 │
+└──────────┴─────┴────────┴────────┴───────────┴─────────┴──────────┘
+B1_lookup_norm y_hat nulls/NaN: 0 0
+cache cheap_min_n shape (22, 78, 11328)  NaN count 0  inf 0  min 19.154 max 396.051
+cache cheap_min_s shape (22, 78, 11328)  NaN count 0  inf 0  min 19.621 max 400.470
+cache cheap_log_n shape (22, 78, 11328)  NaN count 0  inf 0  min 19.104 max 396.051
+cache cheap_log_s shape (22, 78, 11328)  NaN count 0  inf 0  min 19.857 max 400.608

@@ -1,0 +1,31 @@
+LP_convex  LOHO MAE 5.997  day 7.617  bias -2.727  beats M4 on 3/6  2023中秋 6.706  2023國慶 4.179  2024元旦 4.663  2024春節 7.071  2024清明 7.448  2024端午 5.329
+LP_nonneg  LOHO MAE 6.092  day 7.769  bias -2.404  beats M4 on 3/6  2023中秋 6.661  2023國慶 4.216  2024元旦 4.813  2024春節 7.463  2024清明 7.406  2024端午 5.270
+M4_scale   LOHO MAE 5.835  day 7.378  bias -1.877  beats M4 on 4/6  2023中秋 6.752  2023國慶 4.225  2024元旦 5.060  2024春節 6.740  2024清明 7.176  2024端午 4.573
+M4_lgbm         MAE 5.818  2023中秋 6.767  2023國慶 4.244  2024元旦 4.912  2024春節 6.723  2024清明 7.186  2024端午 4.590
+
+LP_convex weights per training set (fold = held-out holiday; ALL = fitted on all 6):
+  2023中秋    {'B1_lookup_naive': 0.1036, 'B1_lookup': 0.011, 'M2_knn': 0.0226, 'M3_kmeans': 0.0427, 'M4_lgbm': 0.7842, 'M6_moe': 0.036}
+  2023國慶    {'B1_lookup_naive': 0.079, 'M2_knn': 0.0551, 'M4_lgbm': 0.6486, 'M5_lstm': 0.1349, 'M6_moe': 0.0824}
+  2024元旦    {'B1_lookup_naive': 0.0606, 'M2_knn': 0.0695, 'M4_lgbm': 0.7176, 'M5_lstm': 0.1523}
+  2024春節    {'B1_lookup_naive': 0.2186, 'M2_knn': 0.1659, 'M4_lgbm': 0.5278, 'M5_lstm': 0.0877}
+  2024清明    {'B1_lookup_naive': 0.0471, 'M2_knn': 0.1761, 'M4_lgbm': 0.5917, 'M5_lstm': 0.1446, 'M6_moe': 0.0405}
+  2024端午    {'B1_lookup_naive': 0.0871, 'M2_knn': 0.0218, 'M4_lgbm': 0.5063, 'M5_lstm': 0.3847}
+  ALL       {'B1_lookup_naive': 0.0799, 'M2_knn': 0.0932, 'M4_lgbm': 0.6599, 'M5_lstm': 0.167}
+
+LP_nonneg weights per training set (fold = held-out holiday; ALL = fitted on all 6):
+  2023中秋    {'B1_lookup_naive': 0.1067, 'B1_lookup': 0.1074, 'M2_knn': 0.0172, 'M3_kmeans': 0.0382, 'M4_lgbm': 0.733}
+  2023國慶    {'B1_lookup_naive': 0.0835, 'B1_lookup': 0.164, 'M2_knn': 0.0535, 'M4_lgbm': 0.5862, 'M5_lstm': 0.1166}
+  2024元旦    {'B1_lookup_naive': 0.0777, 'M2_knn': 0.0596, 'M4_lgbm': 0.6898, 'M5_lstm': 0.1776}
+  2024春節    {'B1_lookup_naive': 0.3328, 'M2_knn': 0.129, 'M4_lgbm': 0.4356, 'M5_lstm': 0.1077}
+  2024清明    {'B1_lookup_naive': 0.0591, 'M2_knn': 0.1736, 'M4_lgbm': 0.5891, 'M5_lstm': 0.1777, 'M6_moe': 0.0032}
+  2024端午    {'B1_lookup_naive': 0.0915, 'M2_knn': 0.0226, 'M4_lgbm': 0.4946, 'M5_lstm': 0.393}
+  ALL       {'B1_lookup_naive': 0.0992, 'M2_knn': 0.0819, 'M4_lgbm': 0.6452, 'M5_lstm': 0.1767}
+
+M4_scale weights per training set (fold = held-out holiday; ALL = fitted on all 6):
+  2023中秋    1.0005
+  2023國慶    1.0009
+  2024元旦    1.0037
+  2024春節    1.0024
+  2024清明    1.0015
+  2024端午    1.0012
+  ALL       1.0016

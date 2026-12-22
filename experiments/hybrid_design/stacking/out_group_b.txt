@@ -1,0 +1,374 @@
+
+### B_ridge_x_dir  nested MAE 6.513  mae_day 8.113  bias -1.133  beats M4 on 1/6  (grid 14, 2s)
+   per-holiday nested: 2023中秋:6.634  2023國慶:4.906  2024元旦:5.435  2024春節:8.330  2024清明:7.765  2024端午:5.039
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1
+   final (LOHO-6 6.513) alpha=10,w=1: {'coef': {'B0_weekday': -0.1112, 'B1_lookup_naive': 0.1549, 'B1_lookup': -0.0729, 'B1_lookup_norm': 0.0017, 'M1a_ols_main': 0.0188, 'M1b_ridge': 0.0918, 'M2_knn': 0.1189, 'M3_kmeans': 0.157, 'M4_lgbm': 0.41, 'M5_lstm': 0.2148, 'M6_moe': -0.0313, 'B0_weekday*dir1': 0.1103, 'B1_lookup_naive*dir1': -0.0174, 'B1_lookup*dir1': 0.0048, 'B1_lookup_norm*dir1': 0.0257, 'M1a_ols_main*dir1': -0.0693, 'M1b_ridge*dir1': 0.026, 'M2_knn*dir1': -0.0082, 'M3_kmeans*dir1': -0.2195, 'M4_lgbm*dir1': 0.0932, 'M5_lstm*dir1': 0.0956, 'M6_moe*dir1': 0.0115, 'shift_dir1': -0.003}, 'intercept': 0.018, 'cuts': {}}
+
+### B_lasso_x_dir  nested MAE 6.675  mae_day 8.292  bias -0.620  beats M4 on 0/6  (grid 14, 20s)
+   per-holiday nested: 2023中秋:6.952  2023國慶:5.080  2024元旦:5.677  2024春節:8.830  2024清明:7.659  2024端午:4.771
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.001,w=1 | alpha=0.001,w=tt | alpha=0.001,w=1 | alpha=0.0001,w=1 | alpha=0.0003,w=1 | alpha=0.001,w=tt
+   final (LOHO-6 6.388) alpha=0.0003,w=1: {'coef': {'B0_weekday': -0.0245, 'B1_lookup_naive': 0.1521, 'M2_knn': 0.0819, 'M3_kmeans': 0.0102, 'M4_lgbm': 0.5975, 'M5_lstm': 0.1451, 'M3_kmeans*dir1': -0.0027, 'M5_lstm*dir1': 0.0597, 'shift_dir1': -0.003}, 'intercept': 0.0177, 'cuts': {}}
+
+### B_lasso_nonneg_pergroup_dir  nested MAE 6.468  mae_day 8.139  bias -1.151  beats M4 on 1/6  (grid 14, 4s)
+   per-holiday nested: 2023中秋:6.662  2023國慶:4.544  2024元旦:5.527  2024春節:8.315  2024清明:7.837  2024端午:4.929
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=1e-06,w=1 | alpha=1e-06,w=1 | alpha=1e-06,w=1 | alpha=1e-06,w=1 | alpha=1e-06,w=1 | alpha=1e-06,w=1
+   final (LOHO-6 6.468) alpha=1e-06,w=1: {'coef': {'B1_lookup_naive|dir0': 0.1441, 'M2_knn|dir0': 0.0505, 'M3_kmeans|dir0': 0.1805, 'M4_lgbm|dir0': 0.5644, 'M5_lstm|dir0': 0.058, 'B0_weekday|dir1': 0.0052, 'B1_lookup_naive|dir1': 0.0946, 'M1b_ridge|dir1': 0.0158, 'M2_knn|dir1': 0.0387, 'M4_lgbm|dir1': 0.5376, 'M5_lstm|dir1': 0.3484, '+shift_dir1': 0.0324, '-shift_dir1': 0.0346}, 'intercept': 0.0145, 'cuts': {}}
+
+### B_ridge_towardM4_x_dir  nested MAE 6.060  mae_day 7.550  bias -0.832  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.642  2023國慶:4.344  2024元旦:5.750  2024春節:6.897  2024清明:7.583  2024端午:4.632
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=100000,w=1 | alpha=100000,w=1 | alpha=100000,w=1 | alpha=10000,w=1 | alpha=100,w=1 | alpha=100000,w=1
+   final (LOHO-6 6.028) alpha=100000,w=1: {'coef': {'B1_lookup_naive': 0.0002, 'M1a_ols_main': 0.0001, 'M2_knn': 0.0001, 'M3_kmeans': 0.0001, 'M5_lstm': 0.0001, 'shift_dir1': 0.0001}, 'intercept': 0.0123, 'cuts': {}, 'implied_main_weight_M4_lgbm': 0.9994}
+
+### B_lasso_towardM4_x_dir  nested MAE 6.023  mae_day 7.497  bias -0.792  beats M4 on 1/6  (grid 14, 2s)
+   per-holiday nested: 2023中秋:6.641  2023國慶:4.311  2024元旦:5.750  2024春節:6.891  2024清明:7.403  2024端午:4.633
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1 | alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1
+   final (LOHO-6 6.030) alpha=0.001,w=1: {'coef': {'B1_lookup_naive': 0.0763}, 'intercept': 0.0132, 'cuts': {}, 'implied_main_weight_M4_lgbm': 0.9237}
+
+### B_ridge_x_hour  nested MAE 6.482  mae_day 8.141  bias -1.063  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.520  2023國慶:4.832  2024元旦:5.506  2024春節:8.351  2024清明:7.793  2024端午:4.879
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1 | alpha=10,w=1
+   final (LOHO-6 6.482) alpha=10,w=1: {'coef': {'B0_weekday': -0.0544, 'B1_lookup_naive': 0.1429, 'B1_lookup': -0.0504, 'B1_lookup_norm': 0.0315, 'M1a_ols_main': -0.0207, 'M1b_ridge': 0.0943, 'M2_knn': 0.109, 'M3_kmeans': 0.0685, 'M4_lgbm': 0.3783, 'M5_lstm': 0.2103, 'M6_moe': -0.0249, 'B0_weekday*hour1': -0.0187, 'B1_lookup_naive*hour1': -0.0274, 'B1_lookup*hour1': -0.0089, 'B1_lookup_norm*hour1': 0.0083, 'M1a_ols_main*hour1': -0.0281, 'M1b_ridge*hour1': -0.0238, 'M2_knn*hour1': 0.0406, 'M3_kmeans*hour1': 0.0001, 'M4_lgbm*hour1': 0.0886, 'M5_lstm*hour1': 0.0791, 'M6_moe*hour1': -0.0015, 'shift_hour1': 0.0024, 'B0_weekday*hour2': -0.027, 'B1_lookup_naive*hour2': 0.0617, 'B1_lookup*hour2': -0.0206, 'B1_lookup_norm*hour2': 0.0191, 'M1a_ols_main*hour2': -0.0823, 'M1b_ridge*hour2': -0.0314, 'M2_knn*hour2': 0.0248, 'M3_kmeans*hour2': -0.0974, 'M4_lgbm*hour2': 0.113, 'M5_lstm*hour2': 0.0173, 'M6_moe*hour2': -0.0147, 'shift_hour2': 0.0342, 'B0_weekday*hour3': -0.0276, 'B1_lookup_naive*hour3': -0.0089, 'B1_lookup*hour3': -0.0463, 'B1_lookup_norm*hour3': -0.0246, 'M1a_ols_main*hour3': -0.0172, 'M1b_ridge*hour3': 0.0567, 'M2_knn*hour3': -0.11, 'M3_kmeans*hour3': 0.1019, 'M4_lgbm*hour3': 0.0929, 'M5_lstm*hour3': 0.0636, 'M6_moe*hour3': -0.0365, 'shift_hour3': 0.0055}, 'intercept': 0.0143, 'cuts': {}}
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.488806e+01, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.766880e+01, tolerance: 2.890e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.655851e+00, tolerance: 1.872e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.216968e+00, tolerance: 2.623e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.677431e+01, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.227271e+01, tolerance: 3.050e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.019647e+01, tolerance: 2.048e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.411172e+00, tolerance: 2.787e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.587575e+01, tolerance: 3.104e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.494209e+00, tolerance: 1.999e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.804411e-01, tolerance: 2.736e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.275817e+01, tolerance: 3.053e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.574541e-02, tolerance: 1.722e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.941745e+00, tolerance: 2.043e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.935646e+00, tolerance: 2.788e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.292585e+01, tolerance: 3.321e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.477658e+01, tolerance: 3.486e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.218867e+01, tolerance: 3.435e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.798404e+00, tolerance: 2.422e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.068147e+00, tolerance: 3.169e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.773227e+01, tolerance: 3.487e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.998961e-01, tolerance: 3.727e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.267407e+00, tolerance: 3.630e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.683651e+00, tolerance: 2.348e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.422807e+00, tolerance: 3.039e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.593908e+00, tolerance: 3.729e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.946731e+00, tolerance: 3.809e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.866613e+00, tolerance: 2.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.533167e+00, tolerance: 3.245e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.705446e+00, tolerance: 3.917e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.879562e+00, tolerance: 2.483e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.624807e+00, tolerance: 3.148e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.200915e+00, tolerance: 3.819e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.606444e+00, tolerance: 1.836e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.878470e+00, tolerance: 2.563e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.041740e+00, tolerance: 3.242e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.090957e+00, tolerance: 4.131e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.680584e+00, tolerance: 4.329e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.227330e+00, tolerance: 4.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.163050e+00, tolerance: 2.957e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.525230e+00, tolerance: 3.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.257577e+00, tolerance: 4.330e-02
+  model = cd_fast.enet_coordinate_descent(
+
+### B_lasso_x_hour  nested MAE 6.607  mae_day 8.275  bias -0.732  beats M4 on 1/6  (grid 14, 233s)
+   per-holiday nested: 2023中秋:6.732  2023國慶:5.078  2024元旦:5.518  2024春節:8.743  2024清明:7.685  2024端午:4.789
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.0003,w=1 | alpha=0.001,w=tt | alpha=0.0003,w=1 | alpha=0.0001,w=1 | alpha=0.0003,w=1 | alpha=0.001,w=tt
+   final (LOHO-6 6.337) alpha=0.0003,w=1: {'coef': {'B0_weekday': -0.0293, 'B1_lookup_naive': 0.151, 'M2_knn': 0.0724, 'M3_kmeans': 0.0015, 'M4_lgbm': 0.5887, 'M5_lstm': 0.1744, 'M5_lstm*hour1': 0.0412, 'shift_hour2': 0.0089, 'shift_hour3': 0.0015}, 'intercept': 0.0157, 'cuts': {}}
+
+### B_lasso_nonneg_pergroup_hour  nested MAE 6.365  mae_day 8.001  bias -1.230  beats M4 on 1/6  (grid 14, 9s)
+   per-holiday nested: 2023中秋:6.616  2023國慶:4.537  2024元旦:5.445  2024春節:8.003  2024清明:7.823  2024端午:4.863
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=1e-06,w=1 | alpha=1e-05,w=1 | alpha=1e-06,w=1 | alpha=1e-06,w=1 | alpha=1e-05,w=1 | alpha=1e-05,w=1
+   final (LOHO-6 6.365) alpha=1e-06,w=1: {'coef': {'B1_lookup_naive|hour0': 0.1076, 'M1a_ols_main|hour0': 0.0468, 'M2_knn|hour0': 0.5593, 'M3_kmeans|hour0': 0.4188, 'M4_lgbm|hour0': 0.3082, 'B1_lookup_naive|hour1': 0.0615, 'M2_knn|hour1': 0.1264, 'M3_kmeans|hour1': 0.0263, 'M4_lgbm|hour1': 0.5118, 'M5_lstm|hour1': 0.3305, 'B1_lookup_naive|hour2': 0.1922, 'M2_knn|hour2': 0.0452, 'M4_lgbm|hour2': 0.5861, 'M5_lstm|hour2': 0.1434, 'B1_lookup_naive|hour3': 0.0937, 'M3_kmeans|hour3': 0.2027, 'M4_lgbm|hour3': 0.5075, 'M5_lstm|hour3': 0.2067, '+shift_hour1': 0.0173, '-shift_hour1': 0.016, '+shift_hour2': 0.0419, '-shift_hour2': 0.0234, '+shift_hour3': 0.0299, '-shift_hour3': 0.0218}, 'intercept': 0.0069, 'cuts': {}}
+
+### B_ridge_towardM4_x_hour  nested MAE 6.050  mae_day 7.560  bias -0.752  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.642  2023國慶:4.432  2024元旦:5.750  2024春節:6.875  2024清明:7.475  2024端午:4.633
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=100000,w=1 | alpha=100,w=1 | alpha=100000,w=1 | alpha=100000,w=1 | alpha=100,w=1 | alpha=100000,w=1
+   final (LOHO-6 6.028) alpha=100000,w=1: {'coef': {'B1_lookup_naive': 0.0002, 'M1a_ols_main': 0.0001, 'M2_knn': 0.0001, 'M3_kmeans': 0.0001, 'M5_lstm': 0.0001, 'B1_lookup_naive*hour2': 0.0001, 'M1a_ols_main*hour2': 0.0001, 'M2_knn*hour2': 0.0001, 'shift_hour2': 0.0001, 'B1_lookup_naive*hour3': 0.0001}, 'intercept': 0.0123, 'cuts': {}, 'implied_main_weight_M4_lgbm': 0.9994}
+
+### B_lasso_towardM4_x_hour  nested MAE 6.007  mae_day 7.482  bias -0.798  beats M4 on 1/6  (grid 14, 20s)
+   per-holiday nested: 2023中秋:6.641  2023國慶:4.311  2024元旦:5.691  2024春節:6.874  2024清明:7.401  2024端午:4.615
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.001,w=1
+   final (LOHO-6 6.007) alpha=0.001,w=1: {'coef': {'B1_lookup_naive': 0.0763}, 'intercept': 0.0132, 'cuts': {}, 'implied_main_weight_M4_lgbm': 0.9237}
+
+### B_ridge_x_cong  nested MAE 6.667  mae_day 8.471  bias -0.642  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.409  2023國慶:5.715  2024元旦:5.753  2024春節:8.810  2024清明:7.541  2024端午:4.657
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=10,w=1 | alpha=10,w=tt | alpha=10,w=1 | alpha=1,w=1 | alpha=10,w=1 | alpha=10,w=1
+   final (LOHO-6 6.421) alpha=10,w=1: {'coef': {'B0_weekday': -0.0513, 'B1_lookup_naive': 0.1303, 'B1_lookup': -0.0224, 'B1_lookup_norm': 0.0288, 'M1a_ols_main': -0.0174, 'M1b_ridge': 0.089, 'M2_knn': 0.1025, 'M3_kmeans': 0.0286, 'M4_lgbm': 0.3208, 'M5_lstm': 0.1868, 'M6_moe': -0.0144, 'B0_weekday*cong1': -0.0165, 'B1_lookup_naive*cong1': 0.0881, 'B1_lookup*cong1': 0.0322, 'B1_lookup_norm*cong1': 0.0262, 'M1a_ols_main*cong1': -0.0422, 'M1b_ridge*cong1': 0.0565, 'M2_knn*cong1': 0.0674, 'M3_kmeans*cong1': -0.0138, 'M4_lgbm*cong1': 0.0509, 'M5_lstm*cong1': 0.0454, 'M6_moe*cong1': 0.0358, 'shift_cong1': -0.0051, 'B0_weekday*cong2': -0.0404, 'B1_lookup_naive*cong2': -0.0073, 'B1_lookup*cong2': -0.0776, 'B1_lookup_norm*cong2': -0.0141, 'M1a_ols_main*cong2': -0.0795, 'M1b_ridge*cong2': -0.0438, 'M2_knn*cong2': -0.0399, 'M3_kmeans*cong2': 0.0349, 'M4_lgbm*cong2': 0.2418, 'M5_lstm*cong2': 0.1169, 'M6_moe*cong2': -0.0771, 'shift_cong2': 0.0515}, 'intercept': 0.0145, 'cuts': {'cong': [0.04, 0.1231]}}
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.381136e-01, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.597694e-02, tolerance: 2.890e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.595576e+00, tolerance: 1.872e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.664274e-01, tolerance: 2.623e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.951653e+00, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.640512e-01, tolerance: 3.050e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.710891e+00, tolerance: 2.048e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.085807e-01, tolerance: 2.787e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.547698e+00, tolerance: 3.104e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.352677e-01, tolerance: 1.999e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.131862e-01, tolerance: 2.736e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.740832e+00, tolerance: 3.053e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.218196e-01, tolerance: 1.722e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.528883e+00, tolerance: 2.043e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.449552e+00, tolerance: 2.788e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.537726e+00, tolerance: 3.321e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.442272e-01, tolerance: 3.486e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.399327e+00, tolerance: 3.435e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.888680e+00, tolerance: 2.422e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.595808e-01, tolerance: 3.169e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.123967e+00, tolerance: 3.487e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.805682e+00, tolerance: 3.727e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.246801e+00, tolerance: 3.630e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.707586e+00, tolerance: 2.348e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.150608e+00, tolerance: 3.039e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.377071e+01, tolerance: 3.729e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.083161e+00, tolerance: 3.809e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.370602e+00, tolerance: 2.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.674372e+00, tolerance: 3.245e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.354193e+01, tolerance: 3.917e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.394428e+00, tolerance: 2.483e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 3.278423e+00, tolerance: 3.148e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.057430e+01, tolerance: 3.819e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.260995e+00, tolerance: 1.836e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.243999e+00, tolerance: 2.563e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.723728e+00, tolerance: 3.242e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.213905e+00, tolerance: 4.131e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.810153e+00, tolerance: 4.329e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.191238e+00, tolerance: 4.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.033495e+00, tolerance: 2.957e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.080146e+00, tolerance: 3.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.589357e+01, tolerance: 4.330e-02
+  model = cd_fast.enet_coordinate_descent(
+
+### B_lasso_x_cong  nested MAE 6.617  mae_day 8.368  bias -0.735  beats M4 on 1/6  (grid 14, 128s)
+   per-holiday nested: 2023中秋:6.615  2023國慶:5.076  2024元旦:5.724  2024春節:8.794  2024清明:7.627  2024端午:4.747
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.0003,w=1 | alpha=0.001,w=tt | alpha=0.0003,w=1 | alpha=3e-05,w=1 | alpha=0.0003,w=1 | alpha=0.001,w=tt
+   final (LOHO-6 6.327) alpha=0.0003,w=1: {'coef': {'B0_weekday': -0.0277, 'B1_lookup_naive': 0.1307, 'M2_knn': 0.06, 'M3_kmeans': 0.0068, 'M4_lgbm': 0.5546, 'M5_lstm': 0.1927, 'B1_lookup_naive*cong1': 0.0452, 'shift_cong1': 0.0024, 'B0_weekday*cong2': -0.0216, 'shift_cong2': 0.0336}, 'intercept': 0.0134, 'cuts': {'cong': [0.04, 0.1231]}}
+
+### B_lasso_nonneg_pergroup_cong  nested MAE 6.426  mae_day 8.179  bias -0.868  beats M4 on 1/6  (grid 14, 5s)
+   per-holiday nested: 2023中秋:6.681  2023國慶:5.447  2024元旦:5.553  2024春節:7.790  2024清明:7.618  2024端午:4.718
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=1e-05,w=1 | alpha=1e-05,w=tt | alpha=1e-05,w=1 | alpha=1e-05,w=1 | alpha=3e-05,w=1 | alpha=3e-05,w=tt
+   final (LOHO-6 6.226) alpha=1e-05,w=tt: {'coef': {'B1_lookup_naive|cong0': 0.0904, 'M1b_ridge|cong0': 0.6386, 'M2_knn|cong0': 0.1812, 'M4_lgbm|cong0': 0.2619, 'M5_lstm|cong0': 0.012, 'B1_lookup_naive|cong1': 0.2474, 'M1b_ridge|cong1': 0.195, 'M2_knn|cong1': 0.1658, 'M4_lgbm|cong1': 0.2307, 'M5_lstm|cong1': 0.4153, 'B1_lookup_naive|cong2': 0.1011, 'M3_kmeans|cong2': 0.0236, 'M4_lgbm|cong2': 0.6135, 'M5_lstm|cong2': 0.3371, '-shift_cong1': 0.0062, '+shift_cong2': 0.0111}, 'intercept': 0.0109, 'cuts': {'cong': [0.04, 0.1231]}}
+
+### B_ridge_towardM4_x_cong  nested MAE 6.027  mae_day 7.559  bias -0.708  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.643  2023國慶:4.425  2024元旦:5.717  2024春節:6.875  2024清明:7.379  2024端午:4.632
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=100000,w=1 | alpha=100,w=1 | alpha=1000,w=1 | alpha=100000,w=1 | alpha=100,w=1 | alpha=100000,w=1
+   final (LOHO-6 6.012) alpha=100,w=1: {'coef': {'B0_weekday': -0.0214, 'B1_lookup_naive': 0.0669, 'B1_lookup': -0.0136, 'B1_lookup_norm': -0.0109, 'M1a_ols_main': 0.012, 'M1b_ridge': 0.0159, 'M2_knn': 0.0419, 'M3_kmeans': 0.0198, 'M5_lstm': 0.0347, 'M6_moe': -0.0105, 'B0_weekday*cong1': -0.0089, 'B1_lookup_naive*cong1': 0.0388, 'B1_lookup*cong1': 0.002, 'B1_lookup_norm*cong1': -0.0002, 'M1a_ols_main*cong1': -0.0125, 'M1b_ridge*cong1': 0.0116, 'M2_knn*cong1': 0.0234, 'M3_kmeans*cong1': 0.0042, 'M5_lstm*cong1': 0.0064, 'M6_moe*cong1': 0.0022, 'shift_cong1': 0.0022, 'B0_weekday*cong2': -0.0097, 'B1_lookup_naive*cong2': 0.0227, 'B1_lookup*cong2': -0.0168, 'B1_lookup_norm*cong2': -0.0111, 'M1a_ols_main*cong2': 0.0222, 'M1b_ridge*cong2': -0.0028, 'M2_knn*cong2': 0.0114, 'M3_kmeans*cong2': 0.0171, 'M5_lstm*cong2': 0.0264, 'M6_moe*cong2': -0.0143, 'shift_cong2': 0.011}, 'intercept': 0.0096, 'cuts': {'cong': [0.04, 0.1231]}, 'implied_main_weight_M4_lgbm': 0.8652}
+
+### B_lasso_towardM4_x_cong  nested MAE 5.986  mae_day 7.484  bias -0.763  beats M4 on 1/6  (grid 14, 8s)
+   per-holiday nested: 2023中秋:6.641  2023國慶:4.316  2024元旦:5.669  2024春節:6.874  2024清明:7.308  2024端午:4.600
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.001,w=1
+   final (LOHO-6 6.003) alpha=0.001,w=1: {'coef': {'B1_lookup_naive': 0.0783, 'shift_cong2': 0.0025}, 'intercept': 0.0124, 'cuts': {'cong': [0.04, 0.1231]}, 'implied_main_weight_M4_lgbm': 0.9217}
+
+### B_ridge_x_dir+hour+cong  nested MAE 6.633  mae_day 8.368  bias -0.919  beats M4 on 1/6  (grid 14, 2s)
+   per-holiday nested: 2023中秋:6.496  2023國慶:5.029  2024元旦:5.760  2024春節:8.528  2024清明:8.061  2024端午:4.864
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=10,w=1 | alpha=100,w=1 | alpha=100,w=1 | alpha=10,w=1 | alpha=100,w=1 | alpha=10,w=1
+   final (LOHO-6 6.491) alpha=100,w=1: {'coef': {'B0_weekday': -0.0245, 'B1_lookup_naive': 0.0721, 'B1_lookup': 0.03, 'B1_lookup_norm': 0.0365, 'M1a_ols_main': -0.0046, 'M1b_ridge': 0.045, 'M2_knn': 0.0558, 'M3_kmeans': 0.0429, 'M4_lgbm': 0.1044, 'M5_lstm': 0.0783, 'M6_moe': 0.0336, 'B0_weekday*dir1': 0.0054, 'B1_lookup_naive*dir1': -0.0032, 'B1_lookup*dir1': 0.0085, 'B1_lookup_norm*dir1': 0.0123, 'M1a_ols_main*dir1': -0.022, 'M1b_ridge*dir1': 0.0077, 'M2_knn*dir1': 0.0052, 'M3_kmeans*dir1': -0.0493, 'M4_lgbm*dir1': 0.0331, 'M5_lstm*dir1': 0.0303, 'M6_moe*dir1': 0.0094, 'shift_dir1': -0.0045, 'B0_weekday*hour1': -0.0109, 'B1_lookup_naive*hour1': 0.009, 'B1_lookup*hour1': 0.0118, 'B1_lookup_norm*hour1': 0.0135, 'M1a_ols_main*hour1': -0.0016, 'M1b_ridge*hour1': 0.0098, 'M2_knn*hour1': 0.0208, 'M3_kmeans*hour1': 0.0148, 'M4_lgbm*hour1': 0.0293, 'M5_lstm*hour1': 0.0302, 'M6_moe*hour1': 0.0133, 'shift_hour1': 0.0006, 'B0_weekday*hour2': -0.015, 'B1_lookup_naive*hour2': 0.0353, 'B1_lookup*hour2': 0.008, 'B1_lookup_norm*hour2': 0.0121, 'M1a_ols_main*hour2': -0.0128, 'M1b_ridge*hour2': 0.0049, 'M2_knn*hour2': 0.0183, 'M3_kmeans*hour2': -0.009, 'M4_lgbm*hour2': 0.0385, 'M5_lstm*hour2': 0.0216, 'M6_moe*hour2': 0.0089, 'shift_hour2': 0.0105, 'B0_weekday*hour3': -0.0006, 'B1_lookup_naive*hour3': 0.0128, 'B1_lookup*hour3': 0.0067, 'B1_lookup_norm*hour3': 0.0079, 'M1a_ols_main*hour3': -0.0004, 'M1b_ridge*hour3': 0.0197, 'M2_knn*hour3': -0.0008, 'M3_kmeans*hour3': 0.03, 'M4_lgbm*hour3': 0.0271, 'M5_lstm*hour3': 0.0207, 'M6_moe*hour3': 0.008, 'shift_hour3': 0.0045, 'B0_weekday*cong1': 0.0052, 'B1_lookup_naive*cong1': 0.0428, 'B1_lookup*cong1': 0.0123, 'B1_lookup_norm*cong1': 0.0106, 'M1a_ols_main*cong1': -0.0023, 'M1b_ridge*cong1': 0.0196, 'M2_knn*cong1': 0.0296, 'M3_kmeans*cong1': 0.0136, 'M4_lgbm*cong1': 0.0166, 'M5_lstm*cong1': 0.0159, 'M6_moe*cong1': 0.0122, 'shift_cong1': 0.0097, 'B0_weekday*cong2': -0.0302, 'B1_lookup_naive*cong2': 0.0222, 'B1_lookup*cong2': 0.0154, 'B1_lookup_norm*cong2': 0.0244, 'M1a_ols_main*cong2': -0.0113, 'M1b_ridge*cong2': 0.0173, 'M2_knn*cong2': 0.0179, 'M3_kmeans*cong2': 0.0285, 'M4_lgbm*cong2': 0.085, 'M5_lstm*cong2': 0.0598, 'M6_moe*cong2': 0.0189, 'shift_cong2': 0.0328}, 'intercept': 0.0205, 'cuts': {'cong': [0.04, 0.1231]}}
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.637345e+01, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.372699e+01, tolerance: 2.890e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 8.887171e+00, tolerance: 1.872e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.068319e+00, tolerance: 2.623e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.324625e+01, tolerance: 2.941e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.705970e+01, tolerance: 3.050e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.133268e+01, tolerance: 2.048e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 4.030905e+00, tolerance: 2.787e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.806902e+01, tolerance: 3.104e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.997910e+00, tolerance: 1.999e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.475587e+00, tolerance: 2.736e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.413335e+01, tolerance: 3.053e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.272975e+00, tolerance: 1.722e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.033855e+01, tolerance: 2.043e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.485734e+00, tolerance: 2.788e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.683326e+01, tolerance: 3.321e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.599391e+01, tolerance: 3.486e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.504628e+01, tolerance: 3.435e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.217291e+01, tolerance: 2.422e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.004625e+01, tolerance: 3.169e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.780284e+01, tolerance: 3.487e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.075102e+01, tolerance: 3.727e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.331459e+00, tolerance: 3.630e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.780086e+00, tolerance: 2.348e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 5.855202e+00, tolerance: 3.039e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.463091e+01, tolerance: 3.729e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.101014e+01, tolerance: 3.809e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.532672e+00, tolerance: 2.579e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 7.089069e+00, tolerance: 3.245e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.837265e+01, tolerance: 3.917e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 6.188286e+00, tolerance: 2.483e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.854753e+00, tolerance: 3.148e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.752129e+01, tolerance: 3.819e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 2.073790e+00, tolerance: 1.836e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.803010e+00, tolerance: 2.563e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.037876e+01, tolerance: 3.242e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.001231e+01, tolerance: 4.131e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.120400e+01, tolerance: 4.329e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.433087e+01, tolerance: 4.232e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.123692e+01, tolerance: 2.957e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 9.735739e+00, tolerance: 3.641e-02
+  model = cd_fast.enet_coordinate_descent(
+/home/nutc/ds-final-v2/.venv/lib/python3.12/site-packages/sklearn/linear_model/_coordinate_descent.py:837: ConvergenceWarning: Objective did not converge. You might want to increase the number of iterations, check the scale of the features or consider increasing regularisation. Duality gap: 1.130070e+01, tolerance: 4.330e-02
+  model = cd_fast.enet_coordinate_descent(
+
+### B_lasso_x_dir+hour+cong  nested MAE 6.705  mae_day 8.423  bias -0.530  beats M4 on 0/6  (grid 14, 687s)
+   per-holiday nested: 2023中秋:6.768  2023國慶:5.067  2024元旦:5.946  2024春節:8.911  2024清明:7.657  2024端午:4.757
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.001,w=1 | alpha=0.001,w=tt | alpha=0.001,w=1 | alpha=0.0001,w=1 | alpha=0.0003,w=1 | alpha=0.001,w=tt
+   final (LOHO-6 6.358) alpha=0.0003,w=1: {'coef': {'B0_weekday': -0.0301, 'B1_lookup_naive': 0.1337, 'M2_knn': 0.0589, 'M3_kmeans': 0.0225, 'M4_lgbm': 0.556, 'M5_lstm': 0.1709, 'M3_kmeans*dir1': -0.0201, 'M5_lstm*dir1': 0.044, 'shift_hour1': -0.0001, 'shift_hour2': 0.0002, 'shift_hour3': 0.0003, 'B1_lookup_naive*cong1': 0.0401, 'shift_cong1': 0.0023, 'B0_weekday*cong2': -0.0172, 'shift_cong2': 0.0312}, 'intercept': 0.0132, 'cuts': {'cong': [0.04, 0.1231]}}
+
+### B_lasso_nonneg_pergroup_dir+hour+cong  nested MAE 6.447  mae_day 8.155  bias -1.154  beats M4 on 1/6  (grid 14, 89s)
+   per-holiday nested: 2023中秋:6.609  2023國慶:4.547  2024元旦:5.740  2024春節:8.084  2024清明:7.961  2024端午:4.821
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.0001,w=1 | alpha=3e-05,w=1 | alpha=0.0001,w=1 | alpha=3e-05,w=1 | alpha=1e-05,w=1 | alpha=0.0001,w=1
+   final (LOHO-6 6.425) alpha=3e-05,w=1: {'coef': {'B1_lookup_naive|dir0': 0.0359, 'M3_kmeans|dir0': 0.1769, 'M4_lgbm|dir0': 0.4109, 'B1_lookup_naive|dir1': 0.0016, 'M4_lgbm|dir1': 0.3718, 'M5_lstm|dir1': 0.2581, '+shift_dir1': 0.0008, 'B1_lookup_naive|hour0': 0.0424, 'M1a_ols_main|hour0': 0.0211, 'M2_knn|hour0': 0.2688, 'M2_knn|hour1': 0.0598, 'M5_lstm|hour1': 0.1586, 'B1_lookup_naive|hour2': 0.0993, 'M4_lgbm|hour2': 0.0369, 'M5_lstm|hour2': 0.0465, 'M3_kmeans|hour3': 0.0424, 'M4_lgbm|hour3': 0.0159, 'M5_lstm|hour3': 0.1337, '-shift_hour1': 0.0091, '-shift_hour2': 0.0035, 'B1_lookup_naive|cong0': 0.0233, 'M1b_ridge|cong0': 0.1933, 'M2_knn|cong0': 0.085, 'B1_lookup_naive|cong1': 0.1322, 'M1b_ridge|cong1': 0.1087, 'M2_knn|cong1': 0.0571, 'M5_lstm|cong1': 0.0466, 'M4_lgbm|cong2': 0.1216, '-shift_cong1': 0.0038, '+shift_cong2': 0.0342}, 'intercept': 0.0077, 'cuts': {'cong': [0.04, 0.1231]}}
+
+### B_ridge_towardM4_x_dir+hour+cong  nested MAE 6.052  mae_day 7.561  bias -0.799  beats M4 on 1/6  (grid 14, 1s)
+   per-holiday nested: 2023中秋:6.643  2023國慶:4.343  2024元旦:5.749  2024春節:6.879  2024清明:7.558  2024端午:4.633
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=100000,w=1 | alpha=10000,w=1 | alpha=100000,w=1 | alpha=100000,w=1 | alpha=100,w=1 | alpha=100000,w=1
+   final (LOHO-6 6.028) alpha=100000,w=1: {'coef': {'B1_lookup_naive': 0.0002, 'M1a_ols_main': 0.0001, 'M2_knn': 0.0001, 'M3_kmeans': 0.0001, 'M5_lstm': 0.0001, 'shift_dir1': 0.0001, 'B1_lookup_naive*hour2': 0.0001, 'M1a_ols_main*hour2': 0.0001, 'M2_knn*hour2': 0.0001, 'shift_hour2': 0.0001, 'B1_lookup_naive*hour3': 0.0001, 'B1_lookup_naive*cong1': 0.0001, 'B1_lookup_naive*cong2': 0.0001, 'M1a_ols_main*cong2': 0.0001, 'M2_knn*cong2': 0.0001, 'M3_kmeans*cong2': 0.0001, 'shift_cong2': 0.0001}, 'intercept': 0.0123, 'cuts': {'cong': [0.04, 0.1231]}, 'implied_main_weight_M4_lgbm': 0.9994}
+
+### B_lasso_towardM4_x_dir+hour+cong  nested MAE 6.009  mae_day 7.505  bias -0.765  beats M4 on 1/6  (grid 14, 41s)
+   per-holiday nested: 2023中秋:6.641  2023國慶:4.316  2024元旦:5.750  2024春節:6.891  2024清明:7.320  2024端午:4.633
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1 | alpha=0.003,w=1 | alpha=0.001,w=1 | alpha=0.003,w=1
+   final (LOHO-6 6.027) alpha=0.001,w=1: {'coef': {'B1_lookup_naive': 0.0783, 'shift_cong2': 0.0025}, 'intercept': 0.0124, 'cuts': {'cong': [0.04, 0.1231]}, 'implied_main_weight_M4_lgbm': 0.9217}
+
+group b done in 1256s

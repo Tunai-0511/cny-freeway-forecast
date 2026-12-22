@@ -1,0 +1,23 @@
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024春節 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 86s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 167s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 252s
+[cheap_min_s] T=2023中秋+2023國慶+2024春節+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 354s
+[cheap_min_s] T=2023中秋+2023國慶+2024春節+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 437s
+[cheap_min_s] T=2023中秋+2023國慶+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 508s
+[cheap_min_s] T=2023中秋+2024元旦+2024春節+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 590s
+[cheap_min_s] T=2023中秋+2024元旦+2024春節+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 667s
+[cheap_min_s] T=2023中秋+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 736s
+[cheap_min_s] T=2023中秋+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 808s
+[cheap_min_s] T=2023國慶+2024元旦+2024春節+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 881s
+[cheap_min_s] T=2023國慶+2024元旦+2024春節+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 953s
+[cheap_min_s] T=2023國慶+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1019s
+[cheap_min_s] T=2023國慶+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1092s
+[cheap_min_s] T=2024元旦+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1164s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024清明 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1247s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1331s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1407s
+[cheap_min_s] T=2023中秋+2023國慶+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1494s
+[cheap_min_s] T=2023中秋+2024元旦+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1581s
+[cheap_min_s] T=2023國慶+2024元旦+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1678s
+[cheap_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024清明+2024端午 experts=['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm'] elapsed 1796s
+[cheap_min_s] done in 1796s

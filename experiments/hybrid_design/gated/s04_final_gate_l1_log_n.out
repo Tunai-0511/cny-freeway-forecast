@@ -1,0 +1,77 @@
+variant gate_l1_log_n: nested MAE 5.9743  day 7.5804  bias -2.763  beats M4 3/6
+per holiday (nested vs M4_lgbm):
+  2023中秋: 6.647  vs M4 6.767  diff -0.120
+  2023國慶: 4.159  vs M4 4.244  diff -0.084
+  2024元旦: 4.588  vs M4 4.912  diff -0.324
+  2024春節: 6.995  vs M4 6.723  diff +0.271
+  2024清明: 7.566  vs M4 7.186  diff +0.380
+  2024端午: 5.309  vs M4 4.590  diff +0.719
+
+FINAL FIT (all 6 holidays): config l1_log_n:r:lam=0.1  (6-fold LOHO MAE of this config 5.9484)
+  experts S = ['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm']
+  gate features kept = ['log_r']  n_params = 8
+  scale: mean 1.0000 (min 1.0000, max 1.0000)
+  overall: {'B1_lookup_naive': 0.103, 'M2_knn': 0.158, 'M4_lgbm': 0.598, 'M5_lstm': 0.141, 'n_rows': 11328}
+  by_r_level:
+    r<1.1                  {'B1_lookup_naive': 0.114, 'M2_knn': 0.18, 'M4_lgbm': 0.56, 'M5_lstm': 0.146, 'n_rows': 6825}
+    1.1-1.3                {'B1_lookup_naive': 0.099, 'M2_knn': 0.144, 'M4_lgbm': 0.616, 'M5_lstm': 0.141, 'n_rows': 2979}
+    1.3-1.6                {'B1_lookup_naive': 0.078, 'M2_knn': 0.101, 'M4_lgbm': 0.69, 'M5_lstm': 0.131, 'n_rows': 946}
+    >=1.6                  {'B1_lookup_naive': 0.049, 'M2_knn': 0.052, 'M4_lgbm': 0.791, 'M5_lstm': 0.108, 'n_rows': 578}
+  by_hour_block:
+    00-03                  {'B1_lookup_naive': 0.115, 'M2_knn': 0.185, 'M4_lgbm': 0.553, 'M5_lstm': 0.146, 'n_rows': 1888}
+    04-07                  {'B1_lookup_naive': 0.11, 'M2_knn': 0.172, 'M4_lgbm': 0.574, 'M5_lstm': 0.145, 'n_rows': 1888}
+    08-11                  {'B1_lookup_naive': 0.098, 'M2_knn': 0.145, 'M4_lgbm': 0.617, 'M5_lstm': 0.14, 'n_rows': 1888}
+    12-15                  {'B1_lookup_naive': 0.093, 'M2_knn': 0.134, 'M4_lgbm': 0.637, 'M5_lstm': 0.137, 'n_rows': 1888}
+    16-19                  {'B1_lookup_naive': 0.095, 'M2_knn': 0.14, 'M4_lgbm': 0.627, 'M5_lstm': 0.138, 'n_rows': 1888}
+    20-23                  {'B1_lookup_naive': 0.109, 'M2_knn': 0.17, 'M4_lgbm': 0.578, 'M5_lstm': 0.143, 'n_rows': 1888}
+  by_direction:
+    S (south, going home)  {'B1_lookup_naive': 0.105, 'M2_knn': 0.16, 'M4_lgbm': 0.594, 'M5_lstm': 0.142, 'n_rows': 5664}
+    N (north, returning)   {'B1_lookup_naive': 0.102, 'M2_knn': 0.156, 'M4_lgbm': 0.602, 'M5_lstm': 0.141, 'n_rows': 5664}
+  seed-mean bias b (logits): {'B1_lookup_naive': -0.769, 'M2_knn': -0.37, 'M4_lgbm': 1.003, 'M5_lstm': -0.437}
+  W[log_r       ] {'B1_lookup_naive': -0.087, 'M2_knn': -0.198, 'M4_lgbm': 0.228, 'M5_lstm': 0.058}
+  final-fit gate on 2024春節 rows: {'B1_lookup_naive': 0.101, 'M2_knn': 0.152, 'M4_lgbm': 0.607, 'M5_lstm': 0.14, 'n_rows': 2496}
+  final-fit gate on other rows   : {'B1_lookup_naive': 0.104, 'M2_knn': 0.159, 'M4_lgbm': 0.595, 'M5_lstm': 0.142, 'n_rows': 8832}
+
+COST: base models needed ['B1_lookup_naive', 'B1_lookup_norm', 'M2_knn', 'M4_lgbm', 'M5_lstm'] -> fit+pred 391.19s ; gate training batch on all 6 holidays (11 lambdas x 3 seeds in parallel) 7.8s
+
+STABILITY: config chosen by inner LOHO in each outer fold, and its average gate weight (all 11,328 rows)
+  outer 2023中秋: l1_log_n:r:lam=0.003               inner MAE 5.844  scale 1.0000  experts 6
+     avg gate (all rows)     B1_looku=0.117 B1_looku=0.072 M2_knn=0.108 M3_kmean=0.018 M4_lgbm=0.486 M6_moe=0.199
+     avg gate (held-out rows)B1_looku=0.121 B1_looku=0.076 M2_knn=0.113 M3_kmean=0.013 M4_lgbm=0.463 M6_moe=0.214
+  outer 2023國慶: l1_log_n:r:lam=0.01                inner MAE 6.334  scale 1.0000  experts 5
+     avg gate (all rows)     B1_looku=0.114 M2_knn=0.153 M4_lgbm=0.449 M5_lstm=0.066 M6_moe=0.218
+     avg gate (held-out rows)B1_looku=0.116 M2_knn=0.159 M4_lgbm=0.434 M5_lstm=0.063 M6_moe=0.227
+  outer 2024元旦: l1_log_n:r:lam=0.03                inner MAE 6.169  scale 1.0000  experts 4
+     avg gate (all rows)     B1_looku=0.080 M2_knn=0.162 M4_lgbm=0.627 M5_lstm=0.132
+     avg gate (held-out rows)B1_looku=0.080 M2_knn=0.161 M4_lgbm=0.627 M5_lstm=0.132
+  outer 2024春節: l1_log_n:r:lam=0.03                inner MAE 5.782  scale 1.0000  experts 4
+     avg gate (all rows)     B1_looku=0.224 M2_knn=0.211 M4_lgbm=0.483 M5_lstm=0.081
+     avg gate (held-out rows)B1_looku=0.223 M2_knn=0.203 M4_lgbm=0.486 M5_lstm=0.088
+  outer 2024清明: l1_log_n:rhbd:lam=0.1              inner MAE 5.794  scale 1.0000  experts 5
+     avg gate (all rows)     B1_looku=0.090 M2_knn=0.230 M4_lgbm=0.463 M5_lstm=0.040 M6_moe=0.177
+     avg gate (held-out rows)B1_looku=0.089 M2_knn=0.228 M4_lgbm=0.468 M5_lstm=0.040 M6_moe=0.176
+  outer 2024端午: l1_log_n:r:lam=0.1                 inner MAE 6.117  scale 1.0000  experts 4
+     avg gate (all rows)     B1_looku=0.117 M2_knn=0.095 M4_lgbm=0.427 M5_lstm=0.361
+     avg gate (held-out rows)B1_looku=0.118 M2_knn=0.096 M4_lgbm=0.424 M5_lstm=0.362
+  per-model mean / std / min / max of the fold-average gate weight:
+    B1_lookup_naive  0.124 +- 0.047  [0.080, 0.224]
+    B1_lookup        0.012 +- 0.027  [0.000, 0.072]
+    M2_knn           0.160 +- 0.049  [0.095, 0.230]
+    M3_kmeans        0.003 +- 0.007  [0.000, 0.018]
+    M4_lgbm          0.489 +- 0.065  [0.427, 0.627]
+    M5_lstm          0.113 +- 0.118  [0.000, 0.361]
+    M6_moe           0.099 +- 0.100  [0.000, 0.218]
+
+2024春節 HELD OUT: config l1_log_n:r:lam=0.03; features kept in this fold ['log_r']
+  gate on 2024春節 rows (outer model, trained without any Lunar New Year): {'B1_lookup_naive': 0.223, 'M2_knn': 0.203, 'M4_lgbm': 0.486, 'M5_lstm': 0.088, 'n_rows': 2496}
+  gate on 2024春節 rows by predicted congestion level:
+    r<1.1      {'B1_lookup_naive': 0.226, 'M2_knn': 0.243, 'M4_lgbm': 0.468, 'M5_lstm': 0.063, 'n_rows': 1480}
+    1.1-1.3    {'B1_lookup_naive': 0.228, 'M2_knn': 0.191, 'M4_lgbm': 0.498, 'M5_lstm': 0.083, 'n_rows': 556}
+    1.3-1.6    {'B1_lookup_naive': 0.222, 'M2_knn': 0.12, 'M4_lgbm': 0.53, 'M5_lstm': 0.127, 'n_rows': 239}
+    >=1.6      {'B1_lookup_naive': 0.192, 'M2_knn': 0.056, 'M4_lgbm': 0.525, 'M5_lstm': 0.226, 'n_rows': 221}
+  same outer model on the other 5 holidays' rows: {'B1_lookup_naive': 0.225, 'M2_knn': 0.214, 'M4_lgbm': 0.482, 'M5_lstm': 0.079, 'n_rows': 8832}
+  MAE on 2024春節: nested gate 6.995 | M4_lgbm 6.723 | LP convex static blend 7.071
+    r<1.1    n=1478  gate   2.617  M4   2.745
+    1.1-1.3  n= 553  gate   7.583  M4   8.063
+    1.3-1.6  n= 238  gate  16.885  M4  15.505
+    >=1.6    n= 221  gate  24.148  M4  20.522

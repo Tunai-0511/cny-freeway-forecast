@@ -1,0 +1,324 @@
+[
+ {
+  "name": "shrinkO_all_min_n",
+  "nested_mae": 5.8729,
+  "nested_mae_day": 7.4404,
+  "nested_bias": -2.2732,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.7073,
+   "2023國慶": 4.225,
+   "2024元旦": 4.8005,
+   "2024春節": 6.7913,
+   "2024清明": 7.3432,
+   "2024端午": 4.8601
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=all_min_n:r:lam=0.0001 inner=5.5941",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=all_min_n:r:lam=0.001 inner=6.0532",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhbd:lam=0.0001 inner=5.9457",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhdRp:lam=0.0003 inner=5.5148",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhdRp:lam=0.0001 inner=5.4708",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=all_min_n:r:lam=0.1 inner=5.9368"
+  }
+ },
+ {
+  "name": "shrinkO_all_min_s",
+  "nested_mae": 5.7827,
+  "nested_mae_day": 7.3465,
+  "nested_bias": -2.1583,
+  "holidays_beating_m4": 5,
+  "per_holiday": {
+   "2023中秋": 6.6152,
+   "2023國慶": 4.1533,
+   "2024元旦": 4.8394,
+   "2024春節": 6.6211,
+   "2024清明": 7.1664,
+   "2024端午": 4.8377
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.5552",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.003 inner=6.0050",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhd:lam=0.0001 inner=5.9138",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhdR:lam=0.0001 inner=5.5087",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=all_min_s:r:lam=0.0001 inner=5.4664",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.8939"
+  }
+ },
+ {
+  "name": "shrinkO_all_log_n",
+  "nested_mae": 5.84,
+  "nested_mae_day": 7.3952,
+  "nested_bias": -2.4075,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6634,
+   "2023國慶": 4.2294,
+   "2024元旦": 4.8064,
+   "2024春節": 6.6498,
+   "2024清明": 7.3427,
+   "2024端午": 4.8833
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=all_log_n:r:lam=0.0001 inner=5.5922",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=all_log_n:r:lam=0.0001 inner=6.0567",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdR:lam=0.001 inner=5.9498",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdR:lam=0.0001 inner=5.5181",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdRp:lam=0.0001 inner=5.4688",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=all_log_n:r:lam=0.03 inner=5.9286"
+  }
+ },
+ {
+  "name": "shrinkO_all_log_s",
+  "nested_mae": 5.7791,
+  "nested_mae_day": 7.3445,
+  "nested_bias": -2.1667,
+  "holidays_beating_m4": 5,
+  "per_holiday": {
+   "2023中秋": 6.583,
+   "2023國慶": 4.1464,
+   "2024元旦": 4.84,
+   "2024春節": 6.6235,
+   "2024清明": 7.1665,
+   "2024端午": 4.8461
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.001 inner=5.5572",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.003 inner=6.0100",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=all_log_s:rhdR:lam=0.001 inner=5.9266",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=all_log_s:rhdR:lam=0.0003 inner=5.5109",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=all_log_s:r:lam=0.0001 inner=5.4655",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.0001 inner=5.9000"
+  }
+ },
+ {
+  "name": "shrinkO_l1_min_n",
+  "nested_mae": 5.8185,
+  "nested_mae_day": 7.366,
+  "nested_bias": -2.2795,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.7257,
+   "2023國慶": 4.2032,
+   "2024元旦": 4.823,
+   "2024春節": 6.5946,
+   "2024清明": 7.2329,
+   "2024端午": 4.9013
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.25 gate=l1_min_n:r:lam=0.001 inner=5.6369",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=l1_min_n:r:lam=0.003 inner=6.0760",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rh:lam=0.003 inner=5.9723",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rhdR:lam=0.01 inner=5.5518",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rhdRp:lam=0.0001 inner=5.4669",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=l1_min_n:r:lam=0.003 inner=5.9399"
+  }
+ },
+ {
+  "name": "shrinkO_l1_min_s",
+  "nested_mae": 5.8228,
+  "nested_mae_day": 7.3784,
+  "nested_bias": -2.1389,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6794,
+   "2023國慶": 4.1802,
+   "2024元旦": 4.8531,
+   "2024春節": 6.6698,
+   "2024清明": 7.2168,
+   "2024端午": 4.8715
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.0001 inner=5.6200",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.001 inner=6.0610",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.003 inner=5.9497",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=l1_min_s:rhdR:lam=0.0001 inner=5.5307",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=l1_min_s:rhdRp:lam=0.0001 inner=5.4662",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=l1_min_s:r:lam=0.003 inner=5.9489"
+  }
+ },
+ {
+  "name": "shrinkO_l1_log_n",
+  "nested_mae": 5.8187,
+  "nested_mae_day": 7.3665,
+  "nested_bias": -2.2881,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.727,
+   "2023國慶": 4.2018,
+   "2024元旦": 4.821,
+   "2024春節": 6.6021,
+   "2024清明": 7.2293,
+   "2024端午": 4.8979
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.25 gate=l1_log_n:r:lam=0.001 inner=5.6367",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=l1_log_n:r:lam=0.003 inner=6.0776",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rh:lam=0.003 inner=5.9758",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rhdR:lam=0.003 inner=5.5517",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rhdRp:lam=0.0001 inner=5.4581",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=l1_log_n:r:lam=0.01 inner=5.9462"
+  }
+ },
+ {
+  "name": "shrinkO_l1_log_s",
+  "nested_mae": 5.8173,
+  "nested_mae_day": 7.3763,
+  "nested_bias": -2.1426,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6795,
+   "2023國慶": 4.1764,
+   "2024元旦": 4.8499,
+   "2024春節": 6.6396,
+   "2024清明": 7.2303,
+   "2024端午": 4.8721
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.0001 inner=5.6161",
+   "2023國慶": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.0003 inner=6.0605",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.003 inner=5.9498",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdR:lam=0.0003 inner=5.5326",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdRp:lam=0.0001 inner=5.4562",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=l1_log_s:r:lam=0.003 inner=5.9480"
+  }
+ },
+ {
+  "name": "shrinkO_cheap_min_n",
+  "nested_mae": 5.7855,
+  "nested_mae_day": 7.3288,
+  "nested_bias": -2.2227,
+  "holidays_beating_m4": 5,
+  "per_holiday": {
+   "2023中秋": 6.6937,
+   "2023國慶": 4.2116,
+   "2024元旦": 4.8037,
+   "2024春節": 6.6829,
+   "2024清明": 7.25,
+   "2024端午": 4.5766
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_n:r:lam=0.0001 inner=5.5874",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_n:r:lam=0.0001 inner=6.0015",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=cheap_min_n:rh:lam=0.0001 inner=5.9463",
+   "2024春節": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_n:rh:lam=0.03 inner=5.5135",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=cheap_min_n:rhbd:lam=0.0001 inner=5.4467",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_n:r:lam=0.0001 inner=5.9332"
+  }
+ },
+ {
+  "name": "shrinkO_cheap_min_s",
+  "nested_mae": 5.7647,
+  "nested_mae_day": 7.3225,
+  "nested_bias": -1.9933,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6207,
+   "2023國慶": 4.1268,
+   "2024元旦": 4.7349,
+   "2024春節": 6.7526,
+   "2024清明": 7.299,
+   "2024端午": 4.5047
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.0001 inner=5.5439",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.001 inner=5.9592",
+   "2024元旦": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.0003 inner=5.8823",
+   "2024春節": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:rh:lam=0.1 inner=5.4885",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=cheap_min_s:rhdR:lam=0.0001 inner=5.4344",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.0001 inner=5.8903"
+  }
+ },
+ {
+  "name": "shrinkO_cheap_log_n",
+  "nested_mae": 5.778,
+  "nested_mae_day": 7.3181,
+  "nested_bias": -2.24,
+  "holidays_beating_m4": 5,
+  "per_holiday": {
+   "2023中秋": 6.6797,
+   "2023國慶": 4.209,
+   "2024元旦": 4.7979,
+   "2024春節": 6.6662,
+   "2024清明": 7.2493,
+   "2024端午": 4.5741
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_n:r:lam=0.0001 inner=5.5846",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_n:r:lam=0.0001 inner=6.0033",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=cheap_log_n:rh:lam=0.001 inner=5.9454",
+   "2024春節": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_n:rh:lam=0.03 inner=5.5115",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=cheap_log_n:rhbd:lam=0.0001 inner=5.4464",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_n:r:lam=0.0001 inner=5.9296"
+  }
+ },
+ {
+  "name": "shrinkO_cheap_log_s",
+  "nested_mae": 5.7702,
+  "nested_mae_day": 7.3302,
+  "nested_bias": -1.9502,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.5842,
+   "2023國慶": 4.1269,
+   "2024元旦": 4.7325,
+   "2024春節": 6.7995,
+   "2024清明": 7.3033,
+   "2024端午": 4.5024
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.001 inner=5.5485",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.003 inner=5.9633",
+   "2024元旦": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.0001 inner=5.8821",
+   "2024春節": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:rhbd:lam=0.03 inner=5.4864",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=cheap_log_s:rhdR:lam=0.0001 inner=5.4339",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.0001 inner=5.8896"
+  }
+ },
+ {
+  "name": "shrinkO_auto",
+  "nested_mae": 5.7938,
+  "nested_mae_day": 7.3591,
+  "nested_bias": -2.1553,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6152,
+   "2023國慶": 4.1533,
+   "2024元旦": 4.8394,
+   "2024春節": 6.6211,
+   "2024清明": 7.2303,
+   "2024端午": 4.8377
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.5552",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.003 inner=6.0050",
+   "2024元旦": "anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhd:lam=0.0001 inner=5.9138",
+   "2024春節": "anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhdR:lam=0.0001 inner=5.5087",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdRp:lam=0.0001 inner=5.4562",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.8939"
+  }
+ },
+ {
+  "name": "shrinkO_auto_cheap",
+  "nested_mae": 5.7752,
+  "nested_mae_day": 7.3361,
+  "nested_bias": -1.9501,
+  "holidays_beating_m4": 4,
+  "per_holiday": {
+   "2023中秋": 6.6207,
+   "2023國慶": 4.1268,
+   "2024元旦": 4.7325,
+   "2024春節": 6.7995,
+   "2024清明": 7.3033,
+   "2024端午": 4.5024
+  },
+  "chosen": {
+   "2023中秋": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.0001 inner=5.5439",
+   "2023國慶": "anchor=M4_lgbm alpha=0.5 gate=cheap_min_s:r:lam=0.001 inner=5.9592",
+   "2024元旦": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.0001 inner=5.8821",
+   "2024春節": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:rhbd:lam=0.03 inner=5.4864",
+   "2024清明": "anchor=M4_lgbm alpha=0.25 gate=cheap_log_s:rhdR:lam=0.0001 inner=5.4339",
+   "2024端午": "anchor=M4_lgbm alpha=0.5 gate=cheap_log_s:r:lam=0.0001 inner=5.8896"
+  }
+ }
+]

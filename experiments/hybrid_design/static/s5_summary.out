@@ -1,0 +1,75 @@
+M4_lgbm: MAE 5.8175 day 7.3564 bias -2.066; per-holiday 2023中秋=6.767 2023國慶=4.244 2024元旦=4.912 2024春節=6.723 2024清明=7.186 2024端午=4.590
+
+family ranked by nested MAE:
+  h_minimax_L1_min       5.8140 (day 7.3513, bias -2.233, beats M4 4/6, n_params 10)  dMAE CI95 [-0.068,+0.062] P(better) 0.552
+  h_safe_L1_min          5.8239 (day 7.3662, bias -2.363, beats M4 4/6, n_params 10)  dMAE CI95 [-0.092,+0.102] P(better) 0.452
+  g_shrink_L2_log        5.9545 (day 7.5491, bias -2.668, beats M4 3/6, n_params 11)  dMAE CI95 [-0.059,+0.320] P(better) 0.082
+  g_shrink_L2_log+c      5.9761 (day 7.5908, bias -2.450, beats M4 2/6, n_params 12)  dMAE CI95 [-0.056,+0.358] P(better) 0.072
+  d_convex_L2_log+c      5.9794 (day 7.6029, bias -2.558, beats M4 3/6, n_params 11)  dMAE CI95 [-0.075,+0.387] P(better) 0.086
+  b_median_all_log+c     5.9884 (day 7.6437, bias -2.610, beats M4 2/6, n_params 1)  dMAE CI95 [-0.107,+0.445] P(better) 0.113
+  d_convex_L2_log        5.9922 (day 7.6035, bias -2.882, beats M4 3/6, n_params 10)  dMAE CI95 [-0.065,+0.402] P(better) 0.074
+  c_convex_L1_min+c      5.9922 (day 7.6210, bias -2.413, beats M4 3/6, n_params 11)  dMAE CI95 [-0.059,+0.385] P(better) 0.069
+  c_convex_L1_min        5.9968 (day 7.6170, bias -2.727, beats M4 3/6, n_params 10)  dMAE CI95 [-0.060,+0.396] P(better) 0.068
+  g_shrink_L1_min+c      6.0211 (day 7.6573, bias -2.400, beats M4 2/6, n_params 12)  dMAE CI95 [-0.023,+0.411] P(better) 0.037
+  g_shrink_L1_min        6.0251 (day 7.6537, bias -2.675, beats M4 2/6, n_params 11)  dMAE CI95 [-0.022,+0.419] P(better) 0.038
+  e_caruana_min          6.0465 (day 7.6829, bias -2.644, beats M4 1/6, n_params 11)  dMAE CI95 [+0.004,+0.439] P(better) 0.021
+  b_median_all_log       6.0564 (day 7.6951, bias -3.288, beats M4 2/6, n_params 0)  dMAE CI95 [-0.050,+0.525] P(better) 0.051
+  f_nonneg_L1_min        6.0919 (day 7.7688, bias -2.404, beats M4 3/6, n_params 11)  dMAE CI95 [-0.007,+0.546] P(better) 0.028
+  e_caruana_min+c        6.0924 (day 7.7534, bias -2.264, beats M4 2/6, n_params 12)  dMAE CI95 [+0.052,+0.486] P(better) 0.005
+  e_caruana_log+c        6.1566 (day 7.8409, bias -2.530, beats M4 2/6, n_params 12)  dMAE CI95 [+0.094,+0.577] P(better) 0.001
+  e_caruana_log          6.1683 (day 7.8489, bias -2.931, beats M4 1/6, n_params 11)  dMAE CI95 [+0.074,+0.614] P(better) 0.005
+  a2_topk_mean_min+c     6.1921 (day 7.9016, bias -2.672, beats M4 1/6, n_params 2)  dMAE CI95 [+0.083,+0.668] P(better) 0.005
+  a_topk_mean_log+c      6.2090 (day 7.9272, bias -2.740, beats M4 1/6, n_params 2)  dMAE CI95 [+0.094,+0.691] P(better) 0.004
+  b_topk_median_log+c    6.2196 (day 7.9485, bias -2.667, beats M4 1/6, n_params 2)  dMAE CI95 [+0.136,+0.678] P(better) 0.003
+  sel_a_to_e+c           6.2336 (day 7.9636, bias -2.761, beats M4 1/6, n_params 13)  dMAE CI95 [+0.110,+0.730] P(better) 0.004
+  a2_topk_mean_min       6.2629 (day 7.9705, bias -3.062, beats M4 0/6, n_params 1)  dMAE CI95 [+0.159,+0.723] P(better) 0.001
+  a_topk_mean_log        6.2655 (day 7.9821, bias -3.059, beats M4 0/6, n_params 1)  dMAE CI95 [+0.163,+0.720] P(better) 0.001
+  b_topk_median_log      6.3026 (day 8.0255, bias -3.083, beats M4 0/6, n_params 1)  dMAE CI95 [+0.209,+0.772] P(better) 0.001
+  sel_all                6.3091 (day 8.0746, bias -2.617, beats M4 2/6, n_params 14)  dMAE CI95 [+0.146,+0.847] P(better) 0.003
+
+best family variant by nested MAE: h_minimax_L1_min
+per-holiday nested MAE vs M4:
+  2023中秋: h_minimax_L1_min 6.742  M4 6.767  diff -0.025
+  2023國慶: h_minimax_L1_min 4.216  M4 4.244  diff -0.027
+  2024元旦: h_minimax_L1_min 4.816  M4 4.912  diff -0.097
+  2024春節: h_minimax_L1_min 6.618  M4 6.723  diff -0.105
+  2024清明: h_minimax_L1_min 7.431  M4 7.186  diff +0.245
+  2024端午: h_minimax_L1_min 4.593  M4 4.590  diff +0.003
+hyper-parameter per outer fold: [None, None, None, None, None, None]
+weights per outer fold (rows = models with any weight; columns = held-out holiday):
+  B1_lookup_naive  0.059 0.059 0.059 0.059 0.016 0.078  range 0.016-0.078
+  B1_lookup_norm   0.016 0.016 0.016 0.016 0.024 0.000  range 0.000-0.024
+  M2_knn           0.000 0.000 0.000 0.000 0.174 0.000  range 0.000-0.174
+  M3_kmeans        0.000 0.000 0.000 0.000 0.003 0.000  range 0.000-0.003
+  M4_lgbm          0.925 0.925 0.925 0.925 0.709 0.922  range 0.709-0.925
+  M6_moe           0.000 0.000 0.000 0.000 0.074 0.000  range 0.000-0.074
+final fit on all 6: hp=None extra={} in-sample MAE 5.7698
+  weights: B1_lookup_naive=0.059, B1_lookup_norm=0.016, M4_lgbm=0.925
+  members ['B1_lookup_naive', 'B1_lookup_norm', 'M4_lgbm'] cost fit+pred (sum over the 6 validation folds) 3.9s: B1_lookup_naive 0.1s, B1_lookup_norm 0.1s, M4_lgbm 3.7s
+
+final fits on all 6 holidays for the main variants:
+  a_topk_mean_log        hp=1 {} cost 3.7s | M4_lgbm=1.000
+  a2_topk_mean_min       hp=1 {} cost 3.7s | M4_lgbm=1.000
+  b_median_all_log       hp=11 {} cost 443.9s | B0_weekday=0.091, B1_lookup_naive=0.091, B1_lookup=0.091, B1_lookup_norm=0.091, M1a_ols_main=0.091, M1b_ridge=0.091, M2_knn=0.091, M3_kmeans=0.091, M4_lgbm=0.091, M5_lstm=0.091, M6_moe=0.091
+  b_topk_median_log      hp=1 {} cost 3.7s | M4_lgbm=1.000
+  c_convex_L1_min        hp=None {'sum_w': 1.0} cost 391.1s | B1_lookup_naive=0.080, M2_knn=0.093, M4_lgbm=0.660, M5_lstm=0.167
+  d_convex_L2_log        hp=None {} cost 391.1s | B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+  e_caruana_min          hp=1 {} cost 3.7s | M4_lgbm=1.000
+  e_caruana_log          hp=1 {} cost 3.7s | M4_lgbm=1.000
+  a_topk_mean_log+c      hp=1 {'c': 1.0016} cost 3.7s | M4_lgbm=1.000
+  a2_topk_mean_min+c     hp=1 {'c': 1.0016} cost 3.7s | M4_lgbm=1.000
+  b_median_all_log+c     hp=11 {'c': 1.0064} cost 443.9s | B0_weekday=0.091, B1_lookup_naive=0.091, B1_lookup=0.091, B1_lookup_norm=0.091, M1a_ols_main=0.091, M1b_ridge=0.091, M2_knn=0.091, M3_kmeans=0.091, M4_lgbm=0.091, M5_lstm=0.091, M6_moe=0.091
+  b_topk_median_log+c    hp=1 {'c': 1.0016} cost 3.7s | M4_lgbm=1.000
+  c_convex_L1_min+c      hp=None {'c': 1.0028, 'sum_w': 1.0} cost 391.1s | B1_lookup_naive=0.080, M2_knn=0.093, M4_lgbm=0.660, M5_lstm=0.167
+  d_convex_L2_log+c      hp=None {'c': 1.0032} cost 391.1s | B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+  e_caruana_min+c        hp=1 {'c': 1.0016} cost 3.7s | M4_lgbm=1.000
+  e_caruana_log+c        hp=1 {'c': 1.0016} cost 3.7s | M4_lgbm=1.000
+  f_nonneg_L1_min        hp=None {'sum_w': 1.003} cost 391.1s | B1_lookup_naive=0.099, M2_knn=0.082, M4_lgbm=0.645, M5_lstm=0.177
+  sel_a_to_e+c           hp=None {'c': 1.0032, 'chosen': 'd_convex_L2_log', 'chosen_hp': None} cost 391.1s | B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+  g_shrink_L1_min        hp=0.8 {} cost 391.1s | B1_lookup_naive=0.016, M2_knn=0.019, M4_lgbm=0.932, M5_lstm=0.033
+  g_shrink_L2_log        hp=0.8 {} cost 391.1s | B1_lookup_naive=0.025, M2_knn=0.020, M4_lgbm=0.928, M5_lstm=0.027
+  g_shrink_L1_min+c      hp=0.7 {'c': 1.0021} cost 391.1s | B1_lookup_naive=0.024, M2_knn=0.028, M4_lgbm=0.898, M5_lstm=0.050
+  g_shrink_L2_log+c      hp=0.7 {'c': 1.0022} cost 391.1s | B1_lookup_naive=0.038, M2_knn=0.030, M4_lgbm=0.892, M5_lstm=0.040
+  h_safe_L1_min          hp=None {} cost 4.3s | B1_lookup_naive=0.108, B1_lookup_norm=0.014, M2_knn=0.004, M4_lgbm=0.875
+  h_minimax_L1_min       hp=None {} cost 3.9s | B1_lookup_naive=0.059, B1_lookup_norm=0.016, M4_lgbm=0.925
+  sel_all                hp=None {'chosen': 'h_minimax_L1_min', 'chosen_hp': None} cost 3.9s | B1_lookup_naive=0.059, B1_lookup_norm=0.016, M4_lgbm=0.925

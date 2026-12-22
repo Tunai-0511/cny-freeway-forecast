@@ -1,0 +1,57 @@
+alignment: 11 files, 11328 rows each, identical (corridor,t) keys and identical ['date', 'hour', 'hol_ref', 'pos_key', 'y', 'tt', 'ff', 'usable']
+hol_ref values: ['2023中秋', '2023國慶', '2024元旦', '2024春節', '2024清明', '2024端午']
+rows 11328 scored 11076 usable 11076 tt null 85
+  M4_lgbm          MAE 5.8175 day 7.3564 bias -2.0658 n 11076
+  ENS(recomputed)  MAE 5.9217 day 7.4854 bias -2.3462 n 11076
+  B1_lookup_norm   MAE 6.2591 day 7.8299 bias -2.2171 n 11076
+
+noM5/best|cong3:soft: nested MAE 5.7380 day 7.2613 bias -2.3822 n 11076 wins 4/6 mean per-holiday diff -0.0731  (14s, LPs 63)
+   s per fold [0.55, 0.55, 0.55, 0.5, 0.65, 0.5]  groups [3, 3, 3, 3, 3, 3]  anchor ['M4_lgbm']
+   2023中秋     6.6973  M4   6.7671  diff -0.0697
+   2023國慶     4.1800  M4   4.2436  diff -0.0636
+   2024元旦     4.7457  M4   4.9121  diff -0.1665
+   2024春節     6.5289  M4   6.7232  diff -0.1943
+   2024清明     7.2382  M4   7.1860  diff +0.0522
+   2024端午     4.5932  M4   4.5901  diff +0.0030
+
+noM5/best|cong4:soft: nested MAE 5.7280 day 7.2466 bias -2.3709 n 11076 wins 5/6 mean per-holiday diff -0.0844  (28s, LPs 129)
+   s per fold [0.55, 0.55, 0.55, 0.5, 0.65, 0.5]  groups [4, 3, 4, 3, 3, 4]  anchor ['M4_lgbm']
+   2023中秋     6.6686  M4   6.7671  diff -0.0985
+   2023國慶     4.1800  M4   4.2436  diff -0.0636
+   2024元旦     4.7268  M4   4.9121  diff -0.1853
+   2024春節     6.5289  M4   6.7232  diff -0.1943
+   2024清明     7.2382  M4   7.1860  diff +0.0522
+   2024端午     4.5733  M4   4.5901  diff -0.0168
+
+all11/global|cong4:soft: nested MAE 5.9324 day 7.5310 bias -2.8371 n 11076 wins 3/6 mean per-holiday diff +0.1056  (69s, LPs 216)
+   s per fold [0.0, 0.0, 0.15, 0.45, 0.5, 0.4]  groups [4, 3, 4, 3, 3, 4]  anchor global blend
+   2023中秋     6.5852  M4   6.7671  diff -0.1819
+   2023國慶     4.2092  M4   4.2436  diff -0.0343
+   2024元旦     4.5722  M4   4.9121  diff -0.3399
+   2024春節     6.8757  M4   6.7232  diff +0.1525
+   2024清明     7.4406  M4   7.1860  diff +0.2546
+   2024端午     5.3729  M4   4.5901  diff +0.7828
+
+all11/global|cong3:soft: nested MAE 5.9376 day 7.5373 bias -2.8369 n 11076 wins 3/6 mean per-holiday diff +0.1123  (84s, LPs 279)
+   s per fold [0.0, 0.0, 0.15, 0.45, 0.5, 0.4]  groups [3, 3, 3, 3, 3, 3]  anchor global blend
+   2023中秋     6.6486  M4   6.7671  diff -0.1184
+   2023國慶     4.2092  M4   4.2436  diff -0.0343
+   2024元旦     4.5751  M4   4.9121  diff -0.3370
+   2024春節     6.8757  M4   6.7232  diff +0.1525
+   2024清明     7.4406  M4   7.1860  diff +0.2546
+   2024端午     5.3464  M4   4.5901  diff +0.7563
+
+noM5M6/best|cong3:soft: nested MAE 5.7480 day 7.2771 bias -2.3243 n 11076 wins 4/6 mean per-holiday diff -0.0622  (98s, LPs 342)
+   s per fold [0.55, 0.6, 0.6, 0.55, 0.7, 0.55]  groups [3, 3, 3, 3, 3, 3]  anchor ['M4_lgbm']
+   2023中秋     6.7196  M4   6.7671  diff -0.0475
+   2023國慶     4.1945  M4   4.2436  diff -0.0491
+   2024元旦     4.7692  M4   4.9121  diff -0.1429
+   2024春節     6.5333  M4   6.7232  diff -0.1899
+   2024清明     7.2327  M4   7.1860  diff +0.0467
+   2024端午     4.5996  M4   4.5901  diff +0.0095
+
+done 98s
+
+real	1m38.740s
+user	1m43.202s
+sys	0m0.536s

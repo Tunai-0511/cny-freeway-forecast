@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連假返鄉幾點出門最不塞</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #eceeea; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #eceeea; }
+  #stage img, #stage video { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+  #notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 34%; overflow: auto; padding: 16px 28px 20px; background: rgba(20, 18, 16, 0.92); color: #f3ede2; font: 20px/1.6 "PingFang TC", sans-serif; display: none; }
+  #notes b { color: #f4a614; font-weight: 600; margin-right: 10px; }
+  body.notes #notes { display: block; }
+  body.idle { cursor: none; }
+  #jump { position: fixed; right: 18px; bottom: 14px; font: 14px/1 -apple-system, sans-serif; color: rgba(255, 255, 255, 0.5); }
+</style>
+<script src="notes.js"></script>
+</head>
+<body>
+<div id="stage"><img id="still" alt=""><video id="vid" muted playsinline preload="auto"></video></div>
+<video id="pre" muted preload="auto" style="display:none"></video>
+<div id="notes"></div>
+<div id="jump"></div>
+<script>
+  // → 空白 PageDown 點一下：動畫還在畫就先畫完，否則下一頁；← PageUp：上一頁；F 全螢幕；N 講稿；數字＋Enter 跳頁
+  const NOTES = window.NOTES || [];
+  const N = NOTES.length;   // 頁數以講稿為準：tools/notes.mjs 會同時產生 notes.js 和這個播放頁
+  if (!N) { document.body.innerHTML = '<p style="font:24px sans-serif;padding:40px">找不到 notes.js：先在 deck/ 跑 node tools/notes.mjs</p>'; throw new Error('notes.js missing'); }
+  const pad = (i) => String(i + 1).padStart(2, '0');
+  const stage = document.getElementById('stage'), still = document.getElementById('still'), vid = document.getElementById('vid'), pre = document.getElementById('pre');
+  const notesEl = document.getElementById('notes'), jumpEl = document.getElementById('jump');
+  let i = 0, playing = false, typed = '';
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  function showNotes() { notesEl.innerHTML = `<b>${i + 1} / ${N}</b>${NOTES[i] || ''}`; }
+  function settle() { playing = false; vid.style.visibility = 'hidden'; vid.pause(); }
+
+  function go(k, animate) {
+    i = Math.max(0, Math.min(N - 1, k));
+    history.replaceState(null, '', '#' + (i + 1));
+    still.src = `slides/${pad(i)}.png`;
+    showNotes();
+    if (animate) {
+      vid.src = `anim/${pad(i)}.mp4`;
+      vid.style.visibility = 'visible';
+      playing = true;
+      vid.currentTime = 0;
+      vid.play().catch(settle);
+    } else settle();
+    if (i + 1 < N) pre.src = `anim/${pad(i + 1)}.mp4`;
+  }
+  vid.addEventListener('ended', settle);
+  vid.addEventListener('error', settle);
+
+  function next() { if (playing) settle(); else if (i < N - 1) go(i + 1, true); }
+  addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (/^[0-9]$/.test(k)) { typed += k; jumpEl.textContent = '跳到第 ' + typed + ' 頁'; return; }
+    if (k === 'Enter' && typed) { go(Number(typed) - 1, false); typed = ''; jumpEl.textContent = ''; return; }
+    typed = ''; jumpEl.textContent = '';
+    if (['ArrowRight', ' ', 'PageDown', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); go(i - 1, false); }
+    else if (k === 'Home') go(0, true);
+    else if (k === 'End') go(N - 1, false);
+    else if (k === 'r' || k === 'R') go(i, true);
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('notes');
+    else if (k === 'f' || k === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  stage.addEventListener('click', next);
+  let idle;
+  addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 1800); });
+  addEventListener('resize', fit);
+  fit();
+  const h = parseInt(location.hash.slice(1), 10);
+  go(Number.isFinite(h) ? h - 1 : 0, true);
+</script>
+</body>
+</html>

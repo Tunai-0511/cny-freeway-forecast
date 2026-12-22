@@ -1,0 +1,95 @@
+{
+ "n_days": 9003,
+ "inputs": {
+  "原始分鐘": {
+   "k4": {
+    "ari_corridor": 0.364395,
+    "ari_daytype_direction": 0.005494,
+    "corridor_purity": 0.457545,
+    "silhouette": 0.741483,
+    "sizes": [
+     4551,
+     1754,
+     302,
+     2396
+    ]
+   },
+   "k8": {
+    "ari_corridor": 0.335995,
+    "ari_daytype_direction": 0.044938,
+    "corridor_purity": 0.558646,
+    "silhouette": 0.484765,
+    "sizes": [
+     1326,
+     3854,
+     1945,
+     313,
+     389,
+     615,
+     108,
+     453
+    ]
+   }
+  },
+  "ln(行車時間÷ff)": {
+   "k4": {
+    "ari_corridor": 0.028367,
+    "ari_daytype_direction": 0.061676,
+    "corridor_purity": 0.360483,
+    "silhouette": 0.380101,
+    "sizes": [
+     6065,
+     1483,
+     1129,
+     326
+    ]
+   },
+   "k8": {
+    "ari_corridor": 0.117294,
+    "ari_daytype_direction": 0.054902,
+    "corridor_purity": 0.472772,
+    "silhouette": 0.247403,
+    "sizes": [
+     771,
+     139,
+     2129,
+     534,
+     3511,
+     179,
+     1580,
+     160
+    ]
+   }
+  },
+  "各路線標準化": {
+   "k4": {
+    "ari_corridor": 0.000726,
+    "ari_daytype_direction": 0.046925,
+    "corridor_purity": 0.190985,
+    "silhouette": 0.422175,
+    "sizes": [
+     1460,
+     179,
+     7351,
+     13
+    ]
+   },
+   "k8": {
+    "ari_corridor": 0.010133,
+    "ari_daytype_direction": 0.052989,
+    "corridor_purity": 0.244537,
+    "silhouette": 0.214529,
+    "sizes": [
+     5034,
+     1030,
+     17,
+     147,
+     1788,
+     843,
+     140,
+     4
+    ]
+   }
+  }
+ }
+}

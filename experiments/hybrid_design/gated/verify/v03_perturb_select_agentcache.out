@@ -1,0 +1,9 @@
+tags ['cheap_min_n', 'cheap_min_s', 'cheap_log_n', 'cheap_log_s'] cache /tmp/claude-1000/s/439792840054/scratchpad/hybrid/gated cachem
+unperturbed: nested MAE 5.7752 n 11076
+  perturb 2023中秋: outer pred on 2023中秋 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 2475, expected > 0)
+  perturb 2023國慶: outer pred on 2023國慶 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 9358, expected > 0)
+  perturb 2024元旦: outer pred on 2024元旦 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 4054, expected > 0)
+  perturb 2024春節: outer pred on 2024春節 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 8808, expected > 0)
+  perturb 2024清明: outer pred on 2024清明 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 7858, expected > 0)
+  perturb 2024端午: outer pred on 2024端午 identical=True choice identical=True (rows of OTHER holidays whose prediction changed: 1716, expected > 0)
+SELECTION LEAK TEST PASSED

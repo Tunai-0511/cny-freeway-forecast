@@ -1,0 +1,398 @@
+[
+ {
+  "name": "shrink_all_min_n",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (all_min_n)",
+  "nested_mae": 6.0389,
+  "nested_mae_day": 7.6615,
+  "nested_bias": -2.7209,
+  "holidays_beating_m4": 2,
+  "per_holiday": {
+   "2023中秋": 6.7073,
+   "2023國慶": 4.2576,
+   "2024元旦": 4.8005,
+   "2024春節": 7.0717,
+   "2024清明": 7.5018,
+   "2024端午": 5.3206
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "all_min_n+a0.5:r:lam=0.0001",
+    "inner_mae": 5.5941
+   },
+   "2023國慶": {
+    "config": "all_min_n+a0.75:r:lam=0.0001",
+    "inner_mae": 6.2546
+   },
+   "2024元旦": {
+    "config": "all_min_n+a0.25:rhbd:lam=0.0001",
+    "inner_mae": 5.9457
+   },
+   "2024春節": {
+    "config": "all_min_n:static",
+    "inner_mae": 5.7804
+   },
+   "2024清明": {
+    "config": "all_min_n+a0.75:rhdRp:lam=0.3",
+    "inner_mae": 5.7533
+   },
+   "2024端午": {
+    "config": "all_min_n:r:lam=0.1",
+    "inner_mae": 6.0871
+   }
+  },
+  "final_config": "all_min_n+a0.25:rhd:lam=0.003",
+  "final_config_loho_mae": 5.7741
+ },
+ {
+  "name": "shrink_all_min_s",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (all_min_s)",
+  "nested_mae": 6.0233,
+  "nested_mae_day": 7.6892,
+  "nested_bias": -2.1238,
+  "holidays_beating_m4": 2,
+  "per_holiday": {
+   "2023中秋": 6.6152,
+   "2023國慶": 4.2864,
+   "2024元旦": 4.8394,
+   "2024春節": 7.3121,
+   "2024清明": 7.4269,
+   "2024端午": 4.9651
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "all_min_s+a0.5:r:lam=0.0001",
+    "inner_mae": 5.5552
+   },
+   "2023國慶": {
+    "config": "all_min_s:r:lam=0.001",
+    "inner_mae": 6.1577
+   },
+   "2024元旦": {
+    "config": "all_min_s+a0.25:rhd:lam=0.0001",
+    "inner_mae": 5.9138
+   },
+   "2024春節": {
+    "config": "all_min_s:r:lam=0.1",
+    "inner_mae": 5.7193
+   },
+   "2024清明": {
+    "config": "all_min_s+a0.75:rhbd:lam=0.0003",
+    "inner_mae": 5.7631
+   },
+   "2024端午": {
+    "config": "all_min_s+a0.5:rhdRp:lam=0.0003",
+    "inner_mae": 6.0538
+   }
+  },
+  "final_config": "all_min_s+a0.5:r:lam=0.003",
+  "final_config_loho_mae": 5.7364
+ },
+ {
+  "name": "shrink_all_log_n",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (all_log_n)",
+  "nested_mae": 6.0679,
+  "nested_mae_day": 7.7041,
+  "nested_bias": -2.8029,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.6634,
+   "2023國慶": 4.2428,
+   "2024元旦": 4.8064,
+   "2024春節": 7.1647,
+   "2024清明": 7.5319,
+   "2024端午": 5.3882
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "all_log_n+a0.5:r:lam=0.0001",
+    "inner_mae": 5.5922
+   },
+   "2023國慶": {
+    "config": "all_log_n+a0.75:r:lam=0.0003",
+    "inner_mae": 6.2583
+   },
+   "2024元旦": {
+    "config": "all_log_n+a0.25:rhdR:lam=0.001",
+    "inner_mae": 5.9498
+   },
+   "2024春節": {
+    "config": "all_log_n:r:lam=1",
+    "inner_mae": 5.7904
+   },
+   "2024清明": {
+    "config": "all_log_n+a0.75:rhdRp:lam=0.3",
+    "inner_mae": 5.7569
+   },
+   "2024端午": {
+    "config": "all_log_n:r:lam=0.03",
+    "inner_mae": 6.081
+   }
+  },
+  "final_config": "all_log_n+a0.25:rhdR:lam=0.003",
+  "final_config_loho_mae": 5.7731
+ },
+ {
+  "name": "shrink_all_log_s",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (all_log_s)",
+  "nested_mae": 6.0352,
+  "nested_mae_day": 7.7085,
+  "nested_bias": -2.1904,
+  "holidays_beating_m4": 2,
+  "per_holiday": {
+   "2023中秋": 6.583,
+   "2023國慶": 4.2689,
+   "2024元旦": 4.84,
+   "2024春節": 7.3917,
+   "2024清明": 7.4149,
+   "2024端午": 4.9854
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "all_log_s+a0.5:r:lam=0.001",
+    "inner_mae": 5.5572
+   },
+   "2023國慶": {
+    "config": "all_log_s:r:lam=0.001",
+    "inner_mae": 6.166
+   },
+   "2024元旦": {
+    "config": "all_log_s+a0.25:rhdR:lam=0.001",
+    "inner_mae": 5.9266
+   },
+   "2024春節": {
+    "config": "all_log_s:r:lam=0.1",
+    "inner_mae": 5.718
+   },
+   "2024清明": {
+    "config": "all_log_s+a0.75:rhbd:lam=0.0003",
+    "inner_mae": 5.7532
+   },
+   "2024端午": {
+    "config": "all_log_s+a0.5:rhdRp:lam=0.0001",
+    "inner_mae": 6.0719
+   }
+  },
+  "final_config": "all_log_s+a0.5:r:lam=0.003",
+  "final_config_loho_mae": 5.736
+ },
+ {
+  "name": "shrink_l1_min_n",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (l1_min_n)",
+  "nested_mae": 6.037,
+  "nested_mae_day": 7.6609,
+  "nested_bias": -2.6551,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.7257,
+   "2023國慶": 4.1668,
+   "2024元旦": 4.823,
+   "2024春節": 7.0705,
+   "2024清明": 7.5353,
+   "2024端午": 5.3239
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "l1_min_n+a0.25:r:lam=0.001",
+    "inner_mae": 5.6369
+   },
+   "2023國慶": {
+    "config": "l1_min_n+a0.75:r:lam=0.03",
+    "inner_mae": 6.3244
+   },
+   "2024元旦": {
+    "config": "l1_min_n+a0.25:rh:lam=0.003",
+    "inner_mae": 5.9723
+   },
+   "2024春節": {
+    "config": "l1_min_n:static",
+    "inner_mae": 5.777
+   },
+   "2024清明": {
+    "config": "l1_min_n+a0.75:rhdRp:lam=0.0001",
+    "inner_mae": 5.7408
+   },
+   "2024端午": {
+    "config": "l1_min_n:r:lam=0.1",
+    "inner_mae": 6.1
+   }
+  },
+  "final_config": "l1_min_n+a0.25:r:lam=0.03",
+  "final_config_loho_mae": 5.7791
+ },
+ {
+  "name": "shrink_l1_min_s",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (l1_min_s)",
+  "nested_mae": 6.0291,
+  "nested_mae_day": 7.6822,
+  "nested_bias": -2.1703,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.6794,
+   "2023國慶": 4.1496,
+   "2024元旦": 4.8531,
+   "2024春節": 7.3164,
+   "2024清明": 7.4497,
+   "2024端午": 5.0374
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "l1_min_s+a0.25:r:lam=0.0001",
+    "inner_mae": 5.62
+   },
+   "2023國慶": {
+    "config": "l1_min_s+a0.5:r:lam=0.03",
+    "inner_mae": 6.3751
+   },
+   "2024元旦": {
+    "config": "l1_min_s+a0.25:r:lam=0.003",
+    "inner_mae": 5.9497
+   },
+   "2024春節": {
+    "config": "l1_min_s:r:lam=0.1",
+    "inner_mae": 5.7172
+   },
+   "2024清明": {
+    "config": "l1_min_s+a0.75:rhdRp:lam=0.0001",
+    "inner_mae": 5.7092
+   },
+   "2024端午": {
+    "config": "l1_min_s+a0.5:rhdRp:lam=0.003",
+    "inner_mae": 6.1115
+   }
+  },
+  "final_config": "l1_min_s+a0.25:r:lam=0.0001",
+  "final_config_loho_mae": 5.7652
+ },
+ {
+  "name": "shrink_l1_log_n",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (l1_log_n)",
+  "nested_mae": 6.0149,
+  "nested_mae_day": 7.6324,
+  "nested_bias": -2.6583,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.727,
+   "2023國慶": 4.1612,
+   "2024元旦": 4.821,
+   "2024春節": 6.9945,
+   "2024清明": 7.5249,
+   "2024端午": 5.3095
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "l1_log_n+a0.25:r:lam=0.001",
+    "inner_mae": 5.6367
+   },
+   "2023國慶": {
+    "config": "l1_log_n+a0.75:r:lam=0.01",
+    "inner_mae": 6.3269
+   },
+   "2024元旦": {
+    "config": "l1_log_n+a0.25:rh:lam=0.003",
+    "inner_mae": 5.9758
+   },
+   "2024春節": {
+    "config": "l1_log_n:r:lam=0.03",
+    "inner_mae": 5.7817
+   },
+   "2024清明": {
+    "config": "l1_log_n+a0.75:rhdRp:lam=0.0001",
+    "inner_mae": 5.7169
+   },
+   "2024端午": {
+    "config": "l1_log_n:r:lam=0.1",
+    "inner_mae": 6.117
+   }
+  },
+  "final_config": "l1_log_n+a0.25:r:lam=0.001",
+  "final_config_loho_mae": 5.7812
+ },
+ {
+  "name": "shrink_l1_log_s",
+  "description": "gate shrunk toward the training-fold best single model, alpha by inner LOHO (l1_log_s)",
+  "nested_mae": 6.0423,
+  "nested_mae_day": 7.7035,
+  "nested_bias": -2.2058,
+  "holidays_beating_m4": 3,
+  "per_holiday": {
+   "2023中秋": 6.6795,
+   "2023國慶": 4.1444,
+   "2024元旦": 4.8499,
+   "2024春節": 7.3822,
+   "2024清明": 7.4907,
+   "2024端午": 4.9886
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "l1_log_s+a0.25:r:lam=0.0001",
+    "inner_mae": 5.6161
+   },
+   "2023國慶": {
+    "config": "l1_log_s+a0.5:r:lam=0.01",
+    "inner_mae": 6.3704
+   },
+   "2024元旦": {
+    "config": "l1_log_s+a0.25:r:lam=0.003",
+    "inner_mae": 5.9498
+   },
+   "2024春節": {
+    "config": "l1_log_s:r:lam=0.1",
+    "inner_mae": 5.7151
+   },
+   "2024清明": {
+    "config": "l1_log_s+a0.75:rhdRp:lam=0.0001",
+    "inner_mae": 5.6716
+   },
+   "2024端午": {
+    "config": "l1_log_s+a0.5:rhdRp:lam=0.003",
+    "inner_mae": 6.1149
+   }
+  },
+  "final_config": "l1_log_s+a0.25:r:lam=0.0001",
+  "final_config_loho_mae": 5.764
+ },
+ {
+  "name": "shrink_auto",
+  "description": "shrunk gate; expert set/space/scale/features/lambda/alpha all by inner LOHO (all-11 & L1 sets)",
+  "nested_mae": 6.0501,
+  "nested_mae_day": 7.7171,
+  "nested_bias": -2.0759,
+  "holidays_beating_m4": 2,
+  "per_holiday": {
+   "2023中秋": 6.6152,
+   "2023國慶": 4.2864,
+   "2024元旦": 4.8394,
+   "2024春節": 7.3822,
+   "2024清明": 7.4907,
+   "2024端午": 4.9651
+  },
+  "chosen_per_outer_fold": {
+   "2023中秋": {
+    "config": "all_min_s+a0.5:r:lam=0.0001",
+    "inner_mae": 5.5552
+   },
+   "2023國慶": {
+    "config": "all_min_s:r:lam=0.001",
+    "inner_mae": 6.1577
+   },
+   "2024元旦": {
+    "config": "all_min_s+a0.25:rhd:lam=0.0001",
+    "inner_mae": 5.9138
+   },
+   "2024春節": {
+    "config": "l1_log_s:r:lam=0.1",
+    "inner_mae": 5.7151
+   },
+   "2024清明": {
+    "config": "l1_log_s+a0.75:rhdRp:lam=0.0001",
+    "inner_mae": 5.6716
+   },
+   "2024端午": {
+    "config": "all_min_s+a0.5:rhdRp:lam=0.0003",
+    "inner_mae": 6.0538
+   }
+  },
+  "final_config": "all_log_s+a0.5:r:lam=0.003",
+  "final_config_loho_mae": 5.736
+ }
+]

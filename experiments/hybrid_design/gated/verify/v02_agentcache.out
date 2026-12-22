@@ -1,0 +1,15 @@
+outer 2023中秋: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.0001 inner 5.5439
+outer 2023國慶: anchor M4_lgbm alpha 0.5 gate cheap_min_s:r:lam=0.001 inner 5.9592
+outer 2024元旦: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8821
+outer 2024春節: anchor M4_lgbm alpha 0.5 gate cheap_log_s:rhbd:lam=0.03 inner 5.4864
+outer 2024清明: anchor M4_lgbm alpha 0.25 gate cheap_log_s:rhdR:lam=0.0001 inner 5.4339
+outer 2024端午: anchor M4_lgbm alpha 0.5 gate cheap_log_s:r:lam=0.0001 inner 5.8896
+
+nested MAE 5.7752  day 7.3361  bias -1.9501  n 11076   (M4_lgbm 5.8175; pooled diff -0.0423)
+  2023中秋: variant 6.6207  M4 6.7671  diff -0.1463  n 1536
+  2023國慶: variant 4.1268  M4 4.2436  diff -0.1168  n 1714
+  2024元旦: variant 4.7325  M4 4.9121  diff -0.1796  n 1722
+  2024春節: variant 6.7995  M4 6.7232  diff +0.0763  n 2490
+  2024清明: variant 7.3033  M4 7.1860  diff +0.1173  n 1918
+  2024端午: variant 4.5024  M4 4.5901  diff -0.0877  n 1696
+per-holiday diffs mean -0.0562  sd 0.1230  t -1.12  wins 4/6

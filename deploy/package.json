@@ -1,0 +1,16 @@
+{
+  "name": "tun9i-freeway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "preview": "./build.sh && wrangler dev --var LOCAL_DEV:1",
+    "deploy": "./build.sh && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

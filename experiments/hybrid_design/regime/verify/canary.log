@@ -1,0 +1,5 @@
+canary passed: 180 (holiday, config, definition) checks; held-out predictions, s, inner MAEs, weights of fold H unchanged when H's tt/usable are corrupted. Corruption changed other folds in 180/180 cases.
+
+real	2m45.257s
+user	15m33.589s
+sys	0m1.880s

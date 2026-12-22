@@ -1,0 +1,34 @@
+gate_all_min_n               nested MAE 6.003  day 7.603  bias -2.764  beats M4 2/6  final=all_min_n:r:lam=0.1 (LOHO 5.938)
+gateonly_all_min_n           nested MAE 5.974  day 7.562  bias -2.720  beats M4 2/6  final=all_min_n:r:lam=0.1 (LOHO 5.938)
+static_all_min_s             nested MAE 6.084  day 7.757  bias -2.405  beats M4 3/6  final=all_min_s:static (LOHO 6.084)
+gate_all_min_s               nested MAE 6.050  day 7.732  bias -2.231  beats M4 2/6  final=all_min_s:r:lam=0.003 (LOHO 5.884)
+gateonly_all_min_s           nested MAE 6.050  day 7.732  bias -2.231  beats M4 2/6  final=all_min_s:r:lam=0.003 (LOHO 5.884)
+static_all_log_n             nested MAE 6.036  day 7.672  bias -2.820  beats M4 3/6  final=all_log_n:static (LOHO 6.036)
+gate_all_log_n               nested MAE 5.986  day 7.588  bias -2.810  beats M4 3/6  final=all_log_n:r:lam=0.001 (LOHO 5.936)
+gateonly_all_log_n           nested MAE 5.986  day 7.588  bias -2.810  beats M4 3/6  final=all_log_n:r:lam=0.001 (LOHO 5.936)
+static_all_log_s             nested MAE 6.124  day 7.816  bias -2.491  beats M4 3/6  final=all_log_s:static (LOHO 6.124)
+gate_all_log_s               nested MAE 6.061  day 7.752  bias -2.296  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+gateonly_all_log_s           nested MAE 6.061  day 7.752  bias -2.296  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+static_l1_min_n              nested MAE 5.997  day 7.617  bias -2.728  beats M4 3/6  final=l1_min_n:static (LOHO 5.997)
+gate_l1_min_n                nested MAE 5.989  day 7.601  bias -2.709  beats M4 3/6  final=l1_min_n:r:lam=0.1 (LOHO 5.937)
+gateonly_l1_min_n            nested MAE 5.950  day 7.548  bias -2.682  beats M4 3/6  final=l1_min_n:r:lam=0.1 (LOHO 5.937)
+static_l1_min_s              nested MAE 6.081  day 7.750  bias -2.425  beats M4 3/6  final=l1_min_s:static (LOHO 6.081)
+gate_l1_min_s                nested MAE 6.065  day 7.727  bias -2.158  beats M4 3/6  final=l1_min_s:r:lam=0.1 (LOHO 6.018)
+gateonly_l1_min_s            nested MAE 6.065  day 7.727  bias -2.158  beats M4 3/6  final=l1_min_s:r:lam=0.1 (LOHO 6.018)
+static_l1_log_n              nested MAE 6.031  day 7.666  bias -2.817  beats M4 3/6  final=l1_log_n:static (LOHO 6.031)
+gate_l1_log_n                nested MAE 5.974  day 7.580  bias -2.763  beats M4 3/6  final=l1_log_n:r:lam=0.1 (LOHO 5.948)
+gateonly_l1_log_n            nested MAE 5.974  day 7.580  bias -2.763  beats M4 3/6  final=l1_log_n:r:lam=0.1 (LOHO 5.948)
+static_l1_log_s              nested MAE 6.113  day 7.796  bias -2.515  beats M4 3/6  final=l1_log_s:static (LOHO 6.113)
+gate_l1_log_s                nested MAE 6.090  day 7.766  bias -2.225  beats M4 3/6  final=l1_log_s:r:lam=0.001 (LOHO 6.011)
+gateonly_l1_log_s            nested MAE 6.090  day 7.766  bias -2.225  beats M4 3/6  final=l1_log_s:r:lam=0.001 (LOHO 6.011)
+auto                         nested MAE 6.083  day 7.764  bias -2.146  beats M4 2/6  final=all_log_s:r:lam=0.003 (LOHO 5.881)
+
+fixed-config LOHO MAE (NOT nested; insight only) - best lambda per feature set:
+  all_min_n  static=5.999  r=5.938@0.1  h=6.035@0.1  rh=5.980@0.1  rhd=6.004@0.1  rhbd=6.019@0.1  rhdR=5.989@0.1  rhdRp=6.157@0.1
+  all_min_s  static=6.084  r=5.884@0.003  h=6.129@0.1  rh=5.970@0.001  rhd=6.045@0.003  rhbd=6.055@0.003  rhdR=6.030@0.003  rhdRp=6.198@0.1
+  all_log_n  static=6.036  r=5.936@0.001  h=6.067@0.1  rh=5.981@0.003  rhd=6.011@0.003  rhbd=6.022@0.1  rhdR=6.001@0.1  rhdRp=6.163@0.1
+  all_log_s  static=6.124  r=5.881@0.003  h=6.123@0.1  rh=5.960@0.001  rhd=6.039@0.003  rhbd=6.036@0.003  rhdR=6.028@0.003  rhdRp=6.171@0.1
+  l1_min_n   static=5.997  r=5.937@0.1  h=6.029@0.1  rh=5.980@0.1  rhd=6.004@0.1  rhbd=6.033@0.1  rhdR=6.014@0.1  rhdRp=6.140@0.1
+  l1_min_s   static=6.081  r=6.018@0.1  h=6.114@0.1  rh=6.059@0.1  rhd=6.113@0.1  rhbd=6.115@0.1  rhdR=6.098@0.1  rhdRp=6.156@0.0003
+  l1_log_n   static=6.031  r=5.948@0.1  h=6.064@0.1  rh=5.993@0.1  rhd=6.019@0.1  rhbd=6.022@0.1  rhdR=6.000@0.1  rhdRp=6.164@0.1
+  l1_log_s   static=6.113  r=6.011@0.001  h=6.110@0.1  rh=6.068@0.1  rhd=6.102@0.1  rhbd=6.107@0.1  rhdR=6.082@0.1  rhdRp=6.162@0.1

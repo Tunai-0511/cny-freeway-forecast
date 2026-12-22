@@ -1,0 +1,22 @@
+M4 on the 4 later holidays: 5.9759
+training-MAE ranking on the early sets:
+   train ['2023中秋', '2023國慶'] -> best [('M2_knn', 5.397), ('M4_lgbm', 5.436), ('M6_moe', 5.768)]
+   train ['2023中秋', '2023國慶', '2024元旦'] -> best [('M2_knn', 5.09), ('M4_lgbm', 5.255), ('B1_lookup_naive', 5.278)]
+   train ['2023中秋', '2023國慶', '2024元旦', '2024春節'] -> best [('M4_lgbm', 5.745), ('M6_moe', 6.008), ('B1_lookup', 6.191)]
+   train ['2023中秋', '2023國慶', '2024元旦', '2024春節', '2024清明'] -> best [('M4_lgbm', 6.039), ('M6_moe', 6.467), ('B1_lookup_norm', 6.578)]
+  noM5 (A)    anchor=best member  cong3  s=LOHO: pooled +0.2872 wins 1/4  2024元旦 -0.401 (s=1.0), 2024春節 +0.908 (s=0.0), 2024清明 +0.349 (s=0.0), 2024端午 +0.003 (s=0.5)
+  noM5 (A)    anchor=best member  cong3  s=0.5: pooled +0.4066 wins 1/4  2024元旦 -0.497 (s=0.5), 2024春節 +1.538 (s=0.5), 2024清明 +0.107 (s=0.5), 2024端午 +0.003 (s=0.5)
+  noM5 (A)    anchor=best member  global s=LOHO: pooled +0.3308 wins 2/4  2024元旦 -0.477 (s=0.45), 2024春節 +1.130 (s=0.0), 2024清明 +0.325 (s=0.0), 2024端午 -0.015 (s=0.75)
+  noM5 (A)    anchor=best member  global s=0.5: pooled +0.4402 wins 2/4  2024元旦 -0.476 (s=0.5), 2024春節 +1.638 (s=0.5), 2024清明 +0.123 (s=0.5), 2024端午 -0.028 (s=0.5)
+  noM5 (A)    anchor=M4 fixed     cong3  s=LOHO: pooled +0.0174 wins 1/4  2024元旦 -0.151 (s=0.75), 2024春節 +0.110 (s=0.4), 2024清明 +0.061 (s=0.65), 2024端午 +0.003 (s=0.5)
+  noM5 (A)    anchor=M4 fixed     cong3  s=0.5: pooled -0.0392 wins 2/4  2024元旦 -0.284 (s=0.5), 2024春節 -0.011 (s=0.5), 2024清明 +0.107 (s=0.5), 2024端午 +0.003 (s=0.5)
+  noM5 (A)    anchor=M4 fixed     global s=LOHO: pooled +0.0579 wins 2/4  2024元旦 -0.160 (s=0.7), 2024春節 +0.273 (s=0.4), 2024清明 +0.039 (s=0.8), 2024端午 -0.015 (s=0.75)
+  noM5 (A)    anchor=M4 fixed     global s=0.5: pooled +0.0057 wins 2/4  2024元旦 -0.254 (s=0.5), 2024春節 +0.118 (s=0.5), 2024清明 +0.123 (s=0.5), 2024端午 -0.028 (s=0.5)
+  noM5M6 (B)  anchor=best member  cong3  s=LOHO: pooled +0.3013 wins 1/4  2024元旦 -0.401 (s=1.0), 2024春節 +0.944 (s=0.0), 2024清明 +0.355 (s=0.0), 2024端午 +0.010 (s=0.55)
+  noM5M6 (B)  anchor=best member  cong3  s=0.5: pooled +0.4199 wins 1/4  2024元旦 -0.485 (s=0.5), 2024春節 +1.554 (s=0.5), 2024清明 +0.119 (s=0.5), 2024端午 +0.014 (s=0.5)
+  noM5M6 (B)  anchor=best member  global s=LOHO: pooled +0.3231 wins 2/4  2024元旦 -0.477 (s=0.45), 2024春節 +1.121 (s=0.0), 2024清明 +0.301 (s=0.0), 2024端午 -0.010 (s=0.75)
+  noM5M6 (B)  anchor=best member  global s=0.5: pooled +0.4387 wins 2/4  2024元旦 -0.476 (s=0.5), 2024春節 +1.633 (s=0.5), 2024清明 +0.114 (s=0.5), 2024端午 -0.018 (s=0.5)
+  noM5M6 (B)  anchor=M4 fixed     cong3  s=LOHO: pooled +0.0256 wins 1/4  2024元旦 -0.151 (s=0.75), 2024春節 +0.135 (s=0.4), 2024清明 +0.056 (s=0.7), 2024端午 +0.010 (s=0.55)
+  noM5M6 (B)  anchor=M4 fixed     cong3  s=0.5: pooled -0.0260 wins 1/4  2024元旦 -0.281 (s=0.5), 2024春節 +0.011 (s=0.5), 2024清明 +0.119 (s=0.5), 2024端午 +0.014 (s=0.5)
+  noM5M6 (B)  anchor=M4 fixed     global s=LOHO: pooled +0.0575 wins 2/4  2024元旦 -0.160 (s=0.7), 2024春節 +0.271 (s=0.4), 2024清明 +0.035 (s=0.8), 2024端午 -0.010 (s=0.75)
+  noM5M6 (B)  anchor=M4 fixed     global s=0.5: pooled +0.0055 wins 2/4  2024元旦 -0.254 (s=0.5), 2024春節 +0.118 (s=0.5), 2024清明 +0.114 (s=0.5), 2024端午 -0.018 (s=0.5)

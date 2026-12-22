@@ -1,0 +1,14 @@
+
+### D1_lgbm_resid_l1  nested MAE 5.823  mae_day 7.422  bias -1.881  beats M4 on 3/6  (grid 176, 71s)
+   per-holiday nested: 2023中秋:6.665  2023國慶:4.479  2024元旦:4.949  2024春節:6.643  2024清明:7.160  2024端午:4.592
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=50 | obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=150 | obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30 | obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30 | obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30 | obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30
+   final (LOHO-6 5.770) obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30: {'top_gain_share': {'d_M2_knn': 0.481, 'd_B1_lookup_naive': 0.161, 'yh_B1_lookup_naive': 0.134, 'd_M1b_ridge': 0.05, 'd_B1_lookup': 0.035, 'yh_M4_lgbm': 0.025, 'yh_B1_lookup': 0.021, 'd_M5_lstm': 0.018, 'yh_M3_kmeans': 0.017, 'd_M1a_ols_main': 0.015, 'd_M6_moe': 0.015, 'yh_M6_moe': 0.008}}
+
+### D2_lgbm_resid_l2  nested MAE 5.818  mae_day 7.356  bias -2.066  beats M4 on 0/6  (grid 176, 38s)
+   per-holiday nested: 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   per-holiday M4    : 2023中秋:6.767  2023國慶:4.244  2024元旦:4.912  2024春節:6.723  2024清明:7.186  2024端午:4.590
+   chosen per outer fold: obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0 | obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0 | obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0 | obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0 | obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0 | obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0
+   final (LOHO-6 5.818) obj=l2,leaves=7,mdl=200,w=1,ctx=True,k=0: {'top_gain_share': {'d_B1_lookup_naive': 0.067, 'd_M5_lstm': 0.066, 'd_M2_knn': 0.062, 'holiday_day': 0.055, 'd_B0_weekday': 0.054, 'ref_mid': 0.053, 'yh_B1_lookup_naive': 0.046, 'south': 0.046, 'yh_M4_lgbm': 0.044, 'd_M3_kmeans': 0.041, 'weekday': 0.039, 'yh_M2_knn': 0.036}}
+
+group d done in 109s

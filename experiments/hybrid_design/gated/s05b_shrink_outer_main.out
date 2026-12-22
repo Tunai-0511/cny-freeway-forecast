@@ -1,0 +1,74 @@
+outer anchors: {'2023中秋': 'M4_lgbm', '2023國慶': 'M4_lgbm', '2024元旦': 'M4_lgbm', '2024春節': 'M4_lgbm', '2024清明': 'M4_lgbm', '2024端午': 'M4_lgbm'}  all-6 anchor: M4_lgbm
+shrinkO_all_min_n            nested MAE 5.8729  day 7.4404  bias -2.2732  beats M4 3/6  23中秋=6.707 23國慶=4.225 24元旦=4.801 24春節=6.791 24清明=7.343 24端午=4.860
+    outer 2023中秋: anchor=M4_lgbm alpha=0.5 gate=all_min_n:r:lam=0.0001 inner=5.5941
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=all_min_n:r:lam=0.001 inner=6.0532
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhbd:lam=0.0001 inner=5.9457
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhdRp:lam=0.0003 inner=5.5148
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=all_min_n:rhdRp:lam=0.0001 inner=5.4708
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=all_min_n:r:lam=0.1 inner=5.9368
+shrinkO_all_min_s            nested MAE 5.7827  day 7.3465  bias -2.1583  beats M4 5/6  23中秋=6.615 23國慶=4.153 24元旦=4.839 24春節=6.621 24清明=7.166 24端午=4.838
+    outer 2023中秋: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.5552
+    outer 2023國慶: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.003 inner=6.0050
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhd:lam=0.0001 inner=5.9138
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhdR:lam=0.0001 inner=5.5087
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=all_min_s:r:lam=0.0001 inner=5.4664
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.8939
+shrinkO_all_log_n            nested MAE 5.8400  day 7.3952  bias -2.4075  beats M4 4/6  23中秋=6.663 23國慶=4.229 24元旦=4.806 24春節=6.650 24清明=7.343 24端午=4.883
+    outer 2023中秋: anchor=M4_lgbm alpha=0.5 gate=all_log_n:r:lam=0.0001 inner=5.5922
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=all_log_n:r:lam=0.0001 inner=6.0567
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdR:lam=0.001 inner=5.9498
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdR:lam=0.0001 inner=5.5181
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=all_log_n:rhdRp:lam=0.0001 inner=5.4688
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=all_log_n:r:lam=0.03 inner=5.9286
+shrinkO_all_log_s            nested MAE 5.7791  day 7.3445  bias -2.1667  beats M4 5/6  23中秋=6.583 23國慶=4.146 24元旦=4.840 24春節=6.624 24清明=7.167 24端午=4.846
+    outer 2023中秋: anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.001 inner=5.5572
+    outer 2023國慶: anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.003 inner=6.0100
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=all_log_s:rhdR:lam=0.001 inner=5.9266
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=all_log_s:rhdR:lam=0.0003 inner=5.5109
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=all_log_s:r:lam=0.0001 inner=5.4655
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=all_log_s:r:lam=0.0001 inner=5.9000
+shrinkO_l1_min_n             nested MAE 5.8185  day 7.3660  bias -2.2795  beats M4 4/6  23中秋=6.726 23國慶=4.203 24元旦=4.823 24春節=6.595 24清明=7.233 24端午=4.901
+    outer 2023中秋: anchor=M4_lgbm alpha=0.25 gate=l1_min_n:r:lam=0.001 inner=5.6369
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=l1_min_n:r:lam=0.003 inner=6.0760
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rh:lam=0.003 inner=5.9723
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rhdR:lam=0.01 inner=5.5518
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=l1_min_n:rhdRp:lam=0.0001 inner=5.4669
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=l1_min_n:r:lam=0.003 inner=5.9399
+shrinkO_l1_min_s             nested MAE 5.8228  day 7.3784  bias -2.1389  beats M4 4/6  23中秋=6.679 23國慶=4.180 24元旦=4.853 24春節=6.670 24清明=7.217 24端午=4.871
+    outer 2023中秋: anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.0001 inner=5.6200
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.001 inner=6.0610
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=l1_min_s:r:lam=0.003 inner=5.9497
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=l1_min_s:rhdR:lam=0.0001 inner=5.5307
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=l1_min_s:rhdRp:lam=0.0001 inner=5.4662
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=l1_min_s:r:lam=0.003 inner=5.9489
+shrinkO_l1_log_n             nested MAE 5.8187  day 7.3665  bias -2.2881  beats M4 4/6  23中秋=6.727 23國慶=4.202 24元旦=4.821 24春節=6.602 24清明=7.229 24端午=4.898
+    outer 2023中秋: anchor=M4_lgbm alpha=0.25 gate=l1_log_n:r:lam=0.001 inner=5.6367
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=l1_log_n:r:lam=0.003 inner=6.0776
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rh:lam=0.003 inner=5.9758
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rhdR:lam=0.003 inner=5.5517
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=l1_log_n:rhdRp:lam=0.0001 inner=5.4581
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=l1_log_n:r:lam=0.01 inner=5.9462
+shrinkO_l1_log_s             nested MAE 5.8173  day 7.3763  bias -2.1426  beats M4 4/6  23中秋=6.679 23國慶=4.176 24元旦=4.850 24春節=6.640 24清明=7.230 24端午=4.872
+    outer 2023中秋: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.0001 inner=5.6161
+    outer 2023國慶: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.0003 inner=6.0605
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:r:lam=0.003 inner=5.9498
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdR:lam=0.0003 inner=5.5326
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdRp:lam=0.0001 inner=5.4562
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=l1_log_s:r:lam=0.003 inner=5.9480
+shrinkO_auto                 nested MAE 5.7938  day 7.3591  bias -2.1553  beats M4 4/6  23中秋=6.615 23國慶=4.153 24元旦=4.839 24春節=6.621 24清明=7.230 24端午=4.838
+    outer 2023中秋: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.5552
+    outer 2023國慶: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.003 inner=6.0050
+    outer 2024元旦: anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhd:lam=0.0001 inner=5.9138
+    outer 2024春節: anchor=M4_lgbm alpha=0.25 gate=all_min_s:rhdR:lam=0.0001 inner=5.5087
+    outer 2024清明: anchor=M4_lgbm alpha=0.25 gate=l1_log_s:rhdRp:lam=0.0001 inner=5.4562
+    outer 2024端午: anchor=M4_lgbm alpha=0.5 gate=all_min_s:r:lam=0.0001 inner=5.8939
+
+fixed-config LOHO MAE of (1-alpha)*anchor + alpha*gate (NOT nested; hindsight):
+  all_min_n  a=0.25: static 5.800 best 5.774 median 5.800 share<M4 0.88 | a=0.5: static 5.827 best 5.783 median 5.827 share<M4 0.26 | a=0.75: static 5.896 best 5.841 median 5.900 share<M4 0.00
+  all_min_s  a=0.25: static 5.799 best 5.749 median 5.797 share<M4 0.94 | a=0.5: static 5.843 best 5.736 median 5.843 share<M4 0.31 | a=0.75: static 5.942 best 5.784 median 5.945 share<M4 0.05
+  all_log_n  a=0.25: static 5.807 best 5.773 median 5.803 share<M4 0.87 | a=0.5: static 5.843 best 5.780 median 5.841 share<M4 0.19 | a=0.75: static 5.923 best 5.835 median 5.924 share<M4 0.00
+  all_log_s  a=0.25: static 5.806 best 5.747 median 5.801 share<M4 0.88 | a=0.5: static 5.861 best 5.736 median 5.855 share<M4 0.29 | a=0.75: static 5.971 best 5.782 median 5.963 share<M4 0.05
+  l1_min_n   a=0.25: static 5.800 best 5.779 median 5.800 share<M4 0.91 | a=0.5: static 5.826 best 5.789 median 5.830 share<M4 0.13 | a=0.75: static 5.895 best 5.845 median 5.913 share<M4 0.00
+  l1_min_s   a=0.25: static 5.796 best 5.765 median 5.796 share<M4 0.92 | a=0.5: static 5.840 best 5.786 median 5.848 share<M4 0.09 | a=0.75: static 5.939 best 5.875 median 5.958 share<M4 0.00
+  l1_log_n   a=0.25: static 5.806 best 5.781 median 5.805 share<M4 0.88 | a=0.5: static 5.840 best 5.798 median 5.840 share<M4 0.12 | a=0.75: static 5.919 best 5.856 median 5.920 share<M4 0.00
+  l1_log_s   a=0.25: static 5.804 best 5.764 median 5.801 share<M4 0.92 | a=0.5: static 5.856 best 5.781 median 5.855 share<M4 0.09 | a=0.75: static 5.964 best 5.866 median 5.964 share<M4 0.00

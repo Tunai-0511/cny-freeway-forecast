@@ -1,0 +1,29 @@
+# 資料：約 2.3 GB，用 pipeline/s1_etl.py 重新下載（見 README）
+/data/
+/raw/M06A/
+# 環境與產生物
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+/deck/out/
+/deck/out5/
+/deploy/dist/
+.wrangler/
+# 金鑰
+.dev.vars*
+.env*
+*.pem
+*.key
+# 本機筆記、舊版、別的專案的參考資料
+/CLAUDE.md
+/.claude/
+/_old/
+/reference/
+/logs/torch_install.log
+# strace 紀錄（一堆本機路徑）
+/experiments/**/opened_paths.txt
+/experiments/**/*strace*
+
+# 和 repo 內容重複的交件壓縮檔
+/report/*_原始程式碼.zip

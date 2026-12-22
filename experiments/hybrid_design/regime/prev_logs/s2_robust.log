@@ -1,0 +1,98 @@
+  all11/global  done, LPs 846, 7.5s
+  all11/best    done, LPs 846, 14.8s
+  noM5/global   done, LPs 846, 22.2s
+  noM5/best     done, LPs 846, 28.7s
+  top2/global   done, LPs 846, 32.6s
+  top2/best     done, LPs 846, 36.4s
+  top3/global   done, LPs 846, 40.4s
+  top3/best     done, LPs 846, 45.4s
+  top4/global   done, LPs 846, 49.9s
+  top4/best     done, LPs 846, 54.5s
+
+== 219 nested variants; M4_lgbm 5.8175 (day 7.3564, bias -2.066) ==
+  variant                                    MAE     day    bias beat    2023中秋   2023國慶   2024元旦   2024春節   2024清明   2024端午
+  M4_lgbm                                 5.8175  7.3564  -2.066         6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  noM5/best|cong4:soft                    5.7280  7.2466  -2.371    5    6.6686   4.1800   4.7268   6.5289   7.2382   4.5733
+  noM5/best|cong3:soft                    5.7380  7.2613  -2.382    4    6.6973   4.1800   4.7457   6.5289   7.2382   4.5932
+  AUTO[anchor=best only]                  5.7456  7.2707  -2.405    4    6.6973   4.1800   4.7457   6.5289   7.2826   4.5932
+  AUTO[noM5 pools]                        5.7456  7.2707  -2.405    4    6.6973   4.1800   4.7457   6.5289   7.2826   4.5932
+  noM5/best|cong3_dir2:soft               5.7900  7.3263  -2.280    5    6.7305   4.2121   4.7970   6.6642   7.2826   4.5695
+  noM5/best|global:soft                   5.7950  7.3269  -2.216    5    6.7498   4.2391   4.8645   6.6293   7.2521   4.5750
+  noM5/best|hour4:soft                    5.8034  7.3365  -2.177    4    6.7630   4.2492   4.8688   6.6476   7.2520   4.5761
+  noM5/global|cong4:soft0                 5.8035  7.3468  -2.721    3    6.5852   4.1572   4.5351   6.8297   7.4878   4.6355
+  noM5/best|cong4:soft0                   5.8035  7.3468  -2.721    3    6.5852   4.1572   4.5351   6.8297   7.4878   4.6355
+  noM5/best|pos3_dir2:soft                5.8122  7.3523  -2.237    5    6.7396   4.2313   4.8848   6.6643   7.2906   4.5889
+  noM5/global|cong4:soft                  5.8144  7.3657  -2.683    3    6.5892   4.1630   4.5749   6.8444   7.4878   4.6355
+  all11/global|global:hard                5.8175  7.3564  -2.066    0    6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  noM5/global|global:hard                 5.8175  7.3564  -2.066    0    6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  noM5/global|hour4:hard                  5.8175  7.3564  -2.066    0    6.7671   4.2436   4.9121   6.7232   7.1860   4.5901
+  noM5/best|hour4_dir2:soft               5.8202  7.3595  -2.192    5    6.7566   4.2393   4.8807   6.6785   7.3101   4.5785
+  noM5/global|cong3:soft0                 5.8250  7.3786  -2.746    3    6.6486   4.1572   4.5775   6.8297   7.4878   4.6755
+  noM5/best|cong3:soft0                   5.8250  7.3786  -2.746    3    6.6486   4.1572   4.5775   6.8297   7.4878   4.6755
+  noM5/best|dir2:soft                     5.8261  7.3655  -2.179    5    6.7603   4.2393   4.9017   6.6758   7.3213   4.5835
+  noM5/global|cong3:soft                  5.8335  7.3939  -2.704    3    6.6496   4.1630   4.6043   6.8444   7.4878   4.6755
+  noM5/best|pos5:soft                     5.8343  7.3842  -2.222    2    6.7568   4.2749   4.9121   6.7014   7.2824   4.6006
+  noM5/best|pos3:soft                     5.8404  7.3895  -2.268    2    6.7491   4.2446   4.9121   6.7379   7.3214   4.5803
+  AUTO[all candidates]                    5.8982  7.4781  -2.686    4    6.6973   4.1800   4.7457   6.5289   7.2826   5.5892
+  noM5/global|cong3_dir2:soft0            5.9136  7.5054  -2.816    2    6.5935   4.2499   4.5073   7.1330   7.6600   4.6417
+  noM5/best|cong3_dir2:soft0              5.9136  7.5054  -2.816    2    6.5935   4.2499   4.5073   7.1330   7.6600   4.6417
+  noM5/global|cong3_dir2:soft             5.9294  7.5265  -2.567    3    6.6458   4.2289   4.6246   7.2024   7.5775   4.5912
+  all11/global|cong4:soft                 5.9324  7.5310  -2.837    3    6.5852   4.2092   4.5722   6.8757   7.4406   5.3729
+  noM5/best|global:soft0                  5.9356  7.5318  -2.490    3    6.7058   4.2547   4.6849   7.2024   7.5260   4.5482
+  noM5/global|global:soft                 5.9356  7.5318  -2.490    3    6.7058   4.2547   4.6849   7.2024   7.5260   4.5482
+  noM5/global|pos3:soft                   5.9356  7.5318  -2.490    3    6.7058   4.2547   4.6849   7.2024   7.5260   4.5482
+  noM5/global|pos5:soft                   5.9356  7.5318  -2.490    3    6.7058   4.2547   4.6849   7.2024   7.5260   4.5482
+
+== best variant per pool/anchor config ==
+  all11/global  best all11/global|global:hard               5.8175  beats M4 on 0/6
+  all11/best    best all11/best|cong4:soft0                 5.9403  beats M4 on 3/6
+  noM5/global   best noM5/global|cong4:soft0                5.8035  beats M4 on 3/6
+  noM5/best     best noM5/best|cong4:soft                   5.7280  beats M4 on 5/6
+  top2/global   best top2/global|pos3_dir2:soft             5.9439  beats M4 on 3/6
+  top2/best     best top2/best|pos5:soft                    5.9540  beats M4 on 2/6
+  top3/global   best top3/global|cong3:soft0                5.9884  beats M4 on 2/6
+  top3/best     best top3/best|pos5:soft                    5.9638  beats M4 on 1/6
+  top4/global   best top4/global|cong3:soft0                6.0115  beats M4 on 2/6
+  top4/best     best top4/best|hour4_dir2:soft              5.9422  beats M4 on 0/6
+
+== auto-select (inner LOHO only) ==
+  AUTO[all candidates]       nested MAE 5.8982 day 7.4781 bias -2.686 beats M4 4/6  (120 candidates)
+      held-out 2023中秋: noM5/best|cong3:soft (inner 5.5933)
+      held-out 2023國慶: noM5/best|cong3:soft (inner 6.0353)
+      held-out 2024元旦: noM5/best|cong3:soft (inner 5.9428)
+      held-out 2024春節: noM5/best|cong3:soft (inner 5.5019)
+      held-out 2024清明: noM5/best|cong3_dir2:soft (inner 5.4381)
+      held-out 2024端午: top2/global|pos3:soft (inner 5.9413)
+  AUTO[anchor=best only]     nested MAE 5.7456 day 7.2707 bias -2.405 beats M4 4/6  (50 candidates)
+      held-out 2023中秋: noM5/best|cong3:soft (inner 5.5933)
+      held-out 2023國慶: noM5/best|cong3:soft (inner 6.0353)
+      held-out 2024元旦: noM5/best|cong3:soft (inner 5.9428)
+      held-out 2024春節: noM5/best|cong3:soft (inner 5.5019)
+      held-out 2024清明: noM5/best|cong3_dir2:soft (inner 5.4381)
+      held-out 2024端午: noM5/best|cong3:soft (inner 5.9446)
+  AUTO[all11/global only]    nested MAE 6.0064 day 7.6242 bias -2.769 beats M4 1/6  (20 candidates)
+      held-out 2023中秋: all11/global|cong3:hard (inner 5.6646)
+      held-out 2023國慶: all11/global|cong3:soft (inner 6.2361)
+      held-out 2024元旦: all11/global|cong3:hard (inner 5.9842)
+      held-out 2024春節: all11/global|cong3:soft (inner 5.7754)
+      held-out 2024清明: all11/global|cong3:soft (inner 5.8142)
+      held-out 2024端午: all11/global|cong3:soft (inner 6.0807)
+  AUTO[noM5 pools]           nested MAE 5.7456 day 7.2707 bias -2.405 beats M4 4/6  (30 candidates)
+      held-out 2023中秋: noM5/best|cong3:soft (inner 5.5933)
+      held-out 2023國慶: noM5/best|cong3:soft (inner 6.0353)
+      held-out 2024元旦: noM5/best|cong3:soft (inner 5.9428)
+      held-out 2024春節: noM5/best|cong3:soft (inner 5.5019)
+      held-out 2024清明: noM5/best|cong3_dir2:soft (inner 5.4381)
+      held-out 2024端午: noM5/best|cong3:soft (inner 5.9446)
+
+== members kept / anchor per outer fold (top-k pools, cong3) ==
+  top2/global: kept [['B1_lookup_norm', 'M4_lgbm'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M5_lstm']]
+  top2/global: anchor [['B1_lookup_norm', 'M4_lgbm'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M5_lstm']]  s [0.0, 1.0, 0.1, 0.1, 1.0, 1.0]
+  top3/global: kept [['B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['B1_lookup_naive', 'M4_lgbm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M5_lstm', 'M6_moe']]
+  top3/global: anchor [['M4_lgbm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M6_moe'], ['B1_lookup_naive', 'M4_lgbm'], ['M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M5_lstm']]  s [0.0, 0.0, 0.0, 0.75, 0.85, 0.3]
+  top4/global: kept [['B1_lookup', 'B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['B1_lookup', 'B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B1_lookup_naive', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B1_lookup_norm', 'M4_lgbm', 'M5_lstm', 'M6_moe']]
+  top4/global: anchor [['B1_lookup', 'M4_lgbm', 'M6_moe'], ['B1_lookup', 'B1_lookup_norm', 'M4_lgbm', 'M6_moe'], ['M4_lgbm', 'M5_lstm'], ['B1_lookup_naive', 'M4_lgbm', 'M5_lstm'], ['M4_lgbm', 'M5_lstm', 'M6_moe'], ['M4_lgbm', 'M5_lstm']]  s [0.0, 0.0, 0.35, 0.7, 0.9, 0.15]
+  all11/best: kept [['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'], ['B0_weekday', 'B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M1a_ols_main', 'M1b_ridge', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe']]
+  all11/best: anchor [['M4_lgbm'], ['M4_lgbm'], ['M4_lgbm'], ['M4_lgbm'], ['M4_lgbm'], ['M4_lgbm']]  s [0.55, 0.05, 0.7, 0.0, 0.35, 0.05]
+
+total 54.6s

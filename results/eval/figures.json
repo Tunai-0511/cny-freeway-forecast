@@ -1,0 +1,344 @@
+{
+ "fitcheck_fig": true,
+ "hybrid_fig": true,
+ "pred_actual": {
+  "holiday": "2026春節",
+  "model": "HYB",
+  "N1_TPE_TXG": {
+   "actual_max": 170.3,
+   "actual_max_t": "2026-02-17 15:00",
+   "pred_max": 149.4,
+   "pred_max_t": "2026-02-17 13:00",
+   "pred_at_actual_max": 142.8,
+   "lookup_at_actual_max": 167.3,
+   "mae": 4.6,
+   "mae_lookup": 3.96
+  },
+  "N1_TXG_TPE": {
+   "actual_max": 200.1,
+   "actual_max_t": "2026-02-19 18:00",
+   "pred_max": 189.4,
+   "pred_max_t": "2026-02-20 17:00",
+   "pred_at_actual_max": 168.8,
+   "lookup_at_actual_max": 196.9,
+   "mae": 4.43,
+   "mae_lookup": 5.0
+  }
+ },
+ "cost": [
+  {
+   "model": "B0_weekday",
+   "seconds": 0.1,
+   "mae": 8.247
+  },
+  {
+   "model": "B1_lookup_naive",
+   "seconds": 0.23,
+   "mae": 5.659
+  },
+  {
+   "model": "B1_lookup",
+   "seconds": 0.23,
+   "mae": 4.675
+  },
+  {
+   "model": "B1_lookup_norm",
+   "seconds": 0.22,
+   "mae": 5.204
+  },
+  {
+   "model": "M1a_ols_main",
+   "seconds": 0.99,
+   "mae": 10.336
+  },
+  {
+   "model": "M1b_ridge",
+   "seconds": 3.41,
+   "mae": 4.951
+  },
+  {
+   "model": "M2_knn",
+   "seconds": 0.72,
+   "mae": 5.457
+  },
+  {
+   "model": "M3_kmeans",
+   "seconds": 7.35,
+   "mae": 6.892
+  },
+  {
+   "model": "M4_lgbm",
+   "seconds": 9.86,
+   "mae": 5.324
+  },
+  {
+   "model": "M5_lstm",
+   "seconds": 625.26,
+   "mae": 4.903
+  },
+  {
+   "model": "M6_moe",
+   "seconds": 32.49,
+   "mae": 5.247
+  },
+  {
+   "model": "ENS",
+   "seconds": 42.57,
+   "mae": 5.061
+  },
+  {
+   "model": "HYB",
+   "seconds": 23.0,
+   "mae": 5.159
+  }
+ ],
+ "moe_k": {
+  "selected_K": 1,
+  "same_cfg": {
+   "mode": "resid",
+   "rinit": "mean",
+   "scope": "win",
+   "feats": "all",
+   "H": 32,
+   "Hg": 32,
+   "lr": 0.003,
+   "wd": 0.1,
+   "bal": 0.01,
+   "drop": 0.0,
+   "loss": "log",
+   "km_init": true,
+   "refit": true,
+   "nb": 5,
+   "pre_ep": 60,
+   "max_ep": 300,
+   "patience": 30
+  },
+  "rows": [
+   {
+    "K": 1,
+    "mae": 6.212388796533922,
+    "mae_day": 7.870279794642709,
+    "trial": "M6_moe_t08"
+   },
+   {
+    "K": 3,
+    "mae": 7.027478201681664,
+    "mae_day": 9.006973158185128,
+    "trial": "M6_moe_t09"
+   },
+   {
+    "K": 6,
+    "mae": 6.463898193597116,
+    "mae_day": 8.178849902112292,
+    "trial": "M6_moe_t05"
+   },
+   {
+    "K": 10,
+    "mae": 6.521796644975444,
+    "mae_day": 8.25496759100989,
+    "trial": "M6_moe_t10"
+   }
+  ]
+ },
+ "moe_fig": null,
+ "importance_top": [
+  {
+   "feature": "base_lift",
+   "label": "查表值－平常水準",
+   "share": 0.12834900537823904
+  },
+  {
+   "feature": "base",
+   "label": "查表值",
+   "share": 0.11976484868329054
+  },
+  {
+   "feature": "corridor",
+   "label": "路線",
+   "share": 0.10598582229723882
+  },
+  {
+   "feature": "hol_day_frac",
+   "label": "連假進行到幾成",
+   "share": 0.09807071854123037
+  },
+  {
+   "feature": "wd_sin",
+   "label": "星期（週期編碼 sin）",
+   "share": 0.05819512715187052
+  },
+  {
+   "feature": "rel_start_c",
+   "label": "距連假第一天幾天",
+   "share": 0.053569737733021976
+  },
+  {
+   "feature": "fest_day_c",
+   "label": "初一是連假第幾天",
+   "share": 0.048303874565654506
+  },
+  {
+   "feature": "hol_len_c",
+   "label": "連假長度",
+   "share": 0.04521070762202739
+  },
+  {
+   "feature": "rel_end_c",
+   "label": "距連假最後一天幾天",
+   "share": 0.04466083703569352
+  },
+  {
+   "feature": "y_ref",
+   "label": "平常同時段水準",
+   "share": 0.04121826307760862
+  },
+  {
+   "feature": "qingming",
+   "label": "清明連假",
+   "share": 0.037446915422823836
+  },
+  {
+   "feature": "fest_off_c",
+   "label": "距初一幾天",
+   "share": 0.03666200634618933
+  },
+  {
+   "feature": "hour",
+   "label": "出發時刻",
+   "share": 0.028273257654943148
+  },
+  {
+   "feature": "is_sun",
+   "label": "週日",
+   "share": 0.021978984257215
+  },
+  {
+   "feature": "wd_cos",
+   "label": "星期（週期編碼 cos）",
+   "share": 0.021977013222109557
+  },
+  {
+   "feature": "h_cos",
+   "label": "出發時刻（cos）",
+   "share": 0.01926915995158308
+  },
+  {
+   "feature": "h_sin",
+   "label": "出發時刻（sin）",
+   "share": 0.017631609927189644
+  },
+  {
+   "feature": "is_last",
+   "label": "連假最後一天",
+   "share": 0.012994940750895453
+  },
+  {
+   "feature": "is_off",
+   "label": "放假日",
+   "share": 0.010515887415008146
+  },
+  {
+   "feature": "is_first",
+   "label": "連假第一天",
+   "share": 0.01032225887446866
+  },
+  {
+   "feature": "is_fri",
+   "label": "週五",
+   "share": 0.006708555785078421
+  },
+  {
+   "feature": "h_sin2",
+   "label": "出發時刻（sin 2倍頻）",
+   "share": 0.005764487042953954
+  },
+  {
+   "feature": "in_hol",
+   "label": "連假期間",
+   "share": 0.00553767388360617
+  },
+  {
+   "feature": "is_sat",
+   "label": "週六",
+   "share": 0.0047483282704843185
+  },
+  {
+   "feature": "cny_core",
+   "label": "春節（最後一天以前）",
+   "share": 0.0042999648911536785
+  },
+  {
+   "feature": "h_cos2",
+   "label": "出發時刻（cos 2倍頻）",
+   "share": 0.004053066966320212
+  },
+  {
+   "feature": "is_pre",
+   "label": "連假前幾天",
+   "share": 0.003888882840933918
+  },
+  {
+   "feature": "is_post",
+   "label": "收假後幾天",
+   "share": 0.002727488733733394
+  },
+  {
+   "feature": "is_mon",
+   "label": "週一",
+   "share": 0.001172836417946535
+  },
+  {
+   "feature": "makeup",
+   "label": "補班日",
+   "share": 0.0003677883528053127
+  },
+  {
+   "feature": "cny",
+   "label": "春節",
+   "share": 0.0003299509066829349
+  },
+  {
+   "feature": "in_win",
+   "label": "在連假前後窗口內",
+   "share": 0.0
+  },
+  {
+   "feature": "worker_off",
+   "label": "只有勞工放假",
+   "share": 0.0
+  },
+  {
+   "feature": "single_hol",
+   "label": "單日放假",
+   "share": 0.0
+  },
+  {
+   "feature": "near_single",
+   "label": "單日假前後",
+   "share": 0.0
+  }
+ ],
+ "m4_shrink": {
+  "valid": {
+   "need_slope": -0.053763326248176264,
+   "need_top10_pct": 0.9318511370524973,
+   "need_rest_pct": 0.11664628219512085,
+   "slope": -0.04025027868226575,
+   "corr_top10_pct": -0.3916459244313941,
+   "corr_rest_pct": 0.1451557993643826
+  },
+  "test": {
+   "need_slope": -0.023399688714599506,
+   "need_top10_pct": -1.159580787223713,
+   "need_rest_pct": -0.6448464257077346,
+   "slope": -0.10272842970446433,
+   "corr_top10_pct": -3.570687769230474,
+   "corr_rest_pct": 0.17112536339671802
+  },
+  "train": {
+   "need_slope": -0.06842361070668601,
+   "need_top10_pct": -1.0869963057713372,
+   "need_rest_pct": 0.003913121490106697
+  }
+ }
+}

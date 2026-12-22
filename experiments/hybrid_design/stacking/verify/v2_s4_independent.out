@@ -1,0 +1,62 @@
+
+== S4 independent (exact simplex solver): nested MAE 5.7951  mae_day 7.3304  bias -1.9139  n 11076   (M4 on same rows 5.8175 / 7.3564 / -2.0658)
+   2023中秋: nested 6.707  M4 6.767  diff -0.060   picked w=1 lam=0.2 (inner 5.6516, gap to 2nd 0.00116)
+   2023國慶: nested 4.189  M4 4.244  diff -0.055   picked w=1 lam=0.1 (inner 6.0860, gap to 2nd 0.00341)
+   2024元旦: nested 4.982  M4 4.912  diff +0.069   picked w=1 lam=0.2 (inner 5.9423, gap to 2nd 0.00083)
+   2024春節: nested 6.666  M4 6.723  diff -0.057   picked w=1 lam=0.2 (inner 5.5380, gap to 2nd 0.00360)
+   2024清明: nested 7.210  M4 7.186  diff +0.024   picked w=1 lam=0.2 (inner 5.4830, gap to 2nd 0.01212)
+   2024端午: nested 4.540  M4 4.590  diff -0.050   picked w=1 lam=0.2 (inner 6.0210, gap to 2nd 0.00009)
+   per-holiday diffs [-0.06, -0.055, 0.069, -0.057, 0.024, -0.05]  mean -0.0215  sd 0.0549  t -0.96  wins 4/6  exact sign-flip p one-sided 0.188, two-sided 0.375
+   max |my nested - their nested| (log y) = 2.49e-08;  their reported nested MAE 5.7951
+   their per-fold picks: ['w=1,lam=0.2', 'w=1,lam=0.1', 'w=1,lam=0.2', 'w=1,lam=0.2', 'w=1,lam=0.2', 'w=1,lam=0.2']
+   fold 2023中秋 effective weights {'B1_lookup_naive': np.float64(0.0317), 'M1a_ols_main': np.float64(0.0023), 'M3_kmeans': np.float64(0.0065), 'M4_lgbm': np.float64(0.9595)}  eff. intercept +0.0021
+   fold 2023國慶 effective weights {'B1_lookup_naive': np.float64(0.0159), 'M1b_ridge': np.float64(0.0116), 'M2_knn': np.float64(0.0073), 'M4_lgbm': np.float64(0.9653)}  eff. intercept +0.0017
+   fold 2024元旦 effective weights {'B1_lookup_naive': np.float64(0.022), 'M2_knn': np.float64(0.0241), 'M4_lgbm': np.float64(0.9539)}  eff. intercept +0.0034
+   fold 2024春節 effective weights {'B1_lookup_naive': np.float64(0.0548), 'M1a_ols_main': np.float64(0.0099), 'M2_knn': np.float64(0.0163), 'M4_lgbm': np.float64(0.919)}  eff. intercept +0.0024
+   fold 2024清明 effective weights {'B1_lookup_naive': np.float64(0.0196), 'M1b_ridge': np.float64(0.0141), 'M2_knn': np.float64(0.043), 'M3_kmeans': np.float64(0.0013), 'M4_lgbm': np.float64(0.922)}  eff. intercept +0.0031
+   fold 2024端午 effective weights {'B1_lookup_naive': np.float64(0.0291), 'M1b_ridge': np.float64(0.008), 'M2_knn': np.float64(0.0219), 'M3_kmeans': np.float64(0.0), 'M4_lgbm': np.float64(0.941)}  eff. intercept +0.0030
+
+final all-6 fit (w=1): convex mix {'B1_lookup_naive': np.float64(0.1468), 'M1b_ridge': np.float64(0.0075), 'M2_knn': np.float64(0.1165), 'M4_lgbm': np.float64(0.7292)} intercept +0.0144
+LOHO-6 grid (MAE, w, lam): [(np.float64(5.7892), '1', 0.2), (np.float64(5.7961), '1', 0.1), (np.float64(5.797), '1', 0.3), (np.float64(5.8095), 'tt', 0.1)]
+
+== S2 independent (all 11 models): nested MAE 5.8033  mae_day 7.3439  bias -1.9326  n 11076   (M4 on same rows 5.8175 / 7.3564 / -2.0658)
+   2023中秋: nested 6.707  M4 6.767  diff -0.060   picked w=1 lam=0.2 (inner 5.6515, gap to 2nd 0.00121)
+   2023國慶: nested 4.184  M4 4.244  diff -0.060   picked w=1 lam=0.1 (inner 6.0886, gap to 2nd 0.00656)
+   2024元旦: nested 4.979  M4 4.912  diff +0.066   picked w=1 lam=0.2 (inner 5.9471, gap to 2nd 0.00426)
+   2024春節: nested 6.673  M4 6.723  diff -0.051   picked w=1 lam=0.1 (inner 5.5509, gap to 2nd 0.00390)
+   2024清明: nested 7.206  M4 7.186  diff +0.020   picked w=1 lam=0.2 (inner 5.4843, gap to 2nd 0.01278)
+   2024端午: nested 4.596  M4 4.590  diff +0.005   picked w=1 lam=0.2 (inner 6.0068, gap to 2nd 0.00775)
+   per-holiday diffs [-0.06, -0.06, 0.066, -0.051, 0.02, 0.005]  mean -0.0130  sd 0.0521  t -0.61  wins 3/6  exact sign-flip p one-sided 0.312, two-sided 0.625
+
+== anchor check: best single base model by pooled MAE on the 5 training holidays of each outer fold
+   outer 2023中秋: M4_lgbm 5.665, B1_lookup_norm 6.111, M6_moe 6.134
+   outer 2023國慶: M4_lgbm 6.106, M6_moe 6.391, B1_lookup_norm 6.398
+   outer 2024元旦: M4_lgbm 5.984, M6_moe 6.455, B1_lookup_norm 6.508
+   outer 2024春節: M4_lgbm 5.555, M6_moe 5.896, B1_lookup_naive 5.959
+   outer 2024清明: M4_lgbm 5.531, M6_moe 5.757, B1_lookup_norm 5.878
+   outer 2024端午: M4_lgbm 6.039, M5_lstm 6.095, M6_moe 6.467
+
+== S4 without intercept (pure mixing, no shift): nested MAE 5.8017  mae_day 7.3360  bias -2.1699  n 11076   (M4 on same rows 5.8175 / 7.3564 / -2.0658)
+   2023中秋: nested 6.764  M4 6.767  diff -0.003   picked w=1 lam=0.2 (inner 5.6510, gap to 2nd 0.00245)
+   2023國慶: nested 4.196  M4 4.244  diff -0.048   picked w=1 lam=0.2 (inner 6.0799, gap to 2nd 0.00449)
+   2024元旦: nested 4.854  M4 4.912  diff -0.058   picked w=1 lam=0.2 (inner 5.9755, gap to 2nd 0.00050)
+   2024春節: nested 6.681  M4 6.723  diff -0.042   picked w=1 lam=0.1 (inner 5.5506, gap to 2nd 0.00102)
+   2024清明: nested 7.257  M4 7.186  diff +0.071   picked w=1 lam=0.3 (inner 5.4752, gap to 2nd 0.00512)
+   2024端午: nested 4.578  M4 4.590  diff -0.012   picked w=1 lam=0.2 (inner 6.0157, gap to 2nd 0.00209)
+   per-holiday diffs [-0.003, -0.048, -0.058, -0.042, 0.071, -0.012]  mean -0.0153  sd 0.0472  t -0.79  wins 5/6  exact sign-flip p one-sided 0.250, two-sided 0.500
+
+== M4 + lam * mean log residual (shift only, nested): nested MAE 5.8401  mae_day 7.3817  bias -1.9570  n 11076   (M4 on same rows 5.8175 / 7.3564 / -2.0658)
+   2023中秋: nested 6.767  M4 6.767  diff +0.000   picked w=1 lam=0.0 (inner 5.6646, gap to 2nd 0.00000)
+   2023國慶: nested 4.244  M4 4.244  diff +0.000   picked w=1 lam=0.0 (inner 6.1057, gap to 2nd 0.00000)
+   2024元旦: nested 5.035  M4 4.912  diff +0.123   picked w=1 lam=0.2 (inner 5.9608, gap to 2nd 0.00072)
+   2024春節: nested 6.739  M4 6.723  diff +0.016   picked w=tt lam=0.1 (inner 5.5520, gap to 2nd 0.00222)
+   2024清明: nested 7.186  M4 7.186  diff +0.000   picked w=1 lam=0.0 (inner 5.5309, gap to 2nd 0.00000)
+   2024端午: nested 4.590  M4 4.590  diff +0.000   picked w=1 lam=0.0 (inner 6.0394, gap to 2nd 0.00000)
+   per-holiday diffs [0.0, 0.0, 0.123, 0.016, 0.0, 0.0]  mean +0.0231  sd 0.0493  t +1.15  wins 0/6  exact sign-flip p one-sided 1.000, two-sided 0.500
+
+== S4 forward-in-time (train on earlier validation holidays only; inner LOHO among them): nested MAE 5.9567  mae_day 7.4504  bias -1.6726  n 7826   (M4 on same rows 5.9759 / 7.4783 / -1.7614)
+   2024元旦: nested 4.903  M4 4.912  diff -0.009   picked w=1 lam=0.2 (inner 5.3577, gap to 2nd 0.00171)
+   2024春節: nested 6.675  M4 6.723  diff -0.048   picked w=tt lam=0.2 (inner 5.1738, gap to 2nd 0.00362)
+   2024清明: nested 7.223  M4 7.186  diff +0.037   picked w=1 lam=0.2 (inner 5.7080, gap to 2nd 0.00039)
+   2024端午: nested 4.540  M4 4.590  diff -0.050   picked w=1 lam=0.2 (inner 6.0210, gap to 2nd 0.00009)
+   per-holiday diffs [-0.009, -0.048, 0.037, -0.05]  mean -0.0177  sd 0.0412  t -0.86  wins 3/4  exact sign-flip p one-sided 0.188, two-sided 0.375

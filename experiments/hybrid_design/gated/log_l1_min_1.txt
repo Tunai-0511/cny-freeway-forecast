@@ -1,0 +1,23 @@
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024春節 experts=['B1_lookup_naive', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm'] elapsed 31s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024清明 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 55s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 78s
+[l1_min_s] T=2023中秋+2023國慶+2024春節+2024清明 experts=['B1_lookup_naive', 'M3_kmeans', 'M4_lgbm', 'M5_lstm'] elapsed 106s
+[l1_min_s] T=2023中秋+2023國慶+2024春節+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M5_lstm', 'M6_moe'] elapsed 141s
+[l1_min_s] T=2023中秋+2023國慶+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 174s
+[l1_min_s] T=2023中秋+2024元旦+2024春節+2024清明 experts=['B1_lookup_naive', 'M4_lgbm', 'M5_lstm'] elapsed 207s
+[l1_min_s] T=2023中秋+2024元旦+2024春節+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm', 'M6_moe'] elapsed 241s
+[l1_min_s] T=2023中秋+2024元旦+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 266s
+[l1_min_s] T=2023中秋+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm', 'M6_moe'] elapsed 298s
+[l1_min_s] T=2023國慶+2024元旦+2024春節+2024清明 experts=['B1_lookup_naive', 'M3_kmeans', 'M4_lgbm', 'M5_lstm'] elapsed 330s
+[l1_min_s] T=2023國慶+2024元旦+2024春節+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M6_moe'] elapsed 367s
+[l1_min_s] T=2023國慶+2024元旦+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm'] elapsed 392s
+[l1_min_s] T=2023國慶+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'M3_kmeans', 'M4_lgbm'] elapsed 419s
+[l1_min_s] T=2024元旦+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'B1_lookup', 'B1_lookup_norm', 'M4_lgbm'] elapsed 451s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024清明 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 493s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm', 'M6_moe'] elapsed 543s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 576s
+[l1_min_s] T=2023中秋+2023國慶+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 615s
+[l1_min_s] T=2023中秋+2024元旦+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm', 'M6_moe'] elapsed 659s
+[l1_min_s] T=2023國慶+2024元旦+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'B1_lookup', 'M2_knn', 'M3_kmeans', 'M4_lgbm', 'M6_moe'] elapsed 703s
+[l1_min_s] T=2023中秋+2023國慶+2024元旦+2024春節+2024清明+2024端午 experts=['B1_lookup_naive', 'M2_knn', 'M4_lgbm', 'M5_lstm'] elapsed 737s
+[l1_min_s] done in 737s

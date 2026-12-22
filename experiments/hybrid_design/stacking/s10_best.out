@@ -1,0 +1,116 @@
+
+==================== S4_l2_convex_shrunk_to_M4_cheap
+nested MAE 5.795 (M4 5.818, diff -0.022)  mae_day 7.330 (M4 7.356)  bias -1.914 (M4 -2.066)
+holiday        n   nested       M4     diff
+2023中秋      1536    6.707    6.767   -0.060
+2023國慶      1714    4.189    4.244   -0.055
+2024元旦      1722    4.982    4.912   +0.069
+2024春節      2490    6.666    6.723   -0.057
+2024清明      1918    7.210    7.186   +0.024
+2024端午      1696    4.540    4.590   -0.050
+beats M4 on 4/6 holidays; mean per-holiday diff -0.021, sd 0.055, se 0.022  (t = -0.96)
+  direction S (返鄉)       nested 5.577  M4 5.626  diff -0.049
+  direction N (收假)       nested 6.014  M4 6.010  diff +0.004
+chosen hyperparameters per outer fold (fit on the other 5 holidays):
+  outer 2023中秋: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.1584, 'M1a_ols_main': 0.0116, 'M3_kmeans': 0.0323, 'M4_lgbm': 0.7976}, 'mix_intercept': 0.0106, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0317, 'M1a_ols_main': 0.0023, 'M3_kmeans': 0.0065, 'M4_lgbm': 0.9595}, 'effective_intercept': 0.0021}
+  outer 2023國慶: w=1,lam=0.1
+      {'convex_mix': {'B1_lookup_naive': 0.1585, 'M1b_ridge': 0.116, 'M2_knn': 0.0725, 'M4_lgbm': 0.653}, 'mix_intercept': 0.0172, 'lam': 0.1, 'effective_weights': {'B1_lookup_naive': 0.0159, 'M1b_ridge': 0.0116, 'M2_knn': 0.0073, 'M4_lgbm': 0.9653}, 'effective_intercept': 0.0017}
+  outer 2024元旦: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.1102, 'M2_knn': 0.1203, 'M4_lgbm': 0.7695}, 'mix_intercept': 0.0171, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.022, 'M2_knn': 0.0241, 'M4_lgbm': 0.9539}, 'effective_intercept': 0.0034}
+  outer 2024春節: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.2739, 'M1a_ols_main': 0.0495, 'M2_knn': 0.0816, 'M4_lgbm': 0.595}, 'mix_intercept': 0.0121, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0548, 'M1a_ols_main': 0.0099, 'M2_knn': 0.0163, 'M4_lgbm': 0.919}, 'effective_intercept': 0.0024}
+  outer 2024清明: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.098, 'M1b_ridge': 0.0703, 'M2_knn': 0.2149, 'M3_kmeans': 0.0067, 'M4_lgbm': 0.6101}, 'mix_intercept': 0.0157, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0196, 'M1b_ridge': 0.0141, 'M2_knn': 0.043, 'M3_kmeans': 0.0013, 'M4_lgbm': 0.922}, 'effective_intercept': 0.0031}
+  outer 2024端午: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.1455, 'M1b_ridge': 0.04, 'M2_knn': 0.1096, 'M3_kmeans': 0.0001, 'M4_lgbm': 0.7049}, 'mix_intercept': 0.015, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0291, 'M1b_ridge': 0.008, 'M2_knn': 0.0219, 'M4_lgbm': 0.941}, 'effective_intercept': 0.003}
+final fit on all 6 holidays (hyperparameters by LOHO-6, LOHO-6 MAE 5.789): w=1,lam=0.2
+  {'convex_mix': {'B1_lookup_naive': 0.1468, 'M1b_ridge': 0.0075, 'M2_knn': 0.1165, 'M4_lgbm': 0.7292}, 'mix_intercept': 0.0144, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0294, 'M1b_ridge': 0.0015, 'M2_knn': 0.0233, 'M4_lgbm': 0.9458}, 'effective_intercept': 0.0029}
+meta-model fit time on all 6: 0.00s; whole nested run 0s
+
+==================== S2_l2_convex_shrunk_to_M4
+nested MAE 5.803 (M4 5.818, diff -0.014)  mae_day 7.344 (M4 7.356)  bias -1.933 (M4 -2.066)
+holiday        n   nested       M4     diff
+2023中秋      1536    6.707    6.767   -0.060
+2023國慶      1714    4.184    4.244   -0.060
+2024元旦      1722    4.979    4.912   +0.066
+2024春節      2490    6.673    6.723   -0.051
+2024清明      1918    7.206    7.186   +0.020
+2024端午      1696    4.596    4.590   +0.005
+beats M4 on 3/6 holidays; mean per-holiday diff -0.013, sd 0.052, se 0.021  (t = -0.61)
+  direction S (返鄉)       nested 5.603  M4 5.626  diff -0.023
+  direction N (收假)       nested 6.004  M4 6.010  diff -0.005
+chosen hyperparameters per outer fold (fit on the other 5 holidays):
+  outer 2023中秋: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.1584, 'M1a_ols_main': 0.0116, 'M3_kmeans': 0.0323, 'M4_lgbm': 0.7976}, 'mix_intercept': 0.0106, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0317, 'M1a_ols_main': 0.0023, 'M3_kmeans': 0.0065, 'M4_lgbm': 0.9595}, 'effective_intercept': 0.0021}
+  outer 2023國慶: w=1,lam=0.1
+      {'convex_mix': {'B1_lookup_naive': 0.1655, 'M1b_ridge': 0.0315, 'M2_knn': 0.0523, 'M4_lgbm': 0.5243, 'M5_lstm': 0.2264}, 'mix_intercept': 0.0181, 'lam': 0.1, 'effective_weights': {'B1_lookup_naive': 0.0165, 'M1b_ridge': 0.0032, 'M2_knn': 0.0052, 'M4_lgbm': 0.9524, 'M5_lstm': 0.0226}, 'effective_intercept': 0.0018}
+  outer 2024元旦: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.1161, 'M2_knn': 0.0714, 'M4_lgbm': 0.6086, 'M5_lstm': 0.2039}, 'mix_intercept': 0.0183, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0232, 'M2_knn': 0.0143, 'M4_lgbm': 0.9217, 'M5_lstm': 0.0408}, 'effective_intercept': 0.0037}
+  outer 2024春節: w=1,lam=0.1
+      {'convex_mix': {'B1_lookup_naive': 0.2654, 'M1a_ols_main': 0.0655, 'M2_knn': 0.0388, 'M4_lgbm': 0.4685, 'M5_lstm': 0.1619}, 'mix_intercept': 0.0124, 'lam': 0.1, 'effective_weights': {'B1_lookup_naive': 0.0265, 'M1a_ols_main': 0.0065, 'M2_knn': 0.0039, 'M4_lgbm': 0.9468, 'M5_lstm': 0.0162}, 'effective_intercept': 0.0012}
+  outer 2024清明: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.0972, 'M2_knn': 0.1747, 'M3_kmeans': 0.0227, 'M4_lgbm': 0.4515, 'M5_lstm': 0.2539}, 'mix_intercept': 0.0173, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0194, 'M2_knn': 0.0349, 'M3_kmeans': 0.0045, 'M4_lgbm': 0.8903, 'M5_lstm': 0.0508}, 'effective_intercept': 0.0035}
+  outer 2024端午: w=1,lam=0.2
+      {'convex_mix': {'B1_lookup_naive': 0.15, 'M2_knn': 0.0641, 'M3_kmeans': 0.0078, 'M4_lgbm': 0.5327, 'M5_lstm': 0.2453}, 'mix_intercept': 0.0149, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.03, 'M2_knn': 0.0128, 'M3_kmeans': 0.0016, 'M4_lgbm': 0.9065, 'M5_lstm': 0.0491}, 'effective_intercept': 0.003}
+final fit on all 6 holidays (hyperparameters by LOHO-6, LOHO-6 MAE 5.792): w=1,lam=0.2
+  {'convex_mix': {'B1_lookup_naive': 0.1503, 'M2_knn': 0.0801, 'M4_lgbm': 0.5895, 'M5_lstm': 0.1802}, 'mix_intercept': 0.0153, 'lam': 0.2, 'effective_weights': {'B1_lookup_naive': 0.0301, 'M2_knn': 0.016, 'M4_lgbm': 0.9179, 'M5_lstm': 0.036}, 'effective_intercept': 0.0031}
+meta-model fit time on all 6: 0.00s; whole nested run 0s
+
+==================== D1_lgbm_resid_l1
+nested MAE 5.823 (M4 5.818, diff +0.006)  mae_day 7.422 (M4 7.356)  bias -1.881 (M4 -2.066)
+holiday        n   nested       M4     diff
+2023中秋      1536    6.665    6.767   -0.102
+2023國慶      1714    4.479    4.244   +0.236
+2024元旦      1722    4.949    4.912   +0.037
+2024春節      2490    6.643    6.723   -0.080
+2024清明      1918    7.160    7.186   -0.026
+2024端午      1696    4.592    4.590   +0.002
+beats M4 on 3/6 holidays; mean per-holiday diff +0.011, sd 0.122, se 0.050  (t = +0.22)
+  direction S (返鄉)       nested 5.614  M4 5.626  diff -0.012
+  direction N (收假)       nested 6.034  M4 6.010  diff +0.024
+chosen hyperparameters per outer fold (fit on the other 5 holidays):
+  outer 2023中秋: obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=50
+      {'top_gain_share': {'d_M2_knn': 0.36, 'd_B1_lookup_naive': 0.234, 'yh_B1_lookup_naive': 0.104, 'yh_M4_lgbm': 0.076, 'd_B1_lookup': 0.036, 'd_M1b_ridge': 0.031, 'yh_M3_kmeans': 0.029, 'd_M6_moe': 0.026, 'yh_B1_lookup': 0.022, 'd_M5_lstm': 0.02, 'yh_B1_lookup_norm': 0.015, 'yh_M1b_ridge': 0.012}}
+  outer 2023國慶: obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=150
+      {'top_gain_share': {'d_M2_knn': 0.271, 'd_B1_lookup_naive': 0.167, 'yh_B1_lookup_naive': 0.086, 'd_M5_lstm': 0.08, 'd_B0_weekday': 0.052, 'yh_B1_lookup': 0.039, 'yh_B0_weekday': 0.036, 'd_B1_lookup_norm': 0.035, 'd_M1a_ols_main': 0.034, 'yh_M3_kmeans': 0.032, 'd_B1_lookup': 0.03, 'd_M3_kmeans': 0.026}}
+  outer 2024元旦: obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30
+      {'top_gain_share': {'d_M2_knn': 0.316, 'yh_B1_lookup_naive': 0.109, 'd_B1_lookup_naive': 0.078, 'ref_mid': 0.065, 'yh_M6_moe': 0.057, 'd_M1b_ridge': 0.055, 'holiday_day': 0.038, 'd_B1_lookup': 0.037, 'weekday': 0.026, 'rel_end': 0.022, 'days_to_end': 0.021, 'ref_start_wd': 0.019}}
+  outer 2024春節: obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30
+      {'top_gain_share': {'d_M2_knn': 0.335, 'd_B1_lookup_naive': 0.142, 'd_M1b_ridge': 0.067, 'd_M5_lstm': 0.046, 'ref_mid': 0.045, 'route_code': 0.043, 'd_B1_lookup': 0.041, 'yh_B1_lookup_naive': 0.028, 'days_to_end': 0.028, 'length_km': 0.024, 'rel_end': 0.023, 'holiday_day': 0.022}}
+  outer 2024清明: obj=l1,leaves=15,mdl=500,w=1,ctx=True,k=30
+      {'top_gain_share': {'d_M2_knn': 0.484, 'yh_B1_lookup_naive': 0.084, 'd_M1b_ridge': 0.059, 'd_B1_lookup_naive': 0.053, 'd_B1_lookup': 0.045, 'yh_M2_knn': 0.043, 'rel_end': 0.036, 'd_M5_lstm': 0.019, 'ref_mid': 0.017, 'yh_B1_lookup': 0.017, 'festival_offset': 0.017, 'days_to_end': 0.016}}
+  outer 2024端午: obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30
+      {'top_gain_share': {'d_B1_lookup_naive': 0.402, 'd_M2_knn': 0.29, 'yh_M1b_ridge': 0.06, 'yh_B1_lookup_naive': 0.042, 'yh_B0_weekday': 0.037, 'd_M1b_ridge': 0.035, 'd_M5_lstm': 0.027, 'yh_M3_kmeans': 0.025, 'd_B1_lookup': 0.021, 'yh_M2_knn': 0.018, 'yh_M4_lgbm': 0.017, 'd_B1_lookup_norm': 0.01}}
+final fit on all 6 holidays (hyperparameters by LOHO-6, LOHO-6 MAE 5.770): obj=l1,leaves=7,mdl=500,w=1,ctx=False,k=30
+  {'top_gain_share': {'d_M2_knn': 0.481, 'd_B1_lookup_naive': 0.161, 'yh_B1_lookup_naive': 0.134, 'd_M1b_ridge': 0.05, 'd_B1_lookup': 0.035, 'yh_M4_lgbm': 0.025, 'yh_B1_lookup': 0.021, 'd_M5_lstm': 0.018, 'yh_M3_kmeans': 0.017, 'd_M1a_ols_main': 0.015, 'd_M6_moe': 0.015, 'yh_M6_moe': 0.008}}
+meta-model fit time on all 6: 0.11s; whole nested run 71s
+
+==================== BC_lad_convex_per_cong
+nested MAE 6.108 (M4 5.818, diff +0.290)  mae_day 7.820 (M4 7.356)  bias -2.127 (M4 -2.066)
+holiday        n   nested       M4     diff
+2023中秋      1536    6.412    6.767   -0.355
+2023國慶      1714    4.477    4.244   +0.234
+2024元旦      1722    5.315    4.912   +0.403
+2024春節      2490    7.375    6.723   +0.651
+2024清明      1918    7.390    7.186   +0.204
+2024端午      1696    4.975    4.590   +0.385
+beats M4 on 1/6 holidays; mean per-holiday diff +0.254, sd 0.338, se 0.138  (t = +1.84)
+  direction S (返鄉)       nested 5.851  M4 5.626  diff +0.225
+  direction N (收假)       nested 6.365  M4 6.010  diff +0.356
+chosen hyperparameters per outer fold (fit on the other 5 holidays):
+  outer 2023中秋: w=tt
+      {'groups': {0: {'w': {'B1_lookup_naive': 0.0626, 'B1_lookup': 0.4265, 'B1_lookup_norm': 0.1032, 'M1b_ridge': 0.1231, 'M2_knn': 0.0682, 'M4_lgbm': 0.2165}, 'intercept': 0.0054, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.2167, 'B1_lookup': 0.3939, 'M1b_ridge': 0.0259, 'M2_knn': 0.0694, 'M4_lgbm': 0.2701, 'M6_moe': 0.0241}, 'intercept': 0.0054, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.0015, 'M3_kmeans': 0.1367, 'M4_lgbm': 0.8255, 'M5_lstm': 0.0363}, 'intercept': 0.0211, 'sum_w': 1.0}}, 'cuts': {'cong': [0.0421, 0.1251]}}
+  outer 2023國慶: w=tt
+      {'groups': {0: {'w': {'B1_lookup_naive': 0.0666, 'B1_lookup': 0.3736, 'B1_lookup_norm': 0.1621, 'M1b_ridge': 0.1348, 'M2_knn': 0.1075, 'M4_lgbm': 0.1555}, 'intercept': 0.0051, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.2034, 'B1_lookup': 0.3411, 'M2_knn': 0.1225, 'M4_lgbm': 0.2646, 'M6_moe': 0.0685}, 'intercept': 0.0048, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.0099, 'M3_kmeans': 0.0588, 'M4_lgbm': 0.6001, 'M5_lstm': 0.3312}, 'intercept': 0.0338, 'sum_w': 1.0}}, 'cuts': {'cong': [0.0424, 0.1249]}}
+  outer 2024元旦: w=tt
+      {'groups': {0: {'w': {'B1_lookup_naive': 0.0566, 'B1_lookup': 0.3517, 'B1_lookup_norm': 0.086, 'M1b_ridge': 0.1227, 'M2_knn': 0.1215, 'M4_lgbm': 0.2615}, 'intercept': 0.0053, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.1593, 'B1_lookup': 0.2638, 'M2_knn': 0.0958, 'M4_lgbm': 0.365, 'M6_moe': 0.1161}, 'intercept': 0.0053, 'sum_w': 1.0}, 2: {'w': {'M3_kmeans': 0.1121, 'M4_lgbm': 0.5901, 'M5_lstm': 0.2978}, 'intercept': 0.0366, 'sum_w': 1.0}}, 'cuts': {'cong': [0.0389, 0.1225]}}
+  outer 2024春節: w=1
+      {'groups': {0: {'w': {'B1_lookup': 0.5269, 'B1_lookup_norm': 0.0306, 'M1a_ols_main': 0.0035, 'M1b_ridge': 0.068, 'M2_knn': 0.0731, 'M4_lgbm': 0.2958, 'M5_lstm': 0.0021}, 'intercept': 0.0041, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.1138, 'B1_lookup': 0.4245, 'B1_lookup_norm': 0.0744, 'M2_knn': 0.0394, 'M4_lgbm': 0.1637, 'M6_moe': 0.1843}, 'intercept': 0.0022, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.3475, 'M2_knn': 0.1068, 'M4_lgbm': 0.4692, 'M5_lstm': 0.0765}, 'intercept': 0.0088, 'sum_w': 1.0}}, 'cuts': {'cong': [0.0381, 0.1229]}}
+  outer 2024清明: w=1
+      {'groups': {0: {'w': {'B1_lookup_naive': 0.0305, 'B1_lookup': 0.4097, 'B1_lookup_norm': 0.0724, 'M1a_ols_main': 0.0041, 'M1b_ridge': 0.1085, 'M2_knn': 0.1347, 'M4_lgbm': 0.2265, 'M6_moe': 0.0136}, 'intercept': 0.0038, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.1306, 'B1_lookup': 0.332, 'M2_knn': 0.103, 'M4_lgbm': 0.2536, 'M5_lstm': 0.0366, 'M6_moe': 0.144}, 'intercept': 0.0021, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.0032, 'M2_knn': 0.1216, 'M3_kmeans': 0.0794, 'M4_lgbm': 0.5951, 'M5_lstm': 0.2008}, 'intercept': 0.0149, 'sum_w': 1.0}}, 'cuts': {'cong': [0.0386, 0.121]}}
+  outer 2024端午: w=tt
+      {'groups': {0: {'w': {'B1_lookup_naive': 0.0658, 'B1_lookup': 0.4223, 'B1_lookup_norm': 0.0736, 'M1a_ols_main': 0.0038, 'M1b_ridge': 0.0918, 'M2_knn': 0.108, 'M4_lgbm': 0.2347}, 'intercept': 0.0054, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.183, 'B1_lookup': 0.2476, 'M1b_ridge': 0.0312, 'M2_knn': 0.1095, 'M4_lgbm': 0.2174, 'M5_lstm': 0.2112}, 'intercept': 0.0033, 'sum_w': 1.0}, 2: {'w': {'M3_kmeans': 0.0147, 'M4_lgbm': 0.4527, 'M5_lstm': 0.5325}, 'intercept': 0.0192, 'sum_w': 1.0}}, 'cuts': {'cong': [0.039, 0.1223]}}
+final fit on all 6 holidays (hyperparameters by LOHO-6, LOHO-6 MAE 5.973): w=tt
+  {'groups': {0: {'w': {'B1_lookup_naive': 0.0291, 'B1_lookup': 0.4253, 'B1_lookup_norm': 0.0774, 'M1b_ridge': 0.1082, 'M2_knn': 0.1267, 'M4_lgbm': 0.2332}, 'intercept': 0.0052, 'sum_w': 1.0}, 1: {'w': {'B1_lookup_naive': 0.1879, 'B1_lookup': 0.3494, 'M1b_ridge': 0.0112, 'M2_knn': 0.1112, 'M4_lgbm': 0.2678, 'M6_moe': 0.0727}, 'intercept': 0.0052, 'sum_w': 1.0}, 2: {'w': {'B1_lookup_naive': 0.0305, 'M3_kmeans': 0.0595, 'M4_lgbm': 0.6293, 'M5_lstm': 0.2806}, 'intercept': 0.0287, 'sum_w': 1.0}}, 'cuts': {'cong': [0.04, 0.1231]}}
+meta-model fit time on all 6: 1.05s; whole nested run 26s

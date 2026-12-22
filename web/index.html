@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>幾點出門？2027 春節國道逐時預測</title>
+<meta name="description" content="2027 年春節 2/1–2/13，國道 8 條路線每小時出發預估要開多久，和建議幾點出門。">
+<meta name="theme-color" content="#1f2225">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6a4d'/%3E%3Crect x='5' y='17' width='5' height='10' rx='1' fill='%23eceeea'/%3E%3Crect x='13.5' y='8' width='5' height='19' rx='1' fill='%23e39383'/%3E%3Crect x='22' y='13' width='5' height='14' rx='1' fill='%23eceeea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="brand">
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0d6a4d"/><rect x="5" y="17" width="5" height="10" rx="1" fill="#eceeea"/><rect x="13.5" y="8" width="5" height="19" rx="1" fill="#e39383"/><rect x="22" y="13" width="5" height="14" rx="1" fill="#eceeea"/></svg>
+  <div class="name">
+    <h1>幾點出門</h1>
+    <p>2027 春節國道逐時預測</p>
+  </div>
+  <button type="button" id="btn-about" class="ghost">準不準？</button>
+</header>
+
+<section id="map" aria-labelledby="map-h">
+  <p class="map-hint" id="map-h">點地圖上的終點換路線，線的顏色是這個時刻出發有多塞</p>
+  <svg class="tw" role="group" aria-label="台灣國道地圖"></svg>
+  <div class="map-routes" role="radiogroup" aria-label="四條路，這個時刻出發要開多久"></div>
+  <p class="map-credit">地圖：內政部　國道位置：高速公路局</p>
+</section>
+
+<main id="board" aria-label="逐時表：一列是一天，一格是一個出發時刻">
+  <div class="sign" aria-hidden="true"><canvas></canvas></div>
+  <div class="sign-ptr" aria-hidden="true"></div>
+  <svg id="grid" tabindex="0" role="img" aria-describedby="now-text"></svg>
+  <div id="legend">
+    <ul class="levels" aria-label="格子顏色：行車時間是不塞時的幾倍"></ul>
+    <span class="lf"><i aria-hidden="true"></i>白天最快的時刻</span>
+    <span class="ln">格子裡是預估要開幾分鐘</span>
+  </div>
+  <div id="mapctl">
+    <button type="button" id="btn-num" aria-pressed="true" title="格子裡顯示預估分鐘">數字</button>
+    <button type="button" id="btn-help" aria-pressed="false" aria-label="使用說明" title="使用說明">?</button>
+  </div>
+  <div id="tips" role="dialog" aria-labelledby="tips-h" hidden>
+    <h2 id="tips-h">三件事先知道</h2>
+    <ol>
+      <li>一列是一天，往右是出發時刻。點任何一格，看那個時刻出發要開多久。</li>
+      <li>用滑桿換出發時刻，按日期換一天；方向鍵也可以。</li>
+      <li>下面的曲線是同一天的 24 個時刻，滑過去看數字。</li>
+    </ol>
+    <button type="button" class="ok">知道了</button>
+  </div>
+  <div id="tip" role="tooltip" hidden></div>
+</main>
+
+<aside id="panel" aria-label="選路線、日子和出發時刻">
+  <button type="button" class="grip" aria-expanded="false" aria-label="展開資訊面板"></button>
+  <section class="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h"><label for="ask-text">說說你的行程</label><small>AI 把這句話拆成路線、日子、時段，時間一律從預測表查</small></h2>
+    <form class="ask-form">
+      <textarea id="ask-text" rows="2" maxlength="200" enterkeyhint="send" placeholder="例如：初二下午從台北回高雄，晚上八點前要到"></textarea>
+      <button type="submit" class="go">幫我排時間</button>
+    </form>
+    <div class="ask-out" aria-live="polite" hidden>
+      <ul class="need" aria-label="聽到的需求"></ul>
+      <p class="ans"></p>
+      <div class="opts"></div>
+      <p class="ask-note"></p>
+    </div>
+  </section>
+
+  <section class="trip" aria-label="路線">
+    <div class="ends">
+      <div class="end from"><i aria-hidden="true"></i><small>出發</small><b></b></div>
+      <div class="end to"><i aria-hidden="true"></i><small>到達</small><b></b></div>
+      <button type="button" class="swap" aria-label="換方向">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v13M6 16l-3-3M6 16l3-3M14 17V4M14 4l-3 3M14 4l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>換方向</span>
+      </button>
+    </div>
+    <p class="trip-note"></p>
+    <div class="roads" role="radiogroup" aria-label="選一條路"></div>
+  </section>
+
+  <section class="now" id="now-text" aria-live="polite">
+    <p class="when"></p>
+    <p class="big"></p>
+    <p class="sub"></p>
+  </section>
+
+  <section class="hour">
+    <div class="hour-head"><label for="hour">出發時刻</label><output for="hour"></output></div>
+    <div class="slider">
+      <div class="strip" aria-hidden="true"></div>
+      <input type="range" id="hour" min="0" max="23" step="1" value="8">
+    </div>
+    <div class="ticks" aria-hidden="true"></div>
+  </section>
+
+  <section class="day">
+    <h2>哪一天<small>2/4 小年夜到 2/10 初五是春節連假</small></h2>
+    <div class="days" role="radiogroup" aria-label="選一天"></div>
+  </section>
+
+  <div class="map-slot"></div>
+  <div class="dock-slot"></div>
+
+  <section class="picks">
+    <h2>這一天怎麼選</h2>
+    <div class="cards"></div>
+  </section>
+
+  <section class="facts">
+    <p class="range"></p>
+    <p class="cmp"></p>
+    <p class="edge" hidden></p>
+    <h2>這一天 24 個出發時刻</h2>
+    <div class="mix" aria-hidden="true"></div>
+    <ul class="mix-key"></ul>
+    <p class="bands"></p>
+  </section>
+
+  <footer>
+    <button type="button" id="btn-about2" class="link">資料從哪裡來、預測準不準</button>
+  </footer>
+</aside>
+
+<section id="dock" aria-labelledby="dock-h">
+  <header>
+    <h2 id="dock-h"></h2>
+    <div class="tabs" role="tablist" aria-label="曲線要看什麼">
+      <button type="button" role="tab" data-tab="level" aria-selected="true">塞車程度</button>
+      <button type="button" role="tab" data-tab="band" aria-selected="false">八成範圍</button>
+      <button type="button" role="tab" data-tab="y24" aria-selected="false">和 2024 比</button>
+    </div>
+  </header>
+  <p class="readout"></p>
+  <div class="chart-wrap"><svg class="chart" role="img"></svg></div>
+</section>
+
+<section id="about" role="dialog" aria-modal="true" aria-labelledby="about-h" hidden>
+  <div class="about-box">
+    <header><h2 id="about-h">這個預測準不準？</h2><button type="button" class="close">關閉</button></header>
+    <div class="about-body"></div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

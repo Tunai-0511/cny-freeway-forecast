@@ -1,0 +1,39 @@
+
+### S3_lad_convex_shrunk_to_M4_cheap: rerun nested MAE 5.8410 (saved 5.8410); max |rerun - saved| nested = 0.00e+00; chosen ['w=1,lam=0.2', 'w=1,lam=0.2', 'w=1,lam=0.2', 'w=1,lam=0.5', 'w=1,lam=0.3', 'w=1,lam=0.2']
+   scramble 2023中秋: fold-0 inner scores max change 0.00e+00; fold-0 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.44e-02)  -> PASS
+   scramble 2023國慶: fold-1 inner scores max change 0.00e+00; fold-1 nested prediction max change 0.00e+00; same pick True; (other folds max change 8.78e-02)  -> PASS
+   scramble 2024元旦: fold-2 inner scores max change 0.00e+00; fold-2 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.77e-01)  -> PASS
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 2.51e-01)  -> PASS
+   scramble 2024清明: fold-4 inner scores max change 0.00e+00; fold-4 nested prediction max change 0.00e+00; same pick True; (other folds max change 9.29e-02)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 8.22e-02)  -> PASS
+   [418s]
+
+### BC_lad_convex_per_cong: rerun nested MAE 6.1078 (saved 6.1078); max |rerun - saved| nested = 0.00e+00; chosen ['w=tt', 'w=tt', 'w=tt', 'w=1', 'w=1', 'w=tt']
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 3.05e-01)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 3.51e-01)  -> PASS
+   [70s]
+
+### B_lasso_towardM4_x_cong: rerun nested MAE 5.9857 (saved 5.9857); max |rerun - saved| nested = 0.00e+00; chosen ['alpha=0.003,w=1', 'alpha=0.001,w=1', 'alpha=0.001,w=1', 'alpha=0.003,w=1', 'alpha=0.001,w=1', 'alpha=0.001,w=1']
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.47e-01)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.23e-01)  -> PASS
+   [41s]
+
+### B_ridge_towardM4_x_dir+hour+cong: rerun nested MAE 6.0518 (saved 6.0518); max |rerun - saved| nested = 0.00e+00; chosen ['alpha=100000,w=1', 'alpha=10000,w=1', 'alpha=100000,w=1', 'alpha=100000,w=1', 'alpha=100,w=1', 'alpha=100000,w=1']
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.72e-01)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.45e-01)  -> PASS
+   [7s]
+
+### C5_lad_minutes_nonneg: rerun nested MAE 6.0919 (saved 6.0919); max |rerun - saved| nested = 0.00e+00; chosen ['alpha=0.0', 'alpha=0.0', 'alpha=0.0', 'alpha=0.0', 'alpha=0.0', 'alpha=0.0']
+   scramble 2024春節: fold-3 inner scores max change 0.00e+00; fold-3 nested prediction max change 0.00e+00; same pick True; (other folds max change 2.64e-01)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 7.78e-02)  -> PASS
+   [86s]
+
+### S1_lad_convex_shrunk_to_M4: rerun nested MAE 5.8376 (saved 5.8376); max |rerun - saved| nested = 0.00e+00; chosen ['w=1,lam=0.1', 'w=1,lam=0.1', 'w=1,lam=0.2', 'w=1,lam=0.3', 'w=1,lam=0.2', 'w=tt,lam=0.5']
+   scramble 2023中秋: fold-0 inner scores max change 0.00e+00; fold-0 nested prediction max change 0.00e+00; same pick True; (other folds max change 2.95e-02)  -> PASS
+   scramble 2024端午: fold-5 inner scores max change 0.00e+00; fold-5 nested prediction max change 0.00e+00; same pick True; (other folds max change 1.10e-01)  -> PASS
+   [204s]
+
+### C6_qr_towardM4: rerun nested MAE 5.9521 (saved 5.9521); max |rerun - saved| nested = 0.00e+00; chosen ['alpha=0.01,w=1', 'alpha=0.001,w=tt', 'alpha=0.01,w=1', 'alpha=0.01,w=tt', 'alpha=0.01,w=1', 'alpha=0.01,w=1']
+   scramble 2023國慶: fold-1 inner scores max change 0.00e+00; fold-1 nested prediction max change 0.00e+00; same pick True; (other folds max change 2.60e-03)  -> PASS
+   [515s]
+DONE

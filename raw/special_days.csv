@@ -1,0 +1,33 @@
+# 辦公日曆沒有的特殊日：颱風、豪雨停班停課。事前不知道，只用來把這些日子排除在訓練與評估之外。
+# 名單整理自維基百科各颱風條目與新聞報導（2026-12-10 查詢）；資料期間（到 2026-10-05）內的日子再用本專案的全路網小客車／貨車量核對過
+# （大多是同星期普通日的 0.2～0.85 倍）。scope：all＝北中南宜全部停班停課、north／south＝只有北部／南部、partial＝部分縣市
+date,kind,name,scope
+2021-08-07,heavy_rain,盧碧減弱低壓與西南氣流豪雨,south
+2021-09-12,typhoon,璨樹,north
+2023-07-27,typhoon,杜蘇芮,south
+2023-07-28,typhoon,杜蘇芮,south
+2023-08-03,typhoon,卡努,north
+2023-09-03,typhoon,海葵,south
+2023-09-04,typhoon,海葵,partial
+2023-10-05,typhoon,小犬,partial
+2024-07-24,typhoon,凱米,all
+2024-07-25,typhoon,凱米,all
+2024-07-26,typhoon,凱米,south
+2024-10-01,typhoon,山陀兒,south
+2024-10-02,typhoon,山陀兒,all
+2024-10-03,typhoon,山陀兒,all
+2024-10-04,typhoon,山陀兒,south
+2024-10-31,typhoon,康芮,all
+2024-11-01,typhoon,康芮（山區）,partial
+2025-07-06,typhoon,丹娜絲,south
+2025-07-07,typhoon,丹娜絲,partial
+2025-07-29,heavy_rain,西南氣流豪雨,south
+2025-08-13,typhoon,楊柳,south
+2025-11-11,typhoon,鳳凰,partial
+2025-11-12,typhoon,鳳凰,partial
+2026-06-26,heavy_rain,米克拉外圍與鋒面豪雨,south
+2026-07-10,typhoon,巴威,north
+2026-07-11,typhoon,巴威,all
+2026-08-24,heavy_rain,低壓帶與西南風豪雨,south
+2026-10-23,typhoon,薔琵,all
+2026-10-24,typhoon,薔琵,partial

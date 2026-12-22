@@ -1,0 +1,371 @@
+scorer check: M4_lgbm MAE 5.818 (n=11076)
+B0_weekday               nested MAE 9.7593  day 12.9528  bias -6.076  beats M4 on 0/6  [  0.0s]
+B1_lookup_naive          nested MAE 7.3589  day 9.4299  bias -3.794  beats M4 on 1/6  [  0.0s]
+B1_lookup                nested MAE 6.3744  day 8.0514  bias -3.572  beats M4 on 1/6  [  0.0s]
+B1_lookup_norm           nested MAE 6.2591  day 7.8299  bias -2.217  beats M4 on 2/6  [  0.0s]
+M1a_ols_main             nested MAE 11.2243  day 13.6290  bias -4.075  beats M4 on 0/6  [  0.0s]
+M1b_ridge                nested MAE 6.5883  day 8.3691  bias -3.012  beats M4 on 1/6  [  0.0s]
+M2_knn                   nested MAE 6.7469  day 8.5996  bias -2.979  beats M4 on 2/6  [  0.0s]
+M3_kmeans                nested MAE 7.8132  day 10.1639  bias -3.867  beats M4 on 0/6  [  0.0s]
+M4_lgbm                  nested MAE 5.8175  day 7.3564  bias -2.066  beats M4 on 0/6  [  0.0s]
+M5_lstm                  nested MAE 6.2776  day 7.9082  bias -2.827  beats M4 on 2/6  [  0.0s]
+M6_moe                   nested MAE 6.1889  day 7.8400  bias -2.701  beats M4 on 2/6  [  0.0s]
+a_topk_mean_log          nested MAE 6.2655  day 7.9821  bias -3.059  beats M4 on 0/6  [  0.1s]
+a2_topk_mean_min         nested MAE 6.2629  day 7.9705  bias -3.062  beats M4 on 0/6  [  0.0s]
+b_median_all_log         nested MAE 6.0564  day 7.6951  bias -3.288  beats M4 on 2/6  [  0.0s]
+b_topk_median_log        nested MAE 6.3026  day 8.0255  bias -3.083  beats M4 on 0/6  [  0.1s]
+c_convex_L1_min          nested MAE 5.9968  day 7.6170  bias -2.727  beats M4 on 3/6  [ 17.4s]
+d_convex_L2_log          nested MAE 5.9922  day 7.6035  bias -2.882  beats M4 on 3/6  [  0.2s]
+e_caruana_min            nested MAE 6.0465  day 7.6829  bias -2.644  beats M4 on 1/6  [  0.2s]
+e_caruana_log            nested MAE 6.1683  day 7.8489  bias -2.931  beats M4 on 1/6  [  0.3s]
+a_topk_mean_log+c        nested MAE 6.2090  day 7.9272  bias -2.740  beats M4 on 1/6  [  0.1s]
+a2_topk_mean_min+c       nested MAE 6.1921  day 7.9016  bias -2.672  beats M4 on 1/6  [  0.1s]
+b_median_all_log+c       nested MAE 5.9884  day 7.6437  bias -2.610  beats M4 on 2/6  [  0.0s]
+b_topk_median_log+c      nested MAE 6.2196  day 7.9485  bias -2.667  beats M4 on 1/6  [  0.3s]
+c_convex_L1_min+c        nested MAE 5.9922  day 7.6210  bias -2.413  beats M4 on 3/6  [  0.0s]
+d_convex_L2_log+c        nested MAE 5.9794  day 7.6029  bias -2.558  beats M4 on 3/6  [  0.0s]
+e_caruana_min+c          nested MAE 6.0924  day 7.7534  bias -2.264  beats M4 on 2/6  [  0.4s]
+e_caruana_log+c          nested MAE 6.1566  day 7.8409  bias -2.530  beats M4 on 2/6  [  0.5s]
+f_nonneg_L1_min          nested MAE 6.0919  day 7.7688  bias -2.404  beats M4 on 3/6  [ 17.1s]
+sel_a_to_e+c             nested MAE 6.2336  day 7.9636  bias -2.761  beats M4 on 1/6  [ 29.0s]
+g_shrink_L1_min          nested MAE 6.0251  day 7.6537  bias -2.675  beats M4 on 2/6  [  0.0s]
+g_shrink_L2_log          nested MAE 5.9545  day 7.5491  bias -2.668  beats M4 on 3/6  [  0.0s]
+g_shrink_L1_min+c        nested MAE 6.0211  day 7.6573  bias -2.400  beats M4 on 2/6  [  0.1s]
+g_shrink_L2_log+c        nested MAE 5.9761  day 7.5908  bias -2.450  beats M4 on 2/6  [  0.1s]
+M4_lgbm+c                nested MAE 5.8348  day 7.3784  bias -1.877  beats M4 on 4/6  [  0.0s]
+sel_all                  nested MAE 6.3373  day 8.1070  bias -2.550  beats M4 on 1/6  [ 81.1s]
+
+=== nested LOHO results (pooled over the 6 held-out holidays, n=11076) ===
+variant                      MAE     day    bias    vsM4 beat    2023中秋   2023國慶   2024元旦   2024春節   2024清明   2024端午
+B0_weekday                9.7593 12.9528  -6.076 +3.9418   0/6   10.284    6.542    6.196   14.389   11.675    7.190
+B1_lookup_naive           7.3589  9.4299  -3.794 +1.5414   1/6    6.880    5.045    4.081   12.186    8.338    5.265
+B1_lookup                 6.3744  8.0514  -3.572 +0.5569   1/6    7.067    5.300    4.573    7.382    8.219    5.096
+B1_lookup_norm            6.2591  7.8299  -2.217 +0.4416   2/6    7.179    5.500    4.909    6.947    8.077    4.498
+M1a_ols_main             11.2243 13.6290  -4.075 +5.4068   0/6   11.236    8.552    8.275   14.888   12.872    9.668
+M1b_ridge                 6.5883  8.3691  -3.012 +0.7708   1/6    6.801    5.071    4.591    7.983    8.730    5.487
+M2_knn                    6.7469  8.5996  -2.979 +0.9294   2/6    5.836    5.004    4.512    9.050    9.382    5.242
+M3_kmeans                 7.8132 10.1639  -3.867 +1.9957   0/6    8.436    5.174    5.402   10.152    9.933    6.533
+M4_lgbm                   5.8175  7.3564  -2.066 +0.0000   0/6    6.767    4.244    4.912    6.723    7.186    4.590
+M5_lstm                   6.2776  7.9082  -2.827 +0.4601   2/6    5.422    4.614    4.611    7.250    7.789    7.289
+M6_moe                    6.1889  7.8400  -2.701 +0.3714   2/6    6.529    5.086    4.742    7.198    8.249    4.654
+a_topk_mean_log           6.2655  7.9821  -3.059 +0.4480   0/6    6.767    4.788    4.912    7.111    7.889    5.602
+a2_topk_mean_min          6.2629  7.9705  -3.062 +0.4454   0/6    6.767    4.800    4.912    7.026    7.993    5.578
+b_median_all_log          6.0564  7.6951  -3.288 +0.2389   2/6    6.691    4.366    4.462    7.063    8.220    4.884
+b_topk_median_log         6.3026  8.0255  -3.083 +0.4851   0/6    6.767    5.103    4.912    6.935    8.051    5.602
+c_convex_L1_min           5.9968  7.6170  -2.727 +0.1793   3/6    6.706    4.179    4.663    7.071    7.448    5.329
+d_convex_L2_log           5.9922  7.6035  -2.882 +0.1747   3/6    6.761    4.070    4.590    7.273    7.536    5.035
+e_caruana_min             6.0465  7.6829  -2.644 +0.2290   1/6    6.767    4.210    4.912    6.959    7.575    5.332
+e_caruana_log             6.1683  7.8489  -2.931 +0.3507   1/6    6.767    4.171    4.912    7.293    7.710    5.525
+a_topk_mean_log+c         6.2090  7.9272  -2.740 +0.3915   1/6    6.752    4.448    5.060    7.007    7.934    5.542
+a2_topk_mean_min+c        6.1921  7.9016  -2.672 +0.3746   1/6    6.752    4.478    5.060    6.931    7.925    5.521
+b_median_all_log+c        5.9884  7.6437  -2.610 +0.1709   2/6    6.591    4.393    4.655    6.902    8.124    4.651
+b_topk_median_log+c       6.2196  7.9485  -2.667 +0.4021   1/6    6.752    4.765    5.060    6.773    8.014    5.542
+c_convex_L1_min+c         5.9922  7.6210  -2.413 +0.1747   3/6    6.655    4.142    4.837    7.059    7.422    5.250
+d_convex_L2_log+c         5.9794  7.6029  -2.558 +0.1619   3/6    6.706    4.020    4.767    7.248    7.502    4.949
+e_caruana_min+c           6.0924  7.7534  -2.264 +0.2749   2/6    6.752    4.177    5.060    7.171    7.553    5.244
+e_caruana_log+c           6.1566  7.8409  -2.530 +0.3391   2/6    6.752    4.132    5.060    7.272    7.673    5.425
+f_nonneg_L1_min           6.0919  7.7688  -2.404 +0.2744   3/6    6.661    4.216    4.813    7.463    7.406    5.270
+sel_a_to_e+c              6.2336  7.9636  -2.761 +0.4161   1/6    6.752    4.393    5.060    7.007    8.124    5.542
+g_shrink_L1_min           6.0251  7.6537  -2.675 +0.2075   2/6    6.753    4.191    4.912    7.071    7.339    5.329
+g_shrink_L2_log           5.9545  7.5491  -2.668 +0.1370   3/6    6.764    4.120    4.878    7.137    7.396    4.801
+g_shrink_L1_min+c         6.0211  7.6573  -2.400 +0.2036   2/6    6.733    4.152    5.060    7.059    7.318    5.250
+g_shrink_L2_log+c         5.9761  7.5908  -2.450 +0.1586   2/6    6.744    4.079    4.997    7.248    7.371    4.747
+M4_lgbm+c                 5.8348  7.3784  -1.877 +0.0173   4/6    6.752    4.225    5.060    6.740    7.176    4.573
+sel_all                   6.3373  8.1070  -2.550 +0.5198   1/6    6.764    4.393    4.997    7.463    8.124    5.602
+
+=== hyper-parameters chosen in each outer fold (held-out order: 2023中秋, 2023國慶, 2024元旦, 2024春節, 2024清明, 2024端午) ===
+a_topk_mean_log          hp=1 {} | hp=5 {} | hp=1 {} | hp=8 {} | hp=7 {} | hp=2 {}
+a2_topk_mean_min         hp=1 {} | hp=5 {} | hp=1 {} | hp=8 {} | hp=9 {} | hp=2 {}
+b_median_all_log         hp=11 {} | hp=11 {} | hp=11 {} | hp=11 {} | hp=11 {} | hp=11 {}
+b_topk_median_log        hp=1 {} | hp=4 {} | hp=1 {} | hp=8 {} | hp=9 {} | hp=2 {}
+c_convex_L1_min          hp=None {'sum_w': 1.0} | hp=None {'sum_w': 1.0} | hp=None {'sum_w': 1.0} | hp=None {'sum_w': 1.0} | hp=None {'sum_w': 1.0} | hp=None {'sum_w': 1.0}
+d_convex_L2_log          - | - | - | - | - | -
+e_caruana_min            hp=1 {} | hp=18 {} | hp=1 {} | hp=9 {} | hp=4 {} | hp=8 {}
+e_caruana_log            hp=1 {} | hp=25 {} | hp=1 {} | hp=12 {} | hp=4 {} | hp=9 {}
+a_topk_mean_log+c        hp=1 {'c': 1.0005} | hp=8 {'c': 1.0059} | hp=1 {'c': 1.0037} | hp=8 {'c': 1.0046} | hp=9 {'c': 1.0052} | hp=2 {'c': 1.0012}
+a2_topk_mean_min+c       hp=1 {'c': 1.0005} | hp=8 {'c': 1.0057} | hp=1 {'c': 1.0037} | hp=8 {'c': 1.0045} | hp=9 {'c': 1.0051} | hp=2 {'c': 1.0011}
+b_median_all_log+c       hp=11 {'c': 1.0063} | hp=11 {'c': 1.0073} | hp=11 {'c': 1.0081} | hp=11 {'c': 1.0055} | hp=11 {'c': 1.0064} | hp=11 {'c': 1.0052}
+b_topk_median_log+c      hp=1 {'c': 1.0005} | hp=8 {'c': 1.0071} | hp=1 {'c': 1.0037} | hp=8 {'c': 1.0055} | hp=10 {'c': 1.0065} | hp=2 {'c': 1.0012}
+c_convex_L1_min+c        hp=None {'c': 1.0018, 'sum_w': 1.0} | hp=None {'c': 1.0023, 'sum_w': 1.0} | hp=None {'c': 1.0045, 'sum_w': 1.0} | hp=None {'c': 1.0042, 'sum_w': 1.0} | hp=None {'c': 1.0025, 'sum_w': 1.0} | hp=None {'c': 1.0017, 'sum_w': 1.0}
+d_convex_L2_log+c        hp=None {'c': 1.0019} | hp=None {'c': 1.003} | hp=None {'c': 1.0048} | hp=None {'c': 1.0031} | hp=None {'c': 1.0032} | hp=None {'c': 1.0021}
+e_caruana_min+c          hp=1 {'c': 1.0005} | hp=18 {'c': 1.0021} | hp=1 {'c': 1.0037} | hp=3 {'c': 1.0047} | hp=4 {'c': 1.0029} | hp=8 {'c': 1.0019}
+e_caruana_log+c          hp=1 {'c': 1.0005} | hp=25 {'c': 1.0023} | hp=1 {'c': 1.0037} | hp=3 {'c': 1.0047} | hp=4 {'c': 1.0022} | hp=9 {'c': 1.0019}
+f_nonneg_L1_min          hp=None {'sum_w': 1.0026} | hp=None {'sum_w': 1.0038} | hp=None {'sum_w': 1.0046} | hp=None {'sum_w': 1.0051} | hp=None {'sum_w': 1.0026} | hp=None {'sum_w': 1.0017}
+sel_a_to_e+c             hp=None {'c': 1.0005, 'chosen': 'e_caruana_min', 'chosen_hp': 1} | hp=None {'c': 1.0073, 'chosen': 'b_median_all_log', 'chosen_hp': 11} | hp=None {'c': 1.0037, 'chosen': 'e_caruana_log', 'chosen_hp': 1} | hp=None {'c': 1.0046, 'chosen': 'a_topk_mean_log', 'chosen_hp': 8} | hp=None {'c': 1.0064, 'chosen': 'b_median_all_log', 'chosen_hp': 11} | hp=None {'c': 1.0012, 'chosen': 'b_topk_median_log', 'chosen_hp': 2}
+g_shrink_L1_min          hp=0.8 {} | hp=0.3 {} | hp=1.0 {} | hp=0.0 {} | hp=0.3 {} | hp=0.0 {}
+g_shrink_L2_log          hp=0.8 {} | hp=0.4 {} | hp=0.9 {} | hp=0.1 {} | hp=0.3 {} | hp=0.4 {}
+g_shrink_L1_min+c        hp=0.8 {'c': 1.0007} | hp=0.2 {'c': 1.0019} | hp=1.0 {'c': 1.0037} | hp=0.0 {'c': 1.0042} | hp=0.3 {'c': 1.0022} | hp=0.0 {'c': 1.0017}
+g_shrink_L2_log+c        hp=0.8 {'c': 1.0007} | hp=0.4 {'c': 1.0021} | hp=0.8 {'c': 1.0039} | hp=0.0 {'c': 1.0031} | hp=0.3 {'c': 1.0026} | hp=0.4 {'c': 1.0017}
+M4_lgbm+c                hp=None {'c': 1.0005} | hp=None {'c': 1.0009} | hp=None {'c': 1.0037} | hp=None {'c': 1.0024} | hp=None {'c': 1.0015} | hp=None {'c': 1.0012}
+sel_all                  hp=None {'chosen': 'g_shrink_L2_log', 'chosen_hp': 0.8} | hp=None {'chosen': 'b_median_all_log+c', 'chosen_hp': 11, 'c': 1.0073} | hp=None {'chosen': 'g_shrink_L2_log+c', 'chosen_hp': 0.8, 'c': 1.0039} | hp=None {'chosen': 'f_nonneg_L1_min', 'chosen_hp': None, 'sum_w': 1.0051} | hp=None {'chosen': 'b_median_all_log+c', 'chosen_hp': 11, 'c': 1.0064} | hp=None {'chosen': 'b_topk_median_log', 'chosen_hp': 2}
+
+=== effective weights per outer fold (blending space of each variant; columns = held-out holiday) ===
+-- a_topk_mean_log
+   B1_lookup_naive   0.000  0.000  0.000  0.125  0.000  0.000   min 0.000 max 0.125 nonzero 1/6
+   B1_lookup         0.000  0.200  0.000  0.125  0.143  0.000   min 0.000 max 0.200 nonzero 3/6
+   B1_lookup_norm    0.000  0.200  0.000  0.125  0.143  0.000   min 0.000 max 0.200 nonzero 3/6
+   M1b_ridge         0.000  0.000  0.000  0.125  0.143  0.000   min 0.000 max 0.143 nonzero 2/6
+   M2_knn            0.000  0.000  0.000  0.125  0.143  0.000   min 0.000 max 0.143 nonzero 2/6
+   M4_lgbm           1.000  0.200  1.000  0.125  0.143  0.500   min 0.125 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.200  0.000  0.125  0.143  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.200  0.000  0.125  0.143  0.000   min 0.000 max 0.200 nonzero 3/6
+-- a2_topk_mean_min
+   B1_lookup_naive   0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   B1_lookup         0.000  0.200  0.000  0.125  0.111  0.000   min 0.000 max 0.200 nonzero 3/6
+   B1_lookup_norm    0.000  0.200  0.000  0.125  0.111  0.000   min 0.000 max 0.200 nonzero 3/6
+   M1b_ridge         0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   M2_knn            0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   M3_kmeans         0.000  0.000  0.000  0.000  0.111  0.000   min 0.000 max 0.111 nonzero 1/6
+   M4_lgbm           1.000  0.200  1.000  0.125  0.111  0.500   min 0.111 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.200  0.000  0.125  0.111  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.200  0.000  0.125  0.111  0.000   min 0.000 max 0.200 nonzero 3/6
+-- b_median_all_log
+   B0_weekday        0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup_naive   0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup_norm    0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M1a_ols_main      0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M1b_ridge         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M2_knn            0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M3_kmeans         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M4_lgbm           0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M5_lstm           0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M6_moe            0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+-- b_topk_median_log
+   B1_lookup_naive   0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   B1_lookup         0.000  0.250  0.000  0.125  0.111  0.000   min 0.000 max 0.250 nonzero 3/6
+   B1_lookup_norm    0.000  0.250  0.000  0.125  0.111  0.000   min 0.000 max 0.250 nonzero 3/6
+   M1b_ridge         0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   M2_knn            0.000  0.000  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 2/6
+   M3_kmeans         0.000  0.000  0.000  0.000  0.111  0.000   min 0.000 max 0.111 nonzero 1/6
+   M4_lgbm           1.000  0.250  1.000  0.125  0.111  0.500   min 0.111 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.000  0.000  0.125  0.111  0.500   min 0.000 max 0.500 nonzero 3/6
+   M6_moe            0.000  0.250  0.000  0.125  0.111  0.000   min 0.000 max 0.250 nonzero 3/6
+-- c_convex_L1_min
+   B1_lookup_naive   0.104  0.079  0.061  0.219  0.047  0.087   min 0.047 max 0.219 nonzero 6/6
+   B1_lookup         0.011  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.011 nonzero 1/6
+   M2_knn            0.023  0.055  0.069  0.166  0.176  0.022   min 0.022 max 0.176 nonzero 6/6
+   M3_kmeans         0.043  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.043 nonzero 1/6
+   M4_lgbm           0.784  0.649  0.718  0.528  0.592  0.506   min 0.506 max 0.784 nonzero 6/6
+   M5_lstm           0.000  0.135  0.152  0.088  0.145  0.385   min 0.000 max 0.385 nonzero 5/6
+   M6_moe            0.036  0.082  0.000  0.000  0.040  0.000   min 0.000 max 0.082 nonzero 3/6
+-- d_convex_L2_log
+   B1_lookup_naive   0.147  0.141  0.088  0.203  0.082  0.133   min 0.082 max 0.203 nonzero 6/6
+   M1a_ols_main      0.010  0.000  0.000  0.069  0.000  0.000   min 0.000 max 0.069 nonzero 2/6
+   M2_knn            0.000  0.077  0.100  0.069  0.211  0.072   min 0.000 max 0.211 nonzero 5/6
+   M3_kmeans         0.026  0.000  0.000  0.000  0.006  0.000   min 0.000 max 0.026 nonzero 2/6
+   M4_lgbm           0.817  0.611  0.662  0.516  0.512  0.546   min 0.512 max 0.817 nonzero 6/6
+   M5_lstm           0.000  0.171  0.150  0.143  0.188  0.250   min 0.000 max 0.250 nonzero 5/6
+-- e_caruana_min
+   B1_lookup_naive   0.000  0.056  0.000  0.222  0.000  0.125   min 0.000 max 0.222 nonzero 3/6
+   M2_knn            0.000  0.056  0.000  0.111  0.250  0.000   min 0.000 max 0.250 nonzero 3/6
+   M4_lgbm           1.000  0.667  1.000  0.556  0.500  0.500   min 0.500 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.111  0.000  0.111  0.250  0.375   min 0.000 max 0.375 nonzero 4/6
+   M6_moe            0.000  0.111  0.000  0.000  0.000  0.000   min 0.000 max 0.111 nonzero 1/6
+-- e_caruana_log
+   B1_lookup_naive   0.000  0.080  0.000  0.250  0.000  0.111   min 0.000 max 0.250 nonzero 3/6
+   M2_knn            0.000  0.040  0.000  0.167  0.250  0.000   min 0.000 max 0.250 nonzero 3/6
+   M4_lgbm           1.000  0.680  1.000  0.500  0.500  0.444   min 0.444 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.120  0.000  0.083  0.000  0.444   min 0.000 max 0.444 nonzero 3/6
+   M6_moe            0.000  0.080  0.000  0.000  0.250  0.000   min 0.000 max 0.250 nonzero 2/6
+-- a_topk_mean_log+c
+   B1_lookup_naive   0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup         0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup_norm    0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M1b_ridge         0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M2_knn            0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M3_kmeans         0.000  0.000  0.000  0.000  0.111  0.000   min 0.000 max 0.111 nonzero 1/6
+   M4_lgbm           1.000  0.125  1.000  0.125  0.111  0.500   min 0.111 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.125  0.000  0.125  0.111  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+-- a2_topk_mean_min+c
+   B1_lookup_naive   0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup         0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup_norm    0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M1b_ridge         0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M2_knn            0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+   M3_kmeans         0.000  0.000  0.000  0.000  0.111  0.000   min 0.000 max 0.111 nonzero 1/6
+   M4_lgbm           1.000  0.125  1.000  0.125  0.111  0.500   min 0.111 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.125  0.000  0.125  0.111  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.125  0.000  0.125  0.111  0.000   min 0.000 max 0.125 nonzero 3/6
+-- b_median_all_log+c
+   B0_weekday        0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup_naive   0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   B1_lookup_norm    0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M1a_ols_main      0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M1b_ridge         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M2_knn            0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M3_kmeans         0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M4_lgbm           0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M5_lstm           0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+   M6_moe            0.091  0.091  0.091  0.091  0.091  0.091   min 0.091 max 0.091 nonzero 6/6
+-- b_topk_median_log+c
+   B0_weekday        0.000  0.000  0.000  0.000  0.100  0.000   min 0.000 max 0.100 nonzero 1/6
+   B1_lookup_naive   0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup         0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup_norm    0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+   M1b_ridge         0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+   M2_knn            0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+   M3_kmeans         0.000  0.000  0.000  0.000  0.100  0.000   min 0.000 max 0.100 nonzero 1/6
+   M4_lgbm           1.000  0.125  1.000  0.125  0.100  0.500   min 0.100 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.125  0.000  0.125  0.100  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.125  0.000  0.125  0.100  0.000   min 0.000 max 0.125 nonzero 3/6
+-- c_convex_L1_min+c
+   B1_lookup_naive   0.104  0.079  0.061  0.219  0.047  0.087   min 0.047 max 0.219 nonzero 6/6
+   B1_lookup         0.011  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.011 nonzero 1/6
+   M2_knn            0.023  0.055  0.069  0.166  0.176  0.022   min 0.022 max 0.176 nonzero 6/6
+   M3_kmeans         0.043  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.043 nonzero 1/6
+   M4_lgbm           0.784  0.649  0.718  0.528  0.592  0.506   min 0.506 max 0.784 nonzero 6/6
+   M5_lstm           0.000  0.135  0.152  0.088  0.145  0.385   min 0.000 max 0.385 nonzero 5/6
+   M6_moe            0.036  0.082  0.000  0.000  0.040  0.000   min 0.000 max 0.082 nonzero 3/6
+-- d_convex_L2_log+c
+   B1_lookup_naive   0.147  0.141  0.088  0.203  0.082  0.133   min 0.082 max 0.203 nonzero 6/6
+   M1a_ols_main      0.010  0.000  0.000  0.069  0.000  0.000   min 0.000 max 0.069 nonzero 2/6
+   M2_knn            0.000  0.077  0.100  0.069  0.211  0.072   min 0.000 max 0.211 nonzero 5/6
+   M3_kmeans         0.026  0.000  0.000  0.000  0.006  0.000   min 0.000 max 0.026 nonzero 2/6
+   M4_lgbm           0.817  0.611  0.662  0.516  0.512  0.546   min 0.512 max 0.817 nonzero 6/6
+   M5_lstm           0.000  0.171  0.150  0.143  0.188  0.250   min 0.000 max 0.250 nonzero 5/6
+-- e_caruana_min+c
+   B1_lookup_naive   0.000  0.056  0.000  0.333  0.000  0.125   min 0.000 max 0.333 nonzero 3/6
+   M2_knn            0.000  0.056  0.000  0.000  0.250  0.000   min 0.000 max 0.250 nonzero 2/6
+   M4_lgbm           1.000  0.667  1.000  0.667  0.500  0.500   min 0.500 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.111  0.000  0.000  0.250  0.375   min 0.000 max 0.375 nonzero 3/6
+   M6_moe            0.000  0.111  0.000  0.000  0.000  0.000   min 0.000 max 0.111 nonzero 1/6
+-- e_caruana_log+c
+   B1_lookup_naive   0.000  0.080  0.000  0.333  0.000  0.111   min 0.000 max 0.333 nonzero 3/6
+   M2_knn            0.000  0.040  0.000  0.000  0.250  0.000   min 0.000 max 0.250 nonzero 2/6
+   M4_lgbm           1.000  0.680  1.000  0.667  0.500  0.444   min 0.444 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.120  0.000  0.000  0.000  0.444   min 0.000 max 0.444 nonzero 2/6
+   M6_moe            0.000  0.080  0.000  0.000  0.250  0.000   min 0.000 max 0.250 nonzero 2/6
+-- f_nonneg_L1_min
+   B1_lookup_naive   0.107  0.084  0.078  0.333  0.059  0.092   min 0.059 max 0.333 nonzero 6/6
+   B1_lookup         0.107  0.164  0.000  0.000  0.000  0.000   min 0.000 max 0.164 nonzero 2/6
+   M2_knn            0.017  0.053  0.060  0.129  0.174  0.023   min 0.017 max 0.174 nonzero 6/6
+   M3_kmeans         0.038  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.038 nonzero 1/6
+   M4_lgbm           0.733  0.586  0.690  0.436  0.589  0.495   min 0.436 max 0.733 nonzero 6/6
+   M5_lstm           0.000  0.117  0.178  0.108  0.178  0.393   min 0.000 max 0.393 nonzero 5/6
+   M6_moe            0.000  0.000  0.000  0.000  0.003  0.000   min 0.000 max 0.003 nonzero 1/6
+-- sel_a_to_e+c
+   B0_weekday        0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   B1_lookup_naive   0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup         0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+   B1_lookup_norm    0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+   M1a_ols_main      0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   M1b_ridge         0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+   M2_knn            0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+   M3_kmeans         0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   M4_lgbm           1.000  0.091  1.000  0.125  0.091  0.500   min 0.091 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.091  0.000  0.125  0.091  0.500   min 0.000 max 0.500 nonzero 4/6
+   M6_moe            0.000  0.091  0.000  0.125  0.091  0.000   min 0.000 max 0.125 nonzero 3/6
+-- g_shrink_L1_min
+   B1_lookup_naive   0.021  0.055  0.000  0.219  0.033  0.087   min 0.000 max 0.219 nonzero 5/6
+   B1_lookup         0.002  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.002 nonzero 1/6
+   M2_knn            0.005  0.039  0.000  0.166  0.123  0.022   min 0.000 max 0.166 nonzero 5/6
+   M3_kmeans         0.009  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.009 nonzero 1/6
+   M4_lgbm           0.957  0.754  1.000  0.528  0.714  0.506   min 0.506 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.094  0.000  0.088  0.101  0.385   min 0.000 max 0.385 nonzero 4/6
+   M6_moe            0.007  0.058  0.000  0.000  0.028  0.000   min 0.000 max 0.058 nonzero 3/6
+-- g_shrink_L2_log
+   B1_lookup_naive   0.029  0.085  0.009  0.182  0.057  0.080   min 0.009 max 0.182 nonzero 6/6
+   M1a_ols_main      0.002  0.000  0.000  0.062  0.000  0.000   min 0.000 max 0.062 nonzero 2/6
+   M2_knn            0.000  0.046  0.010  0.062  0.148  0.043   min 0.000 max 0.148 nonzero 5/6
+   M3_kmeans         0.005  0.000  0.000  0.000  0.004  0.000   min 0.000 max 0.005 nonzero 2/6
+   M4_lgbm           0.963  0.767  0.966  0.565  0.659  0.727   min 0.565 max 0.966 nonzero 6/6
+   M5_lstm           0.000  0.103  0.015  0.129  0.132  0.150   min 0.000 max 0.150 nonzero 5/6
+-- g_shrink_L1_min+c
+   B1_lookup_naive   0.021  0.063  0.000  0.219  0.033  0.087   min 0.000 max 0.219 nonzero 5/6
+   B1_lookup         0.002  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.002 nonzero 1/6
+   M2_knn            0.005  0.044  0.000  0.166  0.123  0.022   min 0.000 max 0.166 nonzero 5/6
+   M3_kmeans         0.009  0.000  0.000  0.000  0.000  0.000   min 0.000 max 0.009 nonzero 1/6
+   M4_lgbm           0.957  0.719  1.000  0.528  0.714  0.506   min 0.506 max 1.000 nonzero 6/6
+   M5_lstm           0.000  0.108  0.000  0.088  0.101  0.385   min 0.000 max 0.385 nonzero 4/6
+   M6_moe            0.007  0.066  0.000  0.000  0.028  0.000   min 0.000 max 0.066 nonzero 3/6
+-- g_shrink_L2_log+c
+   B1_lookup_naive   0.029  0.085  0.018  0.203  0.057  0.080   min 0.018 max 0.203 nonzero 6/6
+   M1a_ols_main      0.002  0.000  0.000  0.069  0.000  0.000   min 0.000 max 0.069 nonzero 2/6
+   M2_knn            0.000  0.046  0.020  0.069  0.148  0.043   min 0.000 max 0.148 nonzero 5/6
+   M3_kmeans         0.005  0.000  0.000  0.000  0.004  0.000   min 0.000 max 0.005 nonzero 2/6
+   M4_lgbm           0.963  0.767  0.932  0.516  0.659  0.727   min 0.516 max 0.963 nonzero 6/6
+   M5_lstm           0.000  0.103  0.030  0.143  0.132  0.150   min 0.000 max 0.150 nonzero 5/6
+-- sel_all
+   B0_weekday        0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   B1_lookup_naive   0.029  0.091  0.018  0.333  0.091  0.000   min 0.000 max 0.333 nonzero 5/6
+   B1_lookup         0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   B1_lookup_norm    0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   M1a_ols_main      0.002  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 3/6
+   M1b_ridge         0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+   M2_knn            0.000  0.091  0.020  0.129  0.091  0.000   min 0.000 max 0.129 nonzero 4/6
+   M3_kmeans         0.005  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 3/6
+   M4_lgbm           0.963  0.091  0.932  0.436  0.091  0.500   min 0.091 max 0.963 nonzero 6/6
+   M5_lstm           0.000  0.091  0.030  0.108  0.091  0.500   min 0.000 max 0.500 nonzero 5/6
+   M6_moe            0.000  0.091  0.000  0.000  0.091  0.000   min 0.000 max 0.091 nonzero 2/6
+
+=== final fit on all 6 holidays (hyper-parameter by LOHO over the 6) ===
+a_topk_mean_log          hp=1 {} cost 3.7s in-sample MAE 5.8175
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8175 2:6.0494 3:6.1981 4:6.1195 5:5.9959 6:6.0310 7:5.9696 8:5.9426 9:6.0115 10:6.2347 11:6.4342
+a2_topk_mean_min         hp=1 {} cost 3.7s in-sample MAE 5.8175
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8175 2:6.0455 3:6.1701 4:6.0924 5:5.9690 6:6.0054 7:5.9471 8:5.9221 9:5.9841 10:6.1829 11:6.3702
+b_median_all_log         hp=11 {} cost 443.9s in-sample MAE 6.0564
+    B0_weekday=0.091, B1_lookup_naive=0.091, B1_lookup=0.091, B1_lookup_norm=0.091, M1a_ols_main=0.091, M1b_ridge=0.091, M2_knn=0.091, M3_kmeans=0.091, M4_lgbm=0.091, M5_lstm=0.091, M6_moe=0.091
+b_topk_median_log        hp=1 {} cost 3.7s in-sample MAE 5.8175
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8175 2:6.0494 3:6.0746 4:6.0478 5:6.0487 6:6.0116 7:5.9918 8:5.9941 9:6.0029 10:6.0196 11:6.0564
+c_convex_L1_min          hp=None {'sum_w': 1.0} cost 391.1s in-sample MAE 5.6955
+    B1_lookup_naive=0.080, M2_knn=0.093, M4_lgbm=0.660, M5_lstm=0.167
+d_convex_L2_log          hp=None {} cost 391.1s in-sample MAE 5.7199
+    B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+e_caruana_min            hp=1 {} cost 3.7s in-sample MAE 5.8175
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8175 2:6.4623 3:6.0885 4:6.1948 5:6.0188 6:5.9439 7:5.9892 8:6.0306 9:6.0254 10:6.0065 11:5.9836 12:6.0445 16:5.9991 20:5.9633 24:5.9805 28:5.9963 32:5.9848 36:5.9977 40:6.0194
+e_caruana_log            hp=1 {} cost 3.7s in-sample MAE 5.8175
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8175 2:6.4907 3:6.1168 4:6.2399 5:6.0727 6:5.9866 7:5.9854 8:6.0721 9:6.0584 10:6.0532 11:6.0000 12:6.0573 16:6.0055 20:6.0087 24:6.0150 28:6.0363 32:6.0256 36:6.0373 40:6.0371
+a_topk_mean_log+c        hp=1 {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8348 2:6.0591 3:6.1922 4:6.1128 5:5.9859 6:6.0227 7:5.9518 8:5.9048 9:5.9778 10:6.1932 11:6.4209
+a2_topk_mean_min+c       hp=1 {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8348 2:6.0563 3:6.1664 4:6.0872 5:5.9610 6:5.9997 7:5.9313 8:5.8875 9:5.9537 10:6.1447 11:6.3615
+b_median_all_log+c       hp=11 {'c': 1.0064} cost 443.9s in-sample MAE 5.9672
+    B0_weekday=0.091, B1_lookup_naive=0.091, B1_lookup=0.091, B1_lookup_norm=0.091, M1a_ols_main=0.091, M1b_ridge=0.091, M2_knn=0.091, M3_kmeans=0.091, M4_lgbm=0.091, M5_lstm=0.091, M6_moe=0.091
+b_topk_median_log+c      hp=1 {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8348 2:6.0591 3:6.0618 4:6.0307 5:6.0385 6:5.9956 7:5.9538 8:5.9260 9:5.9321 10:5.9412 11:5.9884
+c_convex_L1_min+c        hp=None {'c': 1.0028, 'sum_w': 1.0} cost 391.1s in-sample MAE 5.6799
+    B1_lookup_naive=0.080, M2_knn=0.093, M4_lgbm=0.660, M5_lstm=0.167
+d_convex_L2_log+c        hp=None {'c': 1.0032} cost 391.1s in-sample MAE 5.6991
+    B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+e_caruana_min+c          hp=1 {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8348 2:6.4607 3:6.0920 4:6.1908 5:6.0010 6:5.9314 7:5.9778 8:6.0205 9:6.0136 10:5.9983 11:5.9739 12:6.0362 16:5.9920 20:5.9566 24:5.9756 28:5.9913 32:5.9803 36:5.9911 40:6.0140
+e_caruana_log+c          hp=1 {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 1:5.8348 2:6.4867 3:6.1189 4:6.2321 5:6.0722 6:5.9696 7:5.9717 8:6.0578 9:6.0451 10:6.0450 11:5.9935 12:6.0487 16:5.9979 20:6.0044 24:6.0063 28:6.0295 32:6.0206 36:6.0313 40:6.0311
+f_nonneg_L1_min          hp=None {'sum_w': 1.003} cost 391.1s in-sample MAE 5.6790
+    B1_lookup_naive=0.099, M2_knn=0.082, M4_lgbm=0.645, M5_lstm=0.177
+sel_a_to_e+c             hp=None {'c': 1.0032, 'chosen': 'd_convex_L2_log', 'chosen_hp': None} cost 391.1s in-sample MAE 5.6991
+    B1_lookup_naive=0.126, M2_knn=0.099, M4_lgbm=0.642, M5_lstm=0.133
+g_shrink_L1_min          hp=0.8 {} cost 391.1s in-sample MAE 5.7745
+    B1_lookup_naive=0.016, M2_knn=0.019, M4_lgbm=0.932, M5_lstm=0.033
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 0.0:5.9968 0.1:5.9522 0.2:5.9127 0.3:5.8775 0.4:5.8482 0.5:5.8256 0.6:5.8099 0.7:5.8011 0.8:5.7997 0.9:5.8052 1.0:5.8175
+g_shrink_L2_log          hp=0.8 {} cost 391.1s in-sample MAE 5.7706
+    B1_lookup_naive=0.025, M2_knn=0.020, M4_lgbm=0.928, M5_lstm=0.027
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 0.0:5.9922 0.1:5.9496 0.2:5.9105 0.3:5.8760 0.4:5.8464 0.5:5.8230 0.6:5.8072 0.7:5.7984 0.8:5.7972 0.9:5.8037 1.0:5.8175
+g_shrink_L1_min+c        hp=0.7 {'c': 1.0021} cost 391.1s in-sample MAE 5.7496
+    B1_lookup_naive=0.024, M2_knn=0.028, M4_lgbm=0.898, M5_lstm=0.050
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 0.0:5.9922 0.1:5.9508 0.2:5.9142 0.3:5.8823 0.4:5.8554 0.5:5.8356 0.6:5.8215 0.7:5.8150 0.8:5.8164 0.9:5.8229 1.0:5.8348
+g_shrink_L2_log+c        hp=0.7 {'c': 1.0022} cost 391.1s in-sample MAE 5.7444
+    B1_lookup_naive=0.038, M2_knn=0.030, M4_lgbm=0.892, M5_lstm=0.040
+    LOHO-6 curve (MAE of fixed hp, weights refit per fold): 0.0:5.9794 0.1:5.9400 0.2:5.9050 0.3:5.8743 0.4:5.8482 0.5:5.8281 0.6:5.8164 0.7:5.8110 0.8:5.8118 0.9:5.8206 1.0:5.8348
+M4_lgbm+c                hp=None {'c': 1.0016} cost 3.7s in-sample MAE 5.8125
+    M4_lgbm=1.000
+sel_all                  hp=None {'chosen': 'g_shrink_L2_log', 'chosen_hp': 0.8} cost 391.1s in-sample MAE 5.7706
+    B1_lookup_naive=0.025, M2_knn=0.020, M4_lgbm=0.928, M5_lstm=0.027
+
+LP solves: 64 max |lp_obj - check| = 6.52811138479592e-13 total LP sec 126.5
+simplex_ls check: exact obj 0.01036393  SLSQP obj 0.01036393  max|dw| 0.0000
+
+saved /tmp/claude-1000/s/439792840054/scratchpad/hybrid/static/nested_preds.parquet and /tmp/claude-1000/s/439792840054/scratchpad/hybrid/static/results.json; total 161s

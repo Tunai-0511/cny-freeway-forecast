@@ -1,0 +1,10 @@
+M4_lgbm 5.8175
+leave-one-member-out pools x anchor, cong3 (24 cand.) nested 5.7280 wins 4/6 mean hol diff -0.0850
+     2023中秋:-M3_kmeans/best|cong3:soft; 2023國慶:-M5_lstm/best|cong3:soft; 2024元旦:-M5_lstm/best|cong3:soft; 2024春節:-M5_lstm/best|cong3:soft; 2024清明:-M5_lstm/best|cong3:soft; 2024端午:-M5_lstm/best|cong3:soft
+leave-one-member-out pools x anchor, cong3+global (48) nested 5.7280 wins 4/6 mean hol diff -0.0850
+     2023中秋:-M3_kmeans/best|cong3:soft; 2023國慶:-M5_lstm/best|cong3:soft; 2024元旦:-M5_lstm/best|cong3:soft; 2024春節:-M5_lstm/best|cong3:soft; 2024清明:-M5_lstm/best|cong3:soft; 2024端午:-M5_lstm/best|cong3:soft
+leave-one-member-out pools, global anchor only, cong3 nested 5.9260 wins 3/6 mean hol diff +0.1007
+     2023中秋:-B1_lookup_naive/global|cong3:soft; 2023國慶:-M5_lstm/global|cong3:soft; 2024元旦:-M5_lstm/global|cong3:soft; 2024春節:-M5_lstm/global|cong3:soft; 2024清明:-M5_lstm/global|cong3:soft; 2024端午:-B1_lookup_naive/global|cong3:soft
+   fixed all11/global|cong3:soft        nested 5.9376
+   fixed -M5_lstm/best|cong3:soft       nested 5.7380
+   fixed -M5_lstm/global|cong3:soft     nested 5.8335

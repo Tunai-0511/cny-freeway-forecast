@@ -1,0 +1,10 @@
+# 整個 tun9i.com 區域開了 Cloudflare Web Analytics，beacon 從 static.cloudflareinsights.com 載入、資料送回本站。
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+# 字型檔名帶內容雜湊（build.sh 產生），內容變了網址就變，可以放心長期快取
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

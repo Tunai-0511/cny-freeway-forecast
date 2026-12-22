@@ -1,0 +1,24 @@
+{
+  // freeway.tun9i.com：2027 春節國道逐時預測（ds-final-v2 的網站）
+  // 靜態檔＋一支小 Worker（http→https、/api/plan 用 Claude 拆行程需求）。部署：npm run deploy（先跑 build.sh 再 wrangler deploy）。
+  // Claude 的金鑰是 secret，不寫在這裡：正式站用 `npx wrangler secret put ANTHROPIC_API_KEY`，本機放 .dev.vars。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tun9i-freeway",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // /api/plan 的次數限制（每個 Cloudflare 機房各自算，不是精確的全球上限；花費的硬上限請在 Anthropic 後台設）
+  "ratelimits": [
+    { "name": "PLAN_PER_IP", "namespace_id": "4101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "PLAN_ALL", "namespace_id": "4102", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "freeway.tun9i.com", "custom_domain": true }
+  ]
+}

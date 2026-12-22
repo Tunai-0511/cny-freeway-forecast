@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>春節返鄉，幾點出門？2027 國道逐時預測</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d6a4d'/%3E%3Crect x='5' y='17' width='5' height='10' rx='1' fill='%23eceeea'/%3E%3Crect x='13.5' y='8' width='5' height='19' rx='1' fill='%23e39383'/%3E%3Crect x='22' y='13' width='5' height='14' rx='1' fill='%23eceeea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script src="data.js"></script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" tabindex="0" aria-label="2027 春節逐時預測的立體時刻表：每一格是一個出發時刻，方塊越高越塞。用方向鍵換格。"></canvas>
+</div>
+
+<header id="routes" aria-label="選路線">
+  <h1>春節返鄉，幾點出門？</h1>
+  <p class="sub">2027 年 2/1–2/13，國道 8 條路線每小時出發要開多久</p>
+  <div class="roads" role="radiogroup" aria-label="路線"></div>
+</header>
+
+<aside id="detail" aria-label="選到的時刻的預測">
+  <button type="button" class="grip" aria-label="展開資訊面板" aria-expanded="false"><span></span></button>
+  <div class="now" aria-live="polite">
+    <p class="when"></p>
+    <p class="main"></p>
+    <p class="range"></p>
+  </div>
+  <div class="hstep">
+    <button type="button" data-dh="-1">早一小時</button>
+    <button type="button" data-dh="1">晚一小時</button>
+  </div>
+  <div class="days-wrap">
+    <p class="cap">換一天（2/4 小年夜到 2/10 初五是春節連假）</p>
+    <div class="days" role="radiogroup" aria-label="日期"></div>
+  </div>
+  <p class="cmp"></p>
+  <p class="edge" hidden></p>
+  <figure class="day">
+    <figcaption></figcaption>
+    <div class="chart-wrap">
+      <svg class="chart" role="img"></svg>
+      <div class="ctip" hidden></div>
+    </div>
+    <ul class="ckey">
+      <li><i class="k-line"></i>2027 預測</li>
+      <li><i class="k-band"></i>八成機會的範圍</li>
+      <li><i class="k-dash"></i>2024 同一天實際</li>
+      <li><i class="k-best"></i>白天最快</li>
+    </ul>
+  </figure>
+  <p class="reco"></p>
+  <p class="bands"></p>
+</aside>
+
+<div id="legend" aria-label="圖例">
+  <p class="lt">顏色＝行車時間是不塞時的幾倍</p>
+  <ul class="levels"></ul>
+  <p class="lh"><span class="stack" aria-hidden="true"><i></i><i></i><i></i></span>疊高＝比不塞時多花的時間，<b class="step">每一層 10 分鐘</b></p>
+  <p class="lf"><span class="flag" aria-hidden="true"></span>綠旗＝那一天白天（6–21 時）最快的出發時刻</p>
+</div>
+
+<nav id="tools">
+  <button type="button" id="btn-table" aria-pressed="false">表格</button>
+  <button type="button" id="btn-about" aria-pressed="false">準不準？</button>
+  <button type="button" id="btn-reset">回到原本視角</button>
+</nav>
+
+<p id="hint"><span>點方塊看預測</span><span>拖曳轉視角</span><span>滾輪縮放</span><span>方向鍵換格</span></p>
+
+<section id="table-view" hidden aria-label="表格檢視">
+  <div class="tv-head">
+    <h2></h2>
+    <button type="button" class="close" aria-label="關閉表格">關閉</button>
+  </div>
+  <div class="tv-scroll"><table></table></div>
+</section>
+
+<section id="about" hidden aria-label="這個預測準不準">
+  <div class="tv-head">
+    <h2>這個預測準不準？</h2>
+    <button type="button" class="close" aria-label="關閉說明">關閉</button>
+  </div>
+  <div class="about-body"></div>
+</section>
+
+<div id="tip" hidden></div>
+<p id="nogl" hidden>這台裝置的瀏覽器不能顯示立體畫面，先用表格看預測。</p>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

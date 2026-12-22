@@ -1,0 +1,8 @@
+outer 2023中秋: brute-force choice all_min_n:r:lam=0.0001 inner 5.6872
+outer 2023國慶: brute-force choice all_min_n:r:lam=0.0001 inner 6.2629
+outer 2024元旦: brute-force choice all_min_n:r:lam=0.03 inner 6.0965
+outer 2024春節: brute-force choice all_min_n:static inner 5.7804
+outer 2024清明: brute-force choice all_min_n:r:lam=0.1 inner 5.7875
+outer 2024端午: brute-force choice all_min_n:r:lam=0.1 inner 6.0871
+brute-force nested MAE 6.0032 | library nested MAE 6.0032 | max |diff| 0.00e+00
+refit all_min_n T=all-2024端午 r lam=0.1: max |refit - cache| = 6.96e-05 min (cache MAE on 2024端午 5.3206)

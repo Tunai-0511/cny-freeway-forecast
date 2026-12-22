@@ -1,0 +1,33 @@
+M4 columns: ['corridor', 't', 'date', 'hour', 'hol_ref', 'pos_key', 'y', 'tt', 'ff', 'usable', 'y_hat', 'model', 'tt_hat', 'fit_sec', 'pred_sec']
+alignment: 11 files x 11,328 rows, keys unique, date/hour/hol_ref/pos_key/usable/y/tt/ff identical after a key join
+scored rows (usable & tt not null): 11076; of these with y not null: 11076
+holidays: [('2023中秋', 1536), ('2023國慶', 1920), ('2024元旦', 1728), ('2024春節', 2496), ('2024清明', 1920), ('2024端午', 1728)]
+bt.score M4_lgbm          MAE 5.8175  mae_day 7.3564  bias -2.0658  n 11076
+bt.score B1_lookup_norm   MAE 6.2591  mae_day 7.8299  bias -2.2171  n 11076
+bt.score ENS(recomputed)  MAE 5.9217  mae_day 7.4854  bias -2.3462  n 11076
+per-holiday M4 (bt.score by hol_ref):
+shape: (6, 3)
+┌──────────┬──────────┬──────┐
+│ hol_ref  ┆ mae      ┆ n    │
+│ ---      ┆ ---      ┆ ---  │
+│ str      ┆ f64      ┆ u32  │
+╞══════════╪══════════╪══════╡
+│ 2023中秋 ┆ 6.767064 ┆ 1536 │
+│ 2023國慶 ┆ 4.24355  ┆ 1714 │
+│ 2024元旦 ┆ 4.912148 ┆ 1722 │
+│ 2024春節 ┆ 6.723195 ┆ 2490 │
+│ 2024清明 ┆ 7.186001 ┆ 1918 │
+│ 2024端午 ┆ 4.590112 ┆ 1696 │
+└──────────┴──────────┴──────┘
+cost (fit_sec + pred_sec):
+  B0_weekday       fit 0.029  pred 0.007  total 0.036  (unique 1,1)
+  B1_lookup_naive  fit 0.062  pred 0.019  total 0.081  (unique 1,1)
+  B1_lookup        fit 0.059  pred 0.020  total 0.078  (unique 1,1)
+  B1_lookup_norm   fit 0.058  pred 0.021  total 0.079  (unique 1,1)
+  M1a_ols_main     fit 0.370  pred 0.056  total 0.426  (unique 1,1)
+  M1b_ridge        fit 1.004  pred 0.105  total 1.109  (unique 1,1)
+  M2_knn           fit 0.218  pred 0.164  total 0.382  (unique 1,1)
+  M3_kmeans        fit 1.978  pred 0.143  total 2.121  (unique 1,1)
+  M4_lgbm          fit 3.664  pred 0.086  total 3.749  (unique 1,1)
+  M5_lstm          fit 386.340  pred 0.554  total 386.894  (unique 1,1)
+  M6_moe           fit 48.789  pred 0.159  total 48.948  (unique 1,1)

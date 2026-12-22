@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/claude-1000/s/439792840054/scratchpad/hybrid/judge/j1_compare.py", line 41, in <module>
+    res = R.nested(bl, defs[dn])
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/439792840054/scratchpad/hybrid/regime/rb_lib.py", line 285, in nested
+    f = bl.fit(defn, [h for h in T if h != j])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/439792840054/scratchpad/hybrid/regime/rb_lib.py", line 245, in fit
+    Wg[g] = self._lp(rows, keep)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/439792840054/scratchpad/hybrid/regime/rb_lib.py", line 222, in _lp
+    w[keep] = l1_blend(self.P[rows][:, keep], self.d["tt"][rows], self.simplex)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/439792840054/scratchpad/hybrid/regime/rb_lib.py", line 191, in l1_blend
+    assert res.status == 0, res.message
+           ^^^^^^^^^^^^^^^
+AssertionError: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Feasible)

@@ -1,0 +1,16 @@
+outer 2023中秋: brute-force choice cheap_log_s:r:lam=0.001 inner 5.6341
+outer 2023國慶: brute-force choice cheap_log_s:r:lam=0.003 inner 6.0157
+outer 2024元旦: brute-force choice cheap_log_s:r:lam=0.003 inner 5.9318
+outer 2024春節: brute-force choice cheap_log_s:rh:lam=0.3 inner 5.5272
+outer 2024清明: brute-force choice cheap_log_s:r:lam=0.01 inner 5.6613
+outer 2024端午: brute-force choice cheap_log_s:r:lam=0.0001 inner 5.9880
+brute-force nested MAE 5.9018 | library nested MAE 5.9018 | max |diff| 0.00e+00
+refit cheap_log_s T=all-2024端午 r lam=0.1: max |refit - cache| = 1.52e-05 min (cache MAE on 2024端午 4.4857)
+outer 2023中秋: brute-force choice l1_log_n:r:lam=0.003 inner 5.8439
+outer 2023國慶: brute-force choice l1_log_n:r:lam=0.01 inner 6.3341
+outer 2024元旦: brute-force choice l1_log_n:r:lam=0.03 inner 6.1691
+outer 2024春節: brute-force choice l1_log_n:r:lam=0.03 inner 5.7817
+outer 2024清明: brute-force choice l1_log_n:rhbd:lam=0.1 inner 5.7941
+outer 2024端午: brute-force choice l1_log_n:r:lam=0.1 inner 6.1170
+brute-force nested MAE 5.9743 | library nested MAE 5.9743 | max |diff| 0.00e+00
+refit l1_log_n T=all-2024端午 r lam=0.1: max |refit - cache| = 1.52e-05 min (cache MAE on 2024端午 5.3095)

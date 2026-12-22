@@ -1,0 +1,9 @@
+cost (fit_sec + pred_sec, summed over the 6 validation folds): {'B0_weekday': 0.036, 'B1_lookup_naive': 0.081, 'B1_lookup': 0.078, 'B1_lookup_norm': 0.079, 'M1a_ols_main': 0.426, 'M1b_ridge': 1.109, 'M2_knn': 0.382, 'M3_kmeans': 2.121, 'M4_lgbm': 3.749, 'M5_lstm': 386.894, 'M6_moe': 48.948}
+h_minimax_L1_min: final weights B1_lookup_naive=0.0593, B1_lookup_norm=0.0155, M4_lgbm=0.9252 | in-sample MAE 5.7698 day 7.2920 bias -2.171 | cost 3.91s
+   in-sample per-holiday MAE minus M4: 2023中秋=-0.025 2023國慶=-0.027 2024元旦=-0.097 2024春節=-0.105 2024清明=-0.004 2024端午=-0.004
+h_safe_L1_min: final weights B1_lookup_naive=0.1078, B1_lookup_norm=0.0137, M2_knn=0.0035, M4_lgbm=0.8750 | in-sample MAE 5.7479 day 7.2623 bias -2.257 | cost 4.29s
+   in-sample per-holiday MAE minus M4: 2023中秋=-0.049 2023國慶=-0.058 2024元旦=-0.172 2024春節=-0.120 2024清明=-0.000 2024端午=+0.000
+c_convex_L1_min: final weights B1_lookup_naive=0.0799, M2_knn=0.0932, M4_lgbm=0.6599, M5_lstm=0.1670 | in-sample MAE 5.6955 day 7.1969 bias -2.416 | cost 391.11s
+   in-sample per-holiday MAE minus M4: 2023中秋=-0.561 2023國慶=-0.143 2024元旦=-0.307 2024春節=-0.140 2024清明=+0.125 2024端午=+0.231
+d_convex_L2_log+c: final weights B1_lookup_naive=0.1259, M2_knn=0.0991, M4_lgbm=0.6415, M5_lstm=0.1335 | in-sample MAE 5.6991 day 7.2169 bias -2.215 | cost 391.11s
+   in-sample per-holiday MAE minus M4: 2023中秋=-0.551 2023國慶=-0.233 2024元旦=-0.261 2024春節=+0.002 2024清明=+0.116 2024端午=+0.093
