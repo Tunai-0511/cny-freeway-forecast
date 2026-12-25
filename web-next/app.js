@@ -1,13 +1,14 @@
 import { NET, CAL, DATES, routes, loadPack, speedAt, trace, LEVEL, xyAt, icKm } from './trip.js';
-import { ALL, byName, lookup, mentions, norm } from './places.js';
-import { parseLocal, needFromAI, addDays, dayPlan, choose, gone, clockNow, today } from './talk.js';
+import { byName, lookup, mentions, norm } from './places.js';
+import { parseLocal, needFromAI, emptyNeed, addDays, dayPlan, choose, gone, clockNow, today } from './talk.js';
 import { Scene, skyColor, soft } from './scene.js';
 import { apart, NOW, md, wday, icName, hourWord, clockWord, dur, tick, dayWord, dayRest, dayTag, same, usual, roadWord } from './words.js';
-import { put, plain, flip } from './type.js';
+import { put, plain, flip, leave } from './type.js';
+import { TOWN, write, whenText, whole, english, find, guess, lost } from './ask.js';
 import ACC from './data/accuracy.js';
 
 const $ = (s) => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (t === 'button') e.type = 'button'; if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), still = matchMedia('(prefers-reduced-motion: reduce)').matches, narrow = () => innerWidth <= 800;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), still = matchMedia('(prefers-reduced-motion: reduce)').matches, SMALL = matchMedia('(max-width: 800px), (max-width: 1100px) and (orientation: portrait)'), narrow = () => SMALL.matches;
 const S = { mode: 'q', need: null, routes: null, plans: {}, date: NOW, h: 8, r: null, tl: null, play: null, aim: null };
 const cur = () => S.plans[`${S.need.from}|${S.need.to}|${S.date}`];
 const cell = (h = S.h) => { const p = cur(), r = S.r ?? p.best[h].r; return { ...p.tables[r][h], r }; };
@@ -18,7 +19,7 @@ CITY.push(['花蓮', [172.2, 157]], ['台東', [126.3, 292.3]]);
 const EAST = ['宜蘭', '花蓮', '台東', '屏東', '基隆'], L = $('#labels'), tags = {};
 const tag = (k, c, t) => { let e = tags[k]; if (!e) { e = tags[k] = el('span', c, c ? '<b></b>' : ''); const x = c ? e.firstChild : e; x.textContent = t; L.append(e); e.w = x.offsetWidth; } return e; };
 let TAKEN = [];
-function relayout() { shade(); TAKEN = ['.ln', '#due', '#sub', '#hint', '#try', '#pick', '#name', '#again', '#acc', '#now', '#pause', '#key', '#peak', '#hours', '#axis'].flatMap((q) => [...document.querySelectorAll(q)]).map((e) => [e.getBoundingClientRect(), e.matches('button') ? 8 : 0]).filter(([r]) => r.width).map(([r, v]) => [r.left - 12, r.top - 4 + v, r.width + 24, r.height + 8 - 2 * v]); }   // 按鈕上下多出來的按壓範圍不算
+function relayout() { shade(); TAKEN = ['#ask4', '#box', '.ln', '#due', '#sub', '#hint', '#try', '#pick', '#name', '#again', '#acc', '#now', '#pause', '#key', '#peak', '#hours', '#axis'].flatMap((q) => [...document.querySelectorAll(q)]).map((e) => [e.getBoundingClientRect(), e.matches('button') ? 8 : 0]).filter(([r]) => r.width).map(([r, v]) => [r.left - 12, r.top - 4 + v, r.width + 24, r.height + 8 - 2 * v]); }   // 按鈕上下多出來的按壓範圍不算
 const over = (R, X, Y, w, h) => R.some(([a, b, c, d]) => X < a + c && X + w > a && Y < b + d && Y + h > b);
 const show = (e, on) => { const v = on ? '' : 'hidden'; if (e.style.visibility !== v) e.style.visibility = v; };
 const at = (e, x, y) => { e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
@@ -40,18 +41,18 @@ function labels(sc) {
 }
 let scene; try { scene = new Scene($('#map'), labels); } catch { document.body.textContent = '這個瀏覽器不能顯示 3D 地圖，換 Chrome、Edge 或 Safari 新版試試。'; throw new Error('no webgl2'); }
 /** 大字寫到哪裡（期限那一行沒有的時候就是句子） */
-const foot = () => Math.max($('#say').getBoundingClientRect().bottom, $('#due').getBoundingClientRect().bottom);
+const foot = () => Math.max(...['#box', '#say', '#due'].map((q) => $(q).getBoundingClientRect().bottom));
 /** 照片要壓暗的地方跟著字走：句子的右邊、天色帶的上面；手機是句子底下、小字上面 */
 function shade() {
   const box = (q) => $(q).getBoundingClientRect(), small = narrow(), low = box(S.mode === 'a' ? '#sub' : '#try'), pick = !$('#pick').hidden;
   if (small) { const b = foot(), f = innerHeight - (low.height ? low.top : box('#band').top - 30); scene.want = [-2, -1, b - 10, b + 90, f, f + 70, pick ? 1 : 0]; return; }
-  const R = Math.max(...[...document.querySelectorAll('.ln')].map((e) => e.getBoundingClientRect().right), box('#due').right, low.right, pick ? box('#pick').left + 620 : 0), f = innerHeight - box('#band').top;
+  const R = Math.max(...[...document.querySelectorAll('#ask4, #box, .ln')].map((e) => e.getBoundingClientRect().right), box('#due').right, low.right, pick ? box('#pick').left + 620 : 0), f = innerHeight - box('#band').top;
   scene.want = [R - 150, R + 250, -2, -1, f + 6, f + 130, 0];
 }
 /** 路線（或整個台灣）要擺在字以外的地方 */
 function pads() {
-  const b = innerHeight - $('#band').getBoundingClientRect().top, s = $('#say').getBoundingClientRect(), a = S.mode === 'a';
-  if (narrow()) return a ? { t: Math.min(foot() + 40, innerHeight * .5), b: Math.max(b + 30, innerHeight - $('#sub').getBoundingClientRect().top + 24), l: 66, r: 66 } : { t: s.bottom + 26, b: innerHeight - $('#try').getBoundingClientRect().top + 2, l: 90, r: 50 };
+  const b = innerHeight - $('#band').getBoundingClientRect().top, a = S.mode === 'a';
+  if (narrow()) return a ? { t: Math.min(foot() + 40, innerHeight * .5), b: Math.max(b + 30, innerHeight - $('#sub').getBoundingClientRect().top + 24), l: 66, r: 66 } : { t: foot() + 50, b: innerHeight - $('#try').getBoundingClientRect().top + 2, l: 90, r: 50 };
   return a ? { t: 104, b: b + 52, l: clamp(72 + S.wide + 60, innerWidth * .52, innerWidth * .62), r: innerWidth * (S.routes[cell().r].km < 90 ? .04 : .15) } : { t: 62, b: b + 34, l: innerWidth * .5, r: 110 };
 }
 
@@ -59,74 +60,89 @@ function pads() {
 const ruler = document.createElement('canvas').getContext('2d');
 const wide = (t) => ruler.measureText(t).width / 100 - (t.split(' ').length - 1) * .09;   // 和 style.css 的 word-spacing 一致
 function fit() {
-  const W = innerWidth, H = innerHeight, small = narrow(), col = small ? W - 40 : Math.min(W * .58 - 72, 900); ruler.font = '100px Big';
-  let big = small ? Math.min(52, H * .061) : Math.min(H * (H < 800 ? .092 : .1), W * .066), n = 4; if (small) big = Math.min(big, (W - 134) / 4.94);
-  if (S.mode === 'a') {
-    const p = cur(), t = byName[S.need.to], T = S.r == null ? p.best : p.tables[S.r]; n = t.beyond ? 5 : 4; big = small ? Math.min(46, H * (n > 4 ? .046 : .053)) : Math.min(H * (n > 4 ? .084 : .094), W * .06);
-    const all = T.filter((x) => small || (x.h > 4 && x.h < 22)).flatMap((x) => { const a = clockWord(x.h * 60 + x.tt, x.h); return [dayWord(S.date) + hourWord(x.h), `開 ${dur(x.tt)}`, t.beyond ? `${a}下國道` : `${a}到${S.need.to}`]; });
-    const most = Math.max(...all.map(wide), wide(`從${S.need.from}${byName[S.need.from].beyond ? '上國道' : '走'}`)); big = Math.min(big, col / most); S.wide = big * (most + 1);
+  const W = innerWidth, H = innerHeight, small = narrow(), root = document.documentElement.style, set = (fs, col, top) => { root.setProperty('--fs', `${fs.toFixed(1)}px`); root.setProperty('--col', `${col.toFixed(0)}px`); root.setProperty('--top', `${Math.round(top)}px`); };
+  if (S.mode === 'q') {   // 標題、對話框、例句放在上緣和天色帶中間
+    set(small ? Math.min(56, (W - 40) / 5.1, H * .07) : clamp(Math.min(H * .112, W * .064), 58, 108), small ? W - 40 : clamp(W * .5 - 48, 480, 780), 64); if (small) return;
+    const h = $('#box').getBoundingClientRect().bottom - $('main').getBoundingClientRect().top + 150, low = $('#band').getBoundingClientRect().top - 24; root.setProperty('--top', `${Math.round(clamp((low + 64 - h) / 2, 70, 190))}px`); return;
   }
-  const root = document.documentElement.style; root.setProperty('--fs', `${big.toFixed(1)}px`); root.setProperty('--col', `${col}px`); root.setProperty('--top', `${small ? 64 : Math.round(clamp(H * .5 - big * .68 * (n + (S.mode === 'a' && S.need.arriveBy >= 0 ? .6 : 0)) - H * (S.mode === 'a' ? .10 : .14), 84, 170))}px`);
+  const col = small ? W - 40 : Math.min(W * .58 - 72, 900), p = cur(), t = byName[S.need.to], T = S.r == null ? p.best : p.tables[S.r], n = t.beyond ? 5 : 4; ruler.font = '100px Big';
+  const all = T.filter((x) => small || (x.h > 4 && x.h < 22)).flatMap((x) => { const a = clockWord(x.h * 60 + x.tt, x.h); return [dayWord(S.date) + hourWord(x.h), `開 ${dur(x.tt)}`, t.beyond ? `${a}下國道` : `${a}到${S.need.to}`]; });
+  const most = Math.max(...all.map(wide), wide(`從${S.need.from}${byName[S.need.from].beyond ? '上國道' : '走'}`)), big = Math.min(small ? Math.min(46, H * (n > 4 ? .046 : .053)) : Math.min(H * (n > 4 ? .084 : .094), W * .06), col / most); S.wide = big * (most + 1);
+  set(big, col, small ? 64 : clamp(H * .5 - big * .68 * (n + (S.need.arriveBy >= 0 ? .6 : 0)) - H * .10, 84, 170));
 }
 
-// ---------- 問：什麼時候，從哪裡，去哪裡 ----------
-const F = { when: ['#w-when', '#q-when', '什麼時候'], from: ['#w-from', '#n-from', '哪裡'], to: ['#w-to', '#n-to', '哪裡'] };
-for (const k in F) { const [w, i, ph] = F[k]; F[k] = { w: $(w), i: $(i), t: $(`${w} .txt`), ph }; }
-const val = (k) => F[k].i.value.trim(), focused = (k) => document.activeElement === F[k].i;
-function fill(k, v, opt) { const f = F[k]; f.i.value = v; f.w.classList.toggle('empty', !v); f.w.classList.remove('bad'); return opt === 0 ? (plain(f.t, v || f.ph), 0) : put(f.t, v || f.ph, opt); }
+// ---------- 問：打一句話，或點馬路上三格 ----------
+const F = { from: ['#w-from', '#n-from'], to: ['#w-to', '#n-to'] };   // 答案裡能改的兩個地名
+for (const k in F) { const [w, i] = F[k]; F[k] = { w: $(w), i: $(i), t: $(`${w} .txt`) }; }
+const Q = { box: $('#box'), type: $('.type'), t: $('.type .txt'), i: $('#q') }, SLOT = { when: ['#s-when', '什麼時候', '哪一天'], from: ['#s-from', '從哪裡出發', '哪裡'], to: ['#s-to', '去哪裡', '哪裡'] };
+for (const k in SLOT) { const [e, name, ph] = SLOT[k]; SLOT[k] = { e: $(e), t: $(`${e} b`), name, ph }; }
+let H = emptyNeed(), FIX = {};   // H：現在聽到的；FIX：點選的地方，照用，不讓 AI 改
+const val = (k) => F[k].i.value.trim(), said = () => Q.i.value.trim();
+function fill(k, v, opt) { const f = F[k]; f.i.value = v; return opt === 0 ? (plain(f.t, v), 0) : put(f.t, v, opt); }
+/** 對話框裡的句子換成 v */
+function setSay(v, opt) { Q.i.value = v; if (opt) put(Q.t, v, opt); else plain(Q.t, v || Q.i.placeholder); Q.type.classList.toggle('empty', !v); Q.box.classList.toggle('typed', !!v); Q.type.classList.toggle('long', v.length > 30); Q.type.classList.toggle('more', v.length > 72); }
+/** 三格寫上聽到的。at(字)＝這個字在句子裡第幾個，例句打到那裡才填上 */
+function slots(n, at) {
+  H = n; const v = said(), en = english(v), T = { when: whenText(n, v) || en.when, from: n.from || en.from, to: n.to || en.to };
+  for (const k in SLOT) { const s = SLOT[k], x = T[k] || s.ph; s.e.classList.toggle('empty', !T[k]); s.e.classList.toggle('wide', x.length > 6); if (at) put(s.t, x, { step: 20, delay: at(x), ms: 300 }); else plain(s.t, x); s.e.setAttribute('aria-label', T[k] ? `${s.name}：${T[k]}，按一下換` : s.name); }
+  Q.box.classList.toggle('ready', !!(T.from && T.to));
+  if (scene.ready && S.mode === 'q' && narrow() && Math.abs(foot() - Q.foot) > 12) scene.look(null, pads(), 700); Q.foot = foot();   // 手機：框變高了，台灣跟著讓開
+}
 const hint = (t = '') => { $('#hint').textContent = t; };
 const place = (v) => lookup(v) || mentions(norm(v))[0]?.p || null;
-/** 第一格打的是一整句（提到地方或「從、去」，英文是 from、to）時，後面兩格先收起來 */
-function whole() { const v = val('when'), y = S.mode === 'q' && v.length > 2 && (/[從去到回往]|\b(?:from|to)\s+[a-z]/i.test(v) || mentions(norm(v)).length > 0); document.body.classList.toggle('free', y); return y; }
-function ready() { $('#go').classList.toggle('ready', S.mode === 'q' && (whole() ? mentions(norm(val('when'))).length > 1 || /\bfrom\s.*\bto\s|\bto\s.*\bfrom\s/i.test(val('when')) : !!(val('from') && val('to')))); }
-function edit(k) { const f = F[k]; plain(f.t, f.i.value || f.ph); f.w.classList.toggle('empty', !f.i.value); f.w.classList.remove('bad'); f.dirty = true; hint(); ready(); if (k !== 'when') suggest(k); else if (S.mode === 'q') f.i.value ? closePick() : openPick('when', 'when'); }
-
-/** 改好一格。問的時候補滿就算；看答案的時候馬上重算 */
+/** 答案裡改好一個地名：馬上重算 */
 function commit(k) {
   const v = val(k), p = v && place(v), was = S.need?.[k];
-  if (v && !p) { const say = `找不到「${v}」，換附近的城市或交流道試試。`; if (S.mode === 'a') fill(k, was, 0); else F[k].w.classList.add('bad'); hint(say); relayout(); return false; }
-  if (S.mode === 'a') { if (!v || p.name === was) { fill(k, was, 0); return true; } hint(); fill(k, p.name, 0); S.need[k] = p.name; run(solve()); return true; }
-  if (!p) return false;
-  hint(); F[k].dirty = false; if (S.need) { S.need[k] = p.name; if (S.need.from && S.need.to && !F.when.dirty) run(solve()); } return true;
+  if (v && !p) { fill(k, was, 0); hint(`找不到「${v}」，換附近的城市或交流道試試。`); relayout(); return false; }
+  if (!v || p.name === was) { fill(k, was, 0); return true; }
+  hint(); fill(k, p.name, 0); S.need[k] = p.name; run(solve()); return true;
 }
-const next = () => { const k = ['when', 'from', 'to'].find((x) => !val(x) && !focused(x)); if (k && !(val('from') && val('to'))) F[k].i.focus(); else $('#go').focus(); };
 for (const k in F) {
-  const { i } = F[k];
-  i.onfocus = () => { plain(F[k].t, i.value || F[k].ph); if (k !== 'when') i.select(); if (k !== 'when' || !i.value) openPick(k === 'when' ? 'when' : 'place', k); };
-  i.oninput = () => edit(k);
-  i.onchange = () => k !== 'when' && commit(k);
-  i.onblur = () => { if (S.mode === 'a' && k !== 'when' && !val(k)) fill(k, S.need[k], 0); if (S.pick0 === k) closePick(); };
-  i.onkeydown = (e) => {
-    if (e.key === 'Escape') { if (S.mode === 'a') fill(k, S.need[k], 0); i.blur(); }
-    if (e.key !== 'Enter' || e.isComposing || e.shiftKey) return; e.preventDefault();
-    if (S.mode === 'a') return i.blur();
-    if (k === 'when' && whole()) return send();
-    if (k !== 'when' && i.value && !commit(k)) return; if (S.busy) return;
-    if (val('from') && val('to')) send(); else next();
-  };
+  const { i, t } = F[k];
+  i.onfocus = () => { plain(t, i.value); i.select(); openPick('place', k); };
+  i.oninput = () => { plain(t, i.value); hint(); suggest(k); };
+  i.onchange = () => commit(k);
+  i.onblur = () => { if (S.mode === 'a' && !val(k)) fill(k, S.need[k], 0); if (S.pick0 === k) closePick(); };
+  i.onkeydown = (e) => { if (e.key === 'Escape') { fill(k, S.need[k], 0); i.blur(); } else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); i.blur(); } };
+}
+Q.i.oninput = () => {
+  if (/\n/.test(Q.i.value)) Q.i.value = Q.i.value.replace(/\s*\n\s*/g, ' ');
+  const v = Q.i.value; setSay(v); S.typed = true; hint(); slots(parseLocal(v, NOW)); for (const k in FIX) if (H[k] !== FIX[k]) delete FIX[k];
+  const g = Q.i.selectionStart === v.length && guess(v); if (g) { if (S.kind !== 'guess') openPick('guess', 'guess'); words(g.list, (w) => { setSay(v.slice(0, v.length - g.part.length) + bare(w)); slots(parseLocal(said(), NOW)); Q.i.focus(); closePick(); }); } else if (S.kind) closePick(); else relayout();
+};
+Q.i.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } };
+for (const k in SLOT) SLOT[k].e.onclick = () => (S.pick0 === k ? closePick() : S.busy || openPick(k === 'when' ? 'when' : 'place', k));
+const bare = (w) => w.replace(/（.*/, '');
+/** 點選了一個：寫回句子，接著問下一個沒說的 */
+function choice(k, w) {
+  setSay(write(said(), k, w, H)); const n = parseLocal(said(), NOW), was = H;
+  slots(k === 'when' ? { ...n, from: was.from, to: was.to } : { ...was, [k]: place(w).name }); hint(); if (k === 'when') S.typed = true; else FIX[k] = place(w).name;
+  if (S.need && !S.typed && H.from && H.to) return send();
+  const go = ['when', 'from', 'to'].find((x) => SLOT[x].e.classList.contains('empty')); if (go && !(H.from && H.to)) openPick(go === 'when' ? 'when' : 'place', go); else { closePick(); $('#go').focus({ preventScroll: true }); }
 }
 function send() {
-  if (S.busy) return; const w = val('when');
-  if (whole()) return ask(w);
-  for (const k of ['from', 'to']) if (val(k) && !place(val(k))) { commit(k); return F[k].i.focus(); }
-  if (!val('from') || !val('to')) { hint(!w && !val('from') && !val('to') ? '點空格填，或直接打一整句。' : !val('from') ? '從哪裡出發？' : '想去哪裡？'); return F[!w && !val('from') && !val('to') ? 'when' : !val('from') ? 'from' : 'to'].i.focus(); }
-  if (S.need && !F.when.dirty) { S.need.from = place(val('from')).name; S.need.to = place(val('to')).name; return run(solve()); }
-  ask(`${w}從${val('from')}去${val('to')}`, null, { from: place(val('from')).name, to: place(val('to')).name });
+  if (S.busy) return; const v = said();
+  if (!v) { hint('打一句話，或點上面三格選。'); relayout(); return Q.i.focus(); }
+  if (S.need && !S.typed && H.from && H.to) { S.need.from = H.from; S.need.to = H.to; return run(solve()); }   // 只差的那一格補上了
+  if (!whole(v)) return lack('from');
+  ask(v);
 }
-$('#say').onsubmit = (e) => { e.preventDefault(); if (S.mode === 'q') send(); }; $('#ask4').onclick = () => send();
+/** 還缺一個地方：說清楚缺哪個，選項直接打開 */
+function lack(k) { const w = lost(said(), k); hint(w ? `找不到「${w}」，換附近的城市或交流道試試。` : k === 'from' ? '從哪裡出發？' : '想去哪裡？'); openPick('place', k); SLOT[k].e.focus({ preventScroll: true }); }
+Q.box.onsubmit = (e) => { e.preventDefault(); send(); };
 
-/** 回到空格。keep＝留著已經知道的 */
+/** 回到對話框。keep＝留著已經知道的 */
 function question(keep) {
   const n = keep ? S.need : null, was = S.mode === 'a'; if (!keep) { S.need = null; job++; } busy(false); closePick(); hint();
   const go = () => {
-    S.mode = 'q'; document.body.className = 'q'; S.tl = S.play = S.at = null; scene.setRoute(null); $('#pin').hidden = true;
-    if (!keep) for (const k in F) fill(k, '', 0); else { if (n.dates.length && (was || !val('when'))) fill('when', n.dates.length > 1 ? `${dayWord(n.dates[0])}到${dayWord(n.dates[n.dates.length - 1])}` : dayWord(n.dates[0])); fill('from', n.from); fill('to', n.to); }
-    for (const k in F) F[k].dirty = false; $('#t-far').textContent = ''; whole(); ready(); fit();
+    S.mode = 'q'; document.body.className = 'q'; S.tl = S.play = S.at = null; scene.setRoute(null); $('#pin').hidden = true; $('#t-far').textContent = '';
+    if (!keep) { setSay(''); FIX = {}; } else if (was) setSay(`${whenText({ ...n, after: -1, before: -1 }).replace(/ /g, '')}從${n.from}去${n.to}`);
+    slots(n || emptyNeed()); S.typed = false; fit();
   };
-  if (was) flip([F.from.w, F.to.w, [$('#name'), $('#ask4')]], go, 700); else go();
+  if (was) { flip([[$('#name'), $('#ask4')]], go, 700); if (!still) Q.box.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 120, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards' }); } else go();
   if (was) { lapse = !still; t0 = performance.now(); home(); scene.look(null, pads(), 1600); } pauseText(); relayout();
 }
-$('#name').onclick = $('#again').onclick = () => { history.replaceState(null, '', location.pathname); question(false); F.when.i.focus({ preventScroll: true }); };
+$('#name').onclick = $('#again').onclick = () => { history.replaceState(null, '', location.pathname); question(false); Q.i.focus({ preventScroll: true }); };
 
 // ---------- 答案：同一句話長出來 ----------
 function hero(o = {}) {
@@ -183,8 +199,8 @@ function answer() {
   const first = S.mode === 'q'; busy(false); hint();
   if (!first) { fit(); return refresh(true); }
   closePick(); document.activeElement?.blur?.();
-  let D; const go = () => { S.mode = 'a'; document.body.className = 'a'; for (const q of ['#w-date .txt', '#w-time .txt', '#t-go', '#t-k', '#w-dur .txt', '#t-c', '#t-arr', '#t-at', '#t-far', '#t-end']) { $(q).textContent = ''; $(q).t = ''; } fit(); D = hero({ step: 25, delay: 300, ms: 480 }); };
-  flip([F.from.w, F.to.w, [$('#ask4'), $('#name')]], go, 620); dial(S.h); refresh(true, 1900, {});
+  let D; const go = () => { S.mode = 'a'; document.body.className = 'a'; for (const q of ['#w-date .txt', '#w-time .txt', '#t-go', '#t-k', '#w-dur .txt', '#t-c', '#t-arr', '#t-at', '#t-far', '#t-end']) { $(q).textContent = ''; $(q).t = ''; } fill('from', S.need.from, 0); fill('to', S.need.to, 0); fit(); D = hero({ step: 25, delay: 300, ms: 480 }); };
+  leave(Q.box); flip([[SLOT.from.t, F.from.w], [SLOT.to.t, F.to.w], [$('#ask4'), $('#name')]], go, 620); dial(S.h); refresh(true, 1900, {});
   if (still) return; const soon = (e, d, k, o) => e.animate(k, { duration: 520, delay: d, fill: 'backwards', easing: 'cubic-bezier(.2,.75,.2,1)', ...o }), line = [{ transform: 'scaleX(0)' }, { transform: 'none' }];
   for (const q of ['#w-date', '#w-dur']) soon($(q), D[`${q} .txt`], line, { pseudoElement: '::after' });
   for (const [e, d] of [[$('.rule'), D['#w-time .txt'] + 160], [$('#tip'), 1100], [$('#due'), 800], [$('#sub'), 900], [$('#band'), 400], [$('#again'), 500], [$('#acc'), 500]]) soon(e, d, [{ opacity: 0 }, { opacity: 1 }]);
@@ -197,7 +213,7 @@ const run = (p) => p.catch((e) => { console.error(e); busy(false); hint('車速�
 async function solve() {
   const me = ++job, n = S.need;
   if (!n.dates.length) { n.dates = [addDays(NOW, 1)]; S.note = '你沒說哪一天，先用明天算。'; }
-  if (!n.from || !n.to) { question(true); hint(n.to ? '從哪裡出發？' : '想去哪裡？'); F[n.to ? 'from' : 'to'].i.focus({ preventScroll: true }); relayout(); return; }
+  if (!n.from || !n.to) { question(true); lack(n.to ? 'from' : 'to'); return; }
   const R = routes(byName[n.from].on, byName[n.to].on);
   if (!R.length) { question(true); hint(`${n.from}和${n.to}在同一個交流道附近，不用上國道。`); relayout(); return; }
   S.routes = R; busy(true); const plans = [];
@@ -212,32 +228,29 @@ async function solve() {
   answer();
 }
 async function plan(d) { const k = `${S.need.from}|${S.need.to}|${d}`; return (S.plans[k] ||= await dayPlan(S.routes, d)); }
-/** parts：把句子拆開填進空格的字；ends：空格裡已經填好的起點終點，照用，不讓 AI 改 */
-async function ask(text, parts, ends = parts && { from: place(parts.from).name, to: place(parts.to).name }) {
+/** typing：例句，一個字一個字打進對話框 */
+async function ask(text, typing) {
   const q = text.trim(); if (!q || S.busy) return;
   if (today() !== NOW) return location.assign(`?q=${encodeURIComponent(q)}`);   // 頁面開著過了半夜：重新載入，「今天」才會是今天
   S.plans = {}; S.note = ''; closePick(); hint(); if (S.mode === 'a') question(false); busy(true);
-  if (parts) { let k = 0; for (const f in F) k += fill(f, parts[f], { step: 42, delay: k * 42, ms: 300 }); document.body.classList.remove('free'); ready(); }
-  else if (!val('when') && !val('from')) { fill('when', q, 0); whole(); ready(); }
-  const wait = new Promise((r) => setTimeout(r, still ? 0 : parts ? 900 : 250)); let n = null;
+  if (typing) { Q.type.classList.remove('empty'); plain(Q.t, ''); setSay(q, { step: 34, ms: 260 }); slots(parseLocal(q, NOW), (w) => Math.max(1, q.indexOf(w) + w.length) * 34); } else if (said() !== q) { setSay(q); slots(parseLocal(q, NOW)); }
+  const wait = new Promise((r) => setTimeout(r, still ? 0 : typing ? q.length * 34 + 420 : 250)); let n = null;
   try {
     const r = await fetch('/api/trip', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: q, today: NOW }), signal: AbortSignal.timeout(9000) });
     if (r.ok) n = needFromAI((await r.json()).need, q, NOW);
   } catch { /* 連不上就用關鍵字比對 */ }
-  await wait; S.need = Object.assign(n || parseLocal(q, NOW), ends); busy(false);
+  await wait; S.need = Object.assign(n || parseLocal(q, NOW), FIX); S.typed = false; busy(false); if (!typing) slots(S.need);
   history.replaceState(null, '', `?q=${encodeURIComponent(q)}`);
-  if (!parts && (!S.need.from || !S.need.to) && whole()) { F.when.i.value = ''; document.body.classList.remove('free'); }
   await run(solve());
 }
-const TRY = [['週五下班從台北回台南', '週五下班', '台北', '台南'], ['這週末從新竹去墾丁玩', '這週末', '新竹', '墾丁'], ['初四從台中回台北，晚上八點前要到', '初四', '台中', '台北'], ['清明連假第一天從板橋去礁溪', '清明連假第一天', '板橋', '礁溪']];
-for (const [q, when, from, to] of TRY) { const b = el('button', '', q); b.onclick = () => ask(q, { when, from, to }); $('#try div').append(b); }
+for (const q of ['週五下班從台北回台南', '這週末從新竹去墾丁玩', '初四從台中回台北，晚上八點前要到', '清明連假第一天從板橋去礁溪']) { const b = el('button', '', q); b.onclick = () => ask(q, true); $('#try div').append(b); }
 
 // ---------- 改字時的選項：日子、地方、路線，都開在句子底下 ----------
-const WHEN = ['今天', '明天', '週五下班', '這週末', '除夕', '初二', '初四', '清明連假第一天'], TOWN = ['台北', '板橋', '桃園', '新竹', '台中', '彰化', '嘉義', '台南', '高雄', '屏東', '宜蘭', '墾丁', '日月潭', '阿里山'];
-function closePick() { $('#pick').hidden = true; S.kind = S.pick0 = null; document.body.classList.remove('picking'); document.querySelectorAll('.w.open').forEach((e) => e.classList.remove('open')); relayout(); }
+const WHEN = ['今天', '明天', '週五下班', '這週末', '除夕', '初二', '初四', '清明連假第一天'];
+function closePick() { $('#pick').hidden = true; S.kind = S.pick0 = null; document.body.classList.remove('picking'); document.querySelectorAll('.open').forEach((e) => e.classList.remove('open')); relayout(); }
 function openPick(kind, k) {
-  closePick(); S.kind = kind; S.pick0 = k; const box = $('#pick'); box.innerHTML = ''; box.hidden = false; document.body.classList.add('picking'); (F[k]?.w || $(k)).classList.add('open');
-  if (kind === 'when') words(WHEN, (v) => { fill('when', v, 0); F.when.dirty = true; hint(); ready(); next(); });
+  closePick(); S.kind = kind; S.pick0 = k; const box = $('#pick'); box.innerHTML = ''; box.hidden = false; document.body.classList.add('picking'); if (kind !== 'guess') (S.mode === 'q' ? SLOT[k].e : F[k]?.w || $(k)).classList.add('open');
+  if (kind === 'when') words(WHEN, (v) => choice('when', v));
   if (kind === 'place') suggest(k);
   if (kind === 'way') {
     const p = cur(), r = cell().r;
@@ -250,12 +263,10 @@ function openPick(kind, k) {
 function words(list, f) { const w = el('div', 'words'); for (const t of list) { const b = el('button', '', t); b.onpointerdown = (e) => e.preventDefault(); b.onclick = () => f(t); w.append(b); } $('#pick').replaceChildren(w); relayout(); }
 function suggest(k) {
   if (S.kind !== 'place' || S.pick0 !== k) return openPick('place', k);
-  const v = norm(val(k)), other = k === 'from' ? 'to' : 'from', hit = [];   // 名字開頭相符的排前面；別名（新莊）也找得到，寫清楚會算到哪裡（五股）
-  if (v && v !== S.need?.[k]) for (const p of ALL) { const w = p.words.find((x) => x.startsWith(v)) || p.words.find((x) => x.includes(v)); if (w) hit.push([w === p.words[0] ? w : `${w}（${p.name}）`, (w.startsWith(v) ? 0 : 2) + (w === p.words[0] ? 0 : 1)]); }
-  const list = hit.length ? hit.sort((a, b) => a[1] - b[1]).map((x) => x[0]) : v && v !== S.need?.[k] ? [] : TOWN;
-  words(list.filter((n) => n !== val(other)).slice(0, 14), (n) => { fill(k, n.replace(/（.*/, ''), 0); if (commit(k)) { if (S.mode === 'a') F[k].i.blur(); else if (!S.busy) next(); } });
+  const q = S.mode === 'q', v = q ? '' : norm(val(k)), was = S.need?.[k], other = k === 'from' ? 'to' : 'from', no = q ? H[other] : val(other);
+  words((v && v !== was ? find(v) : TOWN).filter((n) => bare(n) !== no).slice(0, 14), (n) => { if (q) return choice(k, bare(n)); fill(k, bare(n), 0); if (commit(k)) F[k].i.blur(); });
 }
-function bar(box, ...more) { const b = el('div', 'bar'), x = el('button', '', '收起'); x.onclick = () => { const w = document.querySelector('.w.open'); closePick(); w?.focus(); }; b.append(...more, x); box.append(b); }
+function bar(box, ...more) { const b = el('div', 'bar'), x = el('button', '', '收起'); x.onclick = () => { const w = document.querySelector('.open'); closePick(); w?.focus(); }; b.append(...more, x); box.append(b); }
 const LAST = DATES[DATES.length - 1], day = (d) => { S.need.dates = [d]; S.note = ''; return run(solve()); };
 function days() {   // 兩個星期（矮螢幕一個星期），底下的線越粗，那天白天越塞
   const N = !narrow() && innerHeight < 800 ? 7 : 14, box = $('#pick'), mon = (d) => addDays(d, 1 - CAL[d].wd), g = el('div', 'days'); let d0 = mon(S.wk); if (N > 7 && S.wk === S.date && d0 > NOW && CAL[S.date].wd < 4) d0 = addDays(d0, -7);
@@ -270,7 +281,7 @@ async function peek(D) { const me = S.days; for (const d of D) { if (S.days !== 
 $('#w-date').onclick = () => (S.kind === 'date' ? closePick() : openPick('date', '#w-date')); $('#w-dur').onclick = () => (S.kind === 'way' ? closePick() : openPick('way', '#w-dur'));
 $('#w-date').onkeydown = (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key], d = s && addDays(S.date, s); if (d && CAL[d] && d >= NOW) { e.preventDefault(); day(d); } };
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#pick').hidden) closePick(); });
-addEventListener('pointerdown', (e) => { if ((S.kind === 'date' || S.kind === 'way') && !e.target.closest('#pick, .w, #hours, #due, #sub, dialog')) closePick(); });
+addEventListener('pointerdown', (e) => { if (S.kind && (S.mode === 'q' || S.kind !== 'place') && !e.target.closest('#pick, #box, .w, #hours, #due, #sub, dialog')) closePick(); });
 
 // ---------- 換時刻：拖大字、拖天色帶、按左右鍵，都是同一件事 ----------
 const thick = (ratio) => 4 + 42 * clamp((ratio - 1.04) / 1.25, 0, 1) ** .9;   // 不塞的時候 4 像素，塞到兩倍多的時間最粗
@@ -369,9 +380,9 @@ $('#acc').onclick = () => {
 };
 
 addEventListener('resize', () => { if (!scene.ready) return; RIB.H = RIB.E = 0; RIB.on = true; fit(); scene.resize(); if (S.mode === 'a') band(); scene.look(S.tl?.pts || null, pads(), 0); relayout(); });
-$('#now i').textContent = usual(NOW); for (const k in F) fill(k, '', 0); fit(); pauseText();
+$('#now i').textContent = usual(NOW); setSay(''); slots(H); fit(); pauseText();
 await Promise.all([scene.load(), document.fonts.load('100px Big', '初四'), document.fonts.load('18px Text', '初四')]);
 fit(); relayout(); drawRibbon(performance.now()); scene.look(null, pads(), 0); if (!still) scene.intro();
 requestAnimationFrame(loop);
-window.__app = { S, scene, ask, cur, cell, stop: () => { lapse = false; S.aim = null; pauseText(); }, text: () => [...document.querySelectorAll('.ln')].filter((e) => e.offsetParent).map((e) => [...e.querySelectorAll('.txt, .t')].filter((x) => x.offsetParent || x.closest('.w')?.offsetParent).map((x) => x.t ?? x.textContent).join('')).join('') };
+window.__app = { S, scene, ask, cur, cell, stop: () => { lapse = false; S.aim = null; pauseText(); }, text: () => S.mode === 'q' ? said() : [...document.querySelectorAll('.ln')].filter((e) => e.offsetParent).map((e) => [...e.querySelectorAll('.txt, .t')].filter((x) => x.offsetParent || x.closest('.w')?.offsetParent).map((x) => x.t ?? x.textContent).join('')).join('') };
 const q = new URLSearchParams(location.search).get('q'); if (q) ask(q);

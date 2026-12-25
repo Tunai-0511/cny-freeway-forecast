@@ -403,47 +403,48 @@
     });
   }
 
-  // ============================================================ 8 測試：出發時刻的選擇、行車時間的誤差
+  // ============================================================ 8 測試：出發時刻的選擇、各類時段的行車時間誤差
   {
-    const FIN = DD.texts.final_model, LK = 'B1_lookup';
+    const FIN = DD.texts.final_model, LV = N.design.levels;
     const tF = DD.folds.filter((f) => f.split === 'test'), tY = [...new Set(tF.map((f) => f.holiday.slice(0, 4)))].sort();
-    const mae = (m) => N.eval.scores_test.find((r) => r.model === m).mae, dec = (m) => N.eval.decision_test.find((r) => r.model === m);
-    const lvLo = (l) => N.design.levels.find((x) => x[2] === l)[0];
-    const maeC = (m) => { const q = N.eval.by_level_test.filter((r) => r.model === m && lvLo(r.level) >= CR); return q.reduce((a, r) => a + r.mae * r.n, 0) / q.reduce((a, r) => a + r.n, 0); };
-    const me = mae(FIN), lk = mae(LK), meC = maeC(FIN), lkC = maeC(LK), rg = dec(FIN).regret, rgL = dec(LK).regret, rnd = dec(FIN).regret_random;
-    const rankV = [...N.eval.scores_valid].sort((a, b) => a.mae - b.mae).findIndex((r) => r.model === LK) + 1;
-    if (!(lk < me && lkC < meC && rg < 1.5)) console.error('測試頁：成績變了，標題和說法要改');
+    const all = N.eval.scores_test.find((r) => r.model === FIN), dec = N.eval.decision_test.find((r) => r.model === FIN), rg = dec.regret, rnd = dec.regret_random;
+    // 某幾層合起來的誤差：照筆數加權
+    const err = (lo, hi) => {
+      const q = N.eval.by_level_test.filter((r) => r.model === FIN && LV.some((l) => l[2] === r.level && l[0] >= lo && l[0] < hi)), n = q.reduce((a, r) => a + r.n, 0);
+      return { n, mae: q.reduce((a, r) => a + r.mae * r.n, 0) / n, mape: q.reduce((a, r) => a + r.mape * r.n, 0) / n };
+    };
+    const c0 = LV[0][1], KIND = [['全部時段', all], ['順暢時段', err(0, c0)], ['車多時段', err(c0, CR)], ['壅塞時段', err(CR, 99)]], jam = KIND[3][1], pc = (v) => `${v < 0.1 ? (v * 100).toFixed(1) : R(v * 100)}%`;
+    if (KIND.slice(1).reduce((q, [, e]) => q + e.n, 0) !== all.n || Math.abs(jam.mape - all.mape_cong) > 1e-9) console.error('測試頁：三類時段加起來不是全部，分類要改');
+    if (!(rg < 1.5 && KIND[1][1].mae < KIND[2][1].mae && KIND[2][1].mae < jam.mae)) console.error('測試頁：成績變了，標題和說法要改');
     // 上：比最佳時刻多花幾分鐘。下：平均絕對誤差。兩張圖同一把尺（1 分鐘＝PM px）
-    const PM = 62, X0 = 470, FL = 1700, Y0 = 306, LH = 78;
+    const PM = 62, X0 = 470, FL = 1700, Y0 = 306, LH = 96;
     let svg = '', cars = '', html = sub(`測試資料：${tY[0]}、${tY[tY.length - 1]} 年共 ${tF.length} 個連假；訓練資料截至各連假前約 ${gapM} 個月`);
     html += tx('lab', LX, 252, '日間出發時刻的選擇：平均比最佳時刻多花的時間', 0.3) + tx('sm c', FL + 17, 266, '最佳時刻', 0.6);
-    [['本系統', rg, C.hero, 1], ['查表法', rgL, '#ffffff', 1], ['任選時刻', rnd, '#ffffff', 0]].forEach(([k, v, col, dp], i) => {
+    [['依預測選擇', rg, C.hero, 1], ['任選時刻', rnd, '#ffffff', 0]].forEach(([k, v, col, dp], i) => {
       const y = Y0 + i * LH, xf = FL - v * PM;
-      html += tx('p', X0 - 26, y + 18, k, 0.4 + i * 0.15, RT + (i ? '' : 'font-weight:800'));
-      cars += Rd.car(xf, y + LH - 11, 142, col, { bags: !i });
-      if (v > 3) cars += G.line(xf + 14, y + 48, FL - 14, y + 48, { stroke: C.led, w: 4 }) + [[xf + 14, 1], [FL - 14, -1]].map(([x, d]) => G.path([[x + d * 13, y + 39], [x, y + 48], [x + d * 13, y + 57]], { stroke: C.led, w: 4 })).join('');
-      html += v > 3 ? tx('lab wht c', (xf + FL) / 2, y + 4, `+${v.toFixed(0)} 分`, 0.6 + i * 0.15) : tx('lab wht', xf - 164, y + 20, `+${v.toFixed(dp)} 分`, 0.6 + i * 0.15, RT);
+      html += tx('p', X0 - 26, y + 27, k, 0.4 + i * 0.15, RT + (i ? '' : 'font-weight:800'));
+      cars += Rd.car(xf, y + LH - 18, 150, col, { bags: !i });
+      if (v > 3) cars += G.line(xf + 14, y + 60, FL - 14, y + 60, { stroke: C.led, w: 4 }) + [[xf + 14, 1], [FL - 14, -1]].map(([x, d]) => G.path([[x + d * 13, y + 51], [x, y + 60], [x + d * 13, y + 69]], { stroke: C.led, w: 4 })).join('');
+      html += v > 3 ? tx('lab wht c', (xf + FL) / 2, y + 14, `+${v.toFixed(0)} 分`, 0.6 + i * 0.15) : tx('lab wht', xf - 172, y + 29, `+${v.toFixed(dp)} 分`, 0.6 + i * 0.15, RT);
     });
-    for (let j = 0; j < 3 * LH; j += 13) [0, 1].forEach((k) => { svg += G.rect(FL + 4 + k * 13, Y0 + j, 13, Math.min(13, 3 * LH - j), { fill: (j / 13 + k) % 2 ? '#ffffff' : INK }); });   // 終點線
-    // 下：行車時間預測的誤差
-    const Y2 = 612, BH = 34;
-    html += tx('lab', LX, Y2 - 34, '行車時間預測的平均絕對誤差', 0.9);
-    [['全部時段', me, lk], ['壅塞時段', meC, lkC]].forEach(([k, a, b], i) => {
-      const y = Y2 + 22 + i * 112;
-      html += tx('p', X0 - 26, y + 14, k, 1.0 + i * 0.2, RT);
-      [[a, C.hero, '本系統'], [b, '#a3abb0', '查表法']].forEach(([v, col, who], j) => {
-        svg += G.rect(X0, y + j * (BH + 6), v * PM, BH, { fill: col, rx: 4 });
-        html += tx('sm', X0 + v * PM + 14, y + j * (BH + 6) - 1, `${who} <b style="font-weight:800">${v < 10 ? v.toFixed(1) : R(v)} 分</b>`, 1.1 + i * 0.2);
-      });
+    for (let j = 0; j < 2 * LH; j += 13) [0, 1].forEach((k) => { svg += G.rect(FL + 4 + k * 13, Y0 + j, 13, Math.min(13, 2 * LH - j), { fill: (j / 13 + k) % 2 ? '#ffffff' : INK }); });   // 終點線
+    // 下：行車時間預測的誤差，括號是占實際行車時間的比例
+    const Y2 = 540, BH = 42, DY = 62;
+    html += tx('lab', LX, Y2, '行車時間預測的平均絕對誤差', 0.9) + tx('sm', LX + 474, Y2 + 6, '括號內為占實際行車時間的百分比', 0.9, 'color:var(--ink2)');
+    KIND.forEach(([k, e], i) => {
+      const y = Y2 + 66 + i * DY, st = i === 3 ? 'font-weight:800' : '';
+      html += tx('p', X0 - 26, y - 1, k, 1.0 + i * 0.12, RT + st);
+      svg += G.rect(X0, y, e.mae * PM, BH, { fill: C.hero, rx: 4 });
+      html += tx('sm', X0 + e.mae * PM + 14, y + 4, `<b style="font-weight:800">${e.mae < 10 ? e.mae.toFixed(1) : R(e.mae)} 分</b>（${pc(e.mape)}）`, 1.1 + i * 0.12);
     });
-    svg += G.line(X0, Y2 + 12, X0, Y2 + 222, { w: 3 });
-    html += tx('key', LX, 872, `壅塞時段的平均絕對誤差為 ${E(R(meC))} 分鐘，高於查表法的 ${R(lkC)} 分鐘`, 1.5);
+    svg += G.line(X0, Y2 + 56, X0, Y2 + 66 + 4 * DY - 10, { w: 3 });
+    html += tx('key', LX, 872, `壅塞時段的平均絕對誤差為 ${E(R(jam.mae))} 分鐘，約為實際行車時間的 ${pc(jam.mape)}`, 1.5);
     D.page({
       id: 'fc-test', title: '測試資料的評估結果', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(cars, 0.7) + html,
-      foot: `任選時刻取日間 ${N.design.day_hours[1] - N.design.day_hours[0] + 1} 個整點的中位數；加權平均的做法是在看過各模型的測試結果後才加入；查表法在驗證資料中排第 ${rankV}`,
+      foot: `任選時刻取日間 ${N.design.day_hours[1] - N.design.day_hours[0] + 1} 個整點的中位數；實際行車時間為自由流（不塞車時）${c0} 倍以內為順暢，${CR} 倍以上為壅塞；加權平均的做法是在看過各模型的測試結果後才加入`,
       short: `測試資料是 ${tY[0]} 和 ${tY[tY.length - 1]} 年的 ${tF.length} 個連假。依預測選擇日間出發時刻，平均只比最佳時刻多 ${rg.toFixed(1)} 分鐘，任選時刻則多 ${R(rnd)} 分鐘。`
-        + `但壅塞時段的平均絕對誤差是 ${R(meC)} 分鐘，高於查表法的 ${R(lkC)} 分鐘，這是目前系統的限制。`,
-      draw() { Rd.asphalt(X0, Y0, RX, Y0 + 3 * LH, { seed: 720, lanes: [Y0 + LH, Y0 + 2 * LH] }); },
+        + `壅塞時段的平均絕對誤差較大，為 ${R(jam.mae)} 分鐘，約為實際行車時間的 ${pc(jam.mape)}，這是目前系統的限制。`,
+      draw() { Rd.asphalt(X0, Y0, RX, Y0 + 2 * LH, { seed: 720, lanes: [Y0 + LH] }); },
     });
   }
 

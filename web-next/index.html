@@ -22,20 +22,28 @@
 </header>
 
 <main>
-  <!-- 整頁就是這一句話。q＝還在問（空格），a＝答案；從哪、去哪兩個字留在原地，其他字換掉。k＝答案裡要先看到的字 -->
-  <form id="say" autocomplete="off">
-    <p class="ln">
-      <label class="w q" id="w-when"><span class="txt" aria-hidden="true"></span><textarea id="q-when" rows="1" maxlength="200" enterkeyhint="next" placeholder="什麼時候" aria-label="什麼時候。也可以直接打一整句，例如週五下班從台北回台南"></textarea></label>
-      <button type="button" class="w a" id="w-date"><span class="txt" aria-hidden="true"></span></button><span class="w a" id="w-time" role="slider" tabindex="0" aria-label="出發時刻，左右拖或按左右鍵" aria-valuemin="0" aria-valuemax="23"><span class="txt" aria-hidden="true"></span><i class="rule"><i></i></i></span><small id="tip" class="a" aria-hidden="true">左右拖，換時間</small>
-    </p>
-    <p class="ln"><span id="g-from"><span class="t">從</span><label class="w" id="w-from"><span class="txt" aria-hidden="true"></span><input id="n-from" enterkeyhint="next" placeholder="哪裡" aria-label="從哪裡出發"></label></span><span class="t a" id="t-go"></span></p>
-    <p class="ln a"><span class="t" id="t-k"></span><button type="button" class="w" id="w-dur"><span class="txt" aria-hidden="true"></span></button><span class="t" id="t-c"></span></p>
-    <p class="ln"><span class="t q">去</span><span class="t a k" id="t-arr"></span><span class="t a" id="t-at"></span><span class="far" hidden></span><span class="t a" id="t-far"></span><label class="w" id="w-to"><span class="txt" aria-hidden="true"></span><input id="n-to" enterkeyhint="go" placeholder="哪裡" aria-label="去哪裡"></label><span class="t q">，</span><span class="t a" id="t-end"></span></p>
-    <p class="ln q" id="ask"><span id="ask4"><span>幾</span><span>點</span><span>出</span><span>門</span><span>？</span></span><button type="submit" id="go">幫我算</button></p>
+  <!-- 問：對話框，打一句話；下面三格是聽到了什麼，也可以點。答：同樣的地名飛進大句子裡。q＝還在問，a＝答案，k＝答案裡要先看到的字 -->
+  <p id="ask4" class="q" aria-hidden="true"><span>幾</span><span>點</span><span>出</span><span>門</span><span>？</span></p>
+  <form id="box" class="q" autocomplete="off"><div class="in">
+    <label class="type empty"><span class="txt" aria-hidden="true"></span><textarea id="q" rows="1" maxlength="200" enterkeyhint="go" placeholder="什麼時候，從哪裡去哪裡？" aria-label="打一句話，說什麼時候、從哪裡去哪裡。例如週五下班從台北回台南"></textarea></label>
+    <div class="row">
+      <button type="button" class="slot empty" id="s-when"><small>什麼時候</small><b></b></button>
+      <span class="way"><button type="button" class="slot empty" id="s-from"><small>從</small><b></b></button><i class="road" aria-hidden="true"></i><button type="button" class="slot empty" id="s-to"><small>去</small><b></b></button></span>
+      <button type="submit" id="go">幫我算</button>
+    </div></div>
+    <i class="tail" aria-hidden="true"></i>
   </form>
+  <div id="say" class="a">
+    <p class="ln">
+      <button type="button" class="w" id="w-date"><span class="txt" aria-hidden="true"></span></button><span class="w" id="w-time" role="slider" tabindex="0" aria-label="出發時刻，左右拖或按左右鍵" aria-valuemin="0" aria-valuemax="23"><span class="txt" aria-hidden="true"></span><i class="rule"><i></i></i></span><small id="tip" aria-hidden="true">左右拖，換時間</small>
+    </p>
+    <p class="ln"><span class="t">從</span><label class="w" id="w-from"><span class="txt" aria-hidden="true"></span><input id="n-from" enterkeyhint="go" autocomplete="off" aria-label="從哪裡出發"></label><span class="t" id="t-go"></span></p>
+    <p class="ln"><span class="t" id="t-k"></span><button type="button" class="w" id="w-dur"><span class="txt" aria-hidden="true"></span></button><span class="t" id="t-c"></span></p>
+    <p class="ln"><span class="t k" id="t-arr"></span><span class="t" id="t-at"></span><span class="far" hidden></span><span class="t" id="t-far"></span><label class="w" id="w-to"><span class="txt" aria-hidden="true"></span><input id="n-to" enterkeyhint="go" autocomplete="off" aria-label="去哪裡"></label><span class="t" id="t-end"></span></p>
+  </div>
   <p id="hint" role="status"></p>
   <div id="pick" hidden></div>
-  <div id="try" class="q" role="group" aria-label="可以這樣說"><p>點空格填，也可以直接打一整句，像這樣：</p><div></div></div>
+  <div id="try" class="q" role="group" aria-label="可以這樣說"><p>可以這樣說：</p><div></div></div>
   <p id="due" class="a"></p>
   <p id="sub" class="a"></p>
   <p id="said" class="sr" role="status"></p>

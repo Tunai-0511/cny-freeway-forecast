@@ -30,6 +30,17 @@ console.log(`說了幾點：${all} 句，錯 ${bad}`);
     if (n.want >= 0 && n.dates[0] === NOW && n.want * 60 + 30 < min && c.missed !== 'want') miss(min, q, '沒說時間過了');
     for (const x of [c.best, c.night, c.latest]) if (x && x.date === NOW && x !== g && x.h * 60 + (x.h === n.want ? 30 : 0) < min) miss(min, q, '小字提到過去的', x.h); }
   console.log(`今天：${k} 種情況，錯 ${bad - was}`); }
+// 今天就是週五，又說「週五幾點」：還沒過就是今天，過了就是下週五，鐘點不能變。關鍵字和 Claude 的回答（日子說今天、沒說、說下週）都要對
+{ const was = bad; let k = 0; const F = '2026-12-25', NEXT = '2027-01-01';
+  for (let min = 0; min < 1440; min += 10) {
+    for (const [q, lo, hi] of [['週五六點下班從台北回台南', 18, 18], ['週五早上八點從台北回台南', 8, 8], ['週五下班從台北回台南', 17, 20], ['星期五晚上從台北回台南', 18, 23], ['禮拜五從台北回台南', 0, 23]]) {
+      const same = lo === hi, late = hi * 60 + (same ? 30 : 0) < min, D = late ? NEXT : F, ok = (c) => !c.over && c.go.date === D && c.go.h >= lo && c.go.h <= hi, ai = (dates) => needFromAI({ from: '台北', to: '台南', dates, depart_after: lo && !same ? lo : -1, depart_before: lo && !same ? hi : -1, arrive_by: -1, want_hour: same ? lo : -1 }, q, F, min);
+      for (const [who, n] of [['關鍵字', parseLocal(q, F, min)], ['Claude 說今天', ai([F])], ['Claude 沒說日子', ai([])]]) { k++; const c = await answer(n, choose, { date: F, min }); if (!ok(c)) miss('週五', min, q, who, c.over ? '沒時間' : `${c.go.date} ${c.go.h} 點`, '應該', D); }
+      k++; const c = await answer(ai([NEXT]), choose, { date: F, min }); if (c.over || c.go.date !== NEXT) miss('週五', min, q, 'Claude 說下週卻沒聽');
+    }
+    for (const q of ['今天週五，六點從台北回台南', '這週五晚上六點從台北回台南']) { k++; if (parseLocal(q, F, min).dates[0] !== F) miss('週五', min, q, '講明了今天、這週，不能改成下週'); }
+  }
+  console.log(`今天是週五又說週五：${k} 種情況，錯 ${bad - was}`); }
 if (process.argv[2]) {   // 沒說幾點的：和舊版逐句對
   const old = await import(pathToFileURL(path.resolve(process.argv[2], 'talk.js'))); let n = 0, diff = 0;
   const D2 = ['明天', '後天', '週五', '這週末', '下週三', '初一', '初四', '除夕', '清明連假', '端午收假那天', '元旦連假', '1/15', '二二八連假第一天'], T2 = ['', '早上', '下午', '傍晚', '晚上', '下班', '凌晨', '早上十點以後', '下午三點以前'], E2 = ['', '，晚上八點前要到', '，中午前要到', '，不想半夜開車'];

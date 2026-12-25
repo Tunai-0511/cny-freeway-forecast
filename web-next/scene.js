@@ -46,8 +46,9 @@ vec2 fuv(vec2 p){ return (p-fbox.xy)/fbox.zw; } vec2 wuv(vec2 p){ return (p-wbox
 float inside(vec2 p){ vec2 u=fuv(p); vec2 e=min(u,1.-u)*fbox.zw; return smoothstep(0.,14.,min(e.x,e.y)); }
 vec4 ground(vec2 p){ vec4 w=texture(wide,wuv(p)); float k=inside(p); if(k<=0.) return w; return mix(w,texture(fine,fuv(p)),k); }   // 高度、凹凸、東西坡度、南北坡度
 `;
-const VS_LAND = HEAD + FIELD + `uniform ivec2 cells; uniform vec4 box; uniform float drop; out vec3 P;
+const VS_LAND = HEAD + FIELD + `uniform ivec2 cells; uniform vec4 box; uniform float drop, wideOnly; out vec3 P;
 void main(){ int q=gl_VertexID; ivec2 c=ivec2(q%(cells.x+1),q/(cells.x+1)); vec2 p=box.xy+box.zw*vec2(c)/vec2(cells);
+ if(wideOnly>.5) p+=700.*(vec2(equal(c,cells))-vec2(equal(c,ivec2(0))));   // 最外圈往外拉，海一直鋪到畫面外
  float h=max(ground(p).r,0.); P=vec3(p,h); gl_Position=proj(vec3(p,h*ex-drop)); }`;
 const FS_LAND = HEAD + FIELD + `in vec3 P; out vec4 o; uniform vec3 L, sunC, amb, haze, moonD, moonC; uniform float seaL, time, pxkm, dist, wideOnly, mist;
 float hs(vec2 p){ p=fract(p*vec2(.1031,.1130)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13); }

@@ -167,7 +167,15 @@ function exact(from, to, t) {
   const a = fix(from, to); return [a, fix(to, a)];
 }
 /** min：現在是今天的第幾分鐘。「現在」「等一下」「今天 10 點」是幾點，都要看現在幾點才知道 */
-export function parseLocal(text, now = today(), min = nowMin()) { return listen(text, now, min).n; }
+export function parseLocal(text, now = today(), min = nowMin()) { const { t, n } = listen(text, now, min); return nextWeek(t, n, now, min); }
+/** 今天就是週五，說「週五六點」而六點已經過了：說的是下週五。講了「今天」「這週五」的不算 */
+function nextWeek(t, n, now, min) {
+  if (n.dates.length !== 1 || n.dates[0] !== now || /今[天日早晚]|現在|馬上|立刻|等一?下|待會/.test(t) || !CAL[addDays(now, 7)]) return n;
+  if (![...t.matchAll(/(?<![這本下]個?)(?:週|周|星期|禮拜)([一二三四五六日天])(?!點|時)/g)].some((m) => WD[m[1]] === CAL[now].wd)) return n;
+  const C = { date: now, min }, left = Array.from({ length: 24 }, (_, h) => h).some((h) => (n.want >= 0 ? h === n.want : inWindow(n, h)) && !gone(now, h, C, h === n.want ? 30 : 0) && (n.arriveBy < 0 || h < n.arriveBy));
+  if (!left) n.dates = [addDays(now, 7)];
+  return n;
+}
 /** 全形數字換半形；「12/25 8點」先補成「12/25日8點」，不然空格拿掉會黏成 12/258 */
 const tidy = (s) => s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/：/g, ':').replace(/／/g, '/').replace(/(\d{1,2}[/月]\s?\d{1,2})\s+(?=[\d一二兩三四五六七八九十])/g, '$1日').replace(/(\d)\s+(?=\d)/g, '$1，');
 const move = (D, k) => D.map((d) => addDays(d, k)).filter((d) => CAL[d]);
@@ -220,7 +228,7 @@ export function needFromAI(j, text, now = today(), min = nowMin()) {
   const near = !D.length || k.dates.some((x) => D.some((y) => Math.abs(DATES.indexOf(x) - DATES.indexOf(y)) < 2));
   if (shift !== null || (soon && near)) { for (const f of ['after', 'before', 'arriveBy', 'want']) n[f] = k[f]; n.dates = near ? k.dates : move(D, shift); }
   else if (!soon) { if (!NOT.test(t)) recall(n, k, heard, said); untangle(n, !heard.some(([x, bare]) => x === n.arriveBy && !bare)); }
-  return n;
+  return nextWeek(t, n, now, min);
 }
 
 // ---------- 挑時間 ----------

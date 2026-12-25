@@ -33,3 +33,9 @@ export function flip(els, change, ms = 900) {
     t.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(${a.height / b.height})`, transformOrigin: '0 0', opacity: t === e ? 1 : .2 }, { transform: 'none', transformOrigin: '0 0', opacity: 1 }], { duration: ms, easing: 'cubic-bezier(.5,0,.1,1)' });
   });
 }
+/** 一塊東西要不見了：留一份影子在原地淡掉 */
+export function leave(e, ms = 260) {
+  if (still) return; const r = e.getBoundingClientRect(), g = e.cloneNode(true);
+  g.setAttribute('aria-hidden', 'true'); g.inert = true; Object.assign(g.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, zIndex: 1 }); g.classList.remove('q'); document.body.append(g);
+  g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: ms, easing: 'ease-in', fill: 'forwards' }).onfinish = () => g.remove();
+}

@@ -16,7 +16,7 @@ await p.goto(`file://${root}/index.html`); await p.waitForFunction('window.__app
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-')); let n = 0;
 const roll = async (sec) => { for (let i = 0; i < sec * 24; i++) { await p.evaluate(() => window.__tick(1000 / 24)); await p.screenshot({ path: path.join(dir, `${String(n++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 }); } };
 await p.evaluate(() => window.__tick(1)); await new Promise((r) => setTimeout(r, 800)); await p.evaluate(() => window.__app.scene.setHour(5.6)); await roll(7);
-for (const c of '初四下午三點從台中回台北') { await p.type('#q-when', c); await roll(1 / 12); }
+for (const c of '初四下午三點從台中回台北') { await p.type('#q', c); await roll(1 / 12); }
 await p.keyboard.press('Enter'); await new Promise((r) => setTimeout(r, 1500)); await roll(5);
 await p.evaluate(() => [...document.querySelectorAll('#sub button[data-h]')].at(-1).click()); await new Promise((r) => setTimeout(r, 500)); await roll(16);
 await b.close();
