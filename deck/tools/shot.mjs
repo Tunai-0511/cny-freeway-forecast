@@ -3,7 +3,7 @@
 //       node tools/shot.mjs 3 5        → 只輸出第 3、5 頁（1 起算）
 //       node tools/shot.mjs --pdf      → 全部頁＋ out/連假返鄉幾點出門最不塞_簡報.pdf
 //       node tools/shot.mjs --check    → 只做版面檢查、不存圖
-// 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小；5 分鐘版再加：字型裡沒有的字）和術語檢查（tools/jargon.mjs：畫面、講稿不能有沒解釋的術語），
+// 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小；5 分鐘版再加：字型裡沒有的字）和用語檢查（tools/jargon.mjs：完整版不能有沒解釋的術語；5 分鐘版用報告用語，不能有口號句型和考試的比喻），
 // 有問題就列出來並以代碼 1 結束。
 import { findChrome } from './chrome.mjs';
 import { createRequire } from 'node:module';
@@ -11,7 +11,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RULES, jargonIssues } from './jargon.mjs';
+import { RULES, FORMAL, jargonIssues } from './jargon.mjs';
 
 const CHROME = findChrome();
 const require = createRequire(import.meta.url);
@@ -99,7 +99,7 @@ let bad = 0;
 for (const p of pages) {
   const t0 = Date.now();
   await pg.evaluate(async (i) => { await window.renderSlide(i); }, p - 1);
-  const issues = [...await pg.evaluate(layoutIssues), ...await pg.evaluate(jargonIssues, RULES, p - 1), ...await missing()];
+  const issues = [...await pg.evaluate(layoutIssues), ...await pg.evaluate(jargonIssues, V5 ? FORMAL : RULES, p - 1), ...await missing()];
   if (issues.length) { bad++; issues.forEach((m) => console.log(`  第 ${p} 頁 ${m}`)); }
   if (checkOnly) continue;
   const f = path.join(outDir, String(p).padStart(2, '0') + '.png');

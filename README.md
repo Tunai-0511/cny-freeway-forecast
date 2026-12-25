@@ -7,11 +7,11 @@
 **網站：https://freeway.tun9i.com** 用一句話問任何日期、任何地點，例如「週五下班從台北回台南」，回答幾點走、走哪條、要開多久。
 網站的算法和報告不同：報告是提前 4 個月猜春節，網站是把過去同一種日子的實際車速重開一遍，取中間那趟，細節見 `web-next/README.md`。
 
-**影片：** 57 秒。GitHub 的播放器預設是靜音，要聽配樂請點一下喇叭。
+**影片：** 93 秒，最後一段說明期末報告五種模型的加權方式。GitHub 的播放器預設是靜音，要聽配樂請點一下喇叭。
 
-https://github.com/user-attachments/assets/3a72078b-f5ac-43e1-b222-014185e9b2cb
+https://github.com/user-attachments/assets/c02577f4-92fa-44a4-93d2-40fc454bb4e8
 
-這裡放的是壓縮過的版本，畫質最好的原檔（66 MB）[在這裡下載](https://github.com/Tunai-0511/cny-freeway-forecast/releases/download/demo-video/freeway-demo.mp4)，說明在 [Releases](https://github.com/Tunai-0511/cny-freeway-forecast/releases/tag/demo-video)。
+這裡放的是壓縮過的版本，畫質最好的原檔（94 MB）[在這裡下載](https://github.com/Tunai-0511/cny-freeway-forecast/releases/download/demo-video/freeway-demo.mp4)，說明在 [Releases](https://github.com/Tunai-0511/cny-freeway-forecast/releases/tag/demo-video)。
 配樂："Inspired" Kevin MacLeod (incompetech.com)，以 [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) 授權，配合影片長度剪接過。
 
 ## 資料夾

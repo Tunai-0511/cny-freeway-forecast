@@ -155,6 +155,30 @@ def vote_example(n, code="N1_TPE_TXG"):
             "hyb": r(hv, 3), "lo": r(rec["worst_lo"], 3), "hi": r(rec["worst_hi"], 3)}
 
 
+def mix_rule(n):
+    """「比重怎麼來」頁：模擬考（驗證期）裡三種情況各有幾題、每個成員平均猜錯幾分鐘，和照不同比重合起來的誤差。
+    比重本身讀 HYB.json；這裡用原始預測重算誤差，並確認 (1−s)·考出來的比重＋s·單一最佳成員 等於最後用的比重。"""
+    H = n["params"]["HYB"]
+    F, M = H["final"], H["members"]
+    p = {m: bt.load_pred(m, "valid").sort("corridor", "t") for m in M}
+    b = p[M[0]]
+    tt = b["tt"].cast(pl.Float64).fill_null(np.nan).to_numpy()
+    ok = b["usable"].to_numpy().astype(bool) & ~np.isnan(tt)
+    P = np.column_stack([p[m]["tt_hat"].to_numpy() for m in M])
+    g = np.searchsorted(H["cuts"], np.exp(p[H["regime_model"]]["y_hat"].to_numpy()), side="right")
+    a, L, W = M.index(F["anchor"]), np.array(F["regime_weights"]), np.array(F["weights"])
+    assert np.abs((1 - F["s"]) * L + F["s"] * np.eye(len(M))[a] - W).max() < 1e-5
+    out = {"s": F["s"], "anchor": F["anchor"], "cuts": H["cuts"], "holidays": list(H["folds"]), "regimes": []}
+    for k in range(len(W)):
+        m = ok & (g == k)
+        assert int(m.sum()) == F["n_rows"][k]
+        err = lambda q: r(np.abs(q - tt[m]).mean(), 3)
+        E = P[m] - tt[m, None]
+        out["regimes"].append({"n": int(m.sum()), "mae": {x: err(P[m][:, i]) for i, x in enumerate(M)}, "learned": err(P[m] @ L[k]), "final": err(P[m] @ W[k]),
+                               "alike": {x: r(np.corrcoef(E[:, a], E[:, i])[0, 1], 3) for i, x in enumerate(M)}})   # alike：和最佳成員的誤差一起變的程度
+    return out
+
+
 def texts():
     """報告函式算出的幾個值。簡報只用到 final_model；labels 會被 src/labels.js 換成白話名稱；
     其餘（*_short 幾段句子、corr_groups、suspect、moe_one、short）目前沒有頁面用到。"""
@@ -174,7 +198,7 @@ def main():
     n["hourly2027"] = hourly2027()
     n["deck"] = {"folds": folds(), "problem": day_series("N1_TXG_TPE", "2024-02-13"), "relay": relay_example(),
                  "cny_heat": cny_heat(), "gantry": gantry(), "pred_actual": pred_actual(), "texts": texts(),
-                 "last_alt": last_alt_actual(n), "train_example": train_example(), "train_rows": train_rows(), "vote": vote_example(n)}
+                 "last_alt": last_alt_actual(n), "train_example": train_example(), "train_rows": train_rows(), "vote": vote_example(n), "mix": mix_rule(n)}
     OUT.write_text("// 由 deck/build_data.py 產生，不要手改\nwindow.N = " + json.dumps(n, ensure_ascii=False, separators=(",", ":"), default=str) + ";\n")
     print(f"寫入 {OUT.relative_to(ROOT)}（{OUT.stat().st_size / 1024:.0f} KB）")
 

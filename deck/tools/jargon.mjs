@@ -36,13 +36,29 @@ export const RULES = [
   { re: '20\\d\\d(?:春節|清明|端午|中秋|國慶|元旦|二二八|兒童|勞動|教師|光復|雙十)', say: '連假代號年份後空一格（2025 春節）' },
 ];
 
+// 5 分鐘版（?v=5）用報告用語：可以用專業術語，但同一頁要附一句解釋；
+// 不能有口號句型、擬人和考試的比喻。title：只檢查標題。
+export const FORMAL = [
+  ...RULES.filter((r) => /記號|空一格/.test(r.say)),
+  { re: '[，、：！？]', title: true, say: '標題寫成一個完整的名詞片語或一句話，不要「半句，再半句」的口號句型' },
+  { re: '聽誰的|說了算|照樣|沒那麼|還比較準|學偏|摻一點|那台|這台|老實說|說穿了|關鍵在於', say: '口語、擬人，改成報告用語' },
+  { re: '模擬考|正式考|考卷|考題|練習題|對答案|死背|背答案', say: '考試的比喻，改說驗證資料、測試資料、訓練資料、實際值、過度擬合' },
+  { re: '猜', say: '改說「預測」' },
+  { re: '(?:很|會|又|越)塞(?!車)|(?<!最)不塞(?!車)|最塞', say: '改說「順暢／壅塞／嚴重壅塞」「自由流（不塞車時）」「尖峰」' },
+  { re: '比重', say: '改說「權重」' },
+  { re: '自由流', gloss: '不塞車時', say: '同一頁要寫「自由流（不塞車時）」' },
+  { re: '過度擬合', gloss: '只記住訓練資料|驗證誤差|驗證資料只有', say: '同一頁要說明過度擬合是什麼' },
+  { re: 'MAE', gloss: '平均絕對誤差', say: '同一頁要寫「平均絕對誤差」' },
+];
+
 // 在頁面裡跑（puppeteer evaluate）：k 是第幾頁（0 起算）
 export function jargonIssues(rules, k) {
   const face = [...document.querySelectorAll('#txt > .t')].map((e) => e.textContent).join('\n');
   const notes = (D.slides[k] && D.slides[k].notes) || '';
-  const both = face + '\n' + notes, out = [];
+  const both = face + '\n' + notes, out = [], head = D.slides[k].id === 'cover' ? '' : [...document.querySelectorAll('#txt > .h1')].map((e) => e.textContent).join('\n');   // 封面是報告的正式名稱，不檢查句型
   for (const r of rules) {
     const re = new RegExp(r.re, r.flags || '');
+    if (r.title) { if (re.test(head)) out.push(`標題「${head}」：${r.say}`); continue; }
     const where = [re.test(face) ? '畫面' : '', re.test(notes) ? '講稿' : ''].filter(Boolean);
     if (!where.length || (r.gloss && new RegExp(r.gloss).test(both))) continue;
     out.push(`術語「${(face.match(re) || notes.match(re))[0].trim()}」在${where.join('、')}：${r.say}`);
