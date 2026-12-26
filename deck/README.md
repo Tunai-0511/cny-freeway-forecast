@@ -40,7 +40,7 @@ node tools/anim.mjs                          # 可選
 交件的 pptx 由 `pipeline/w2_slides.py` 把 `out/slides/` 的 PNG 一頁一張包起來，講稿放備註。
 
 **5 分鐘版**（上台只有 5 分鐘時用，9 頁）：頁序在 `flow.js` 的 `SHORT`，講稿是各頁的 `short`；看網頁開 `index.html?v=5`。
-`V=5 node tools/shot.mjs`、`V=5 node tools/notes.mjs` 輸出到 `out5/`（上台開 `out5/播放.html`）和 `講稿_5分鐘.md`，`.venv/bin/python -I pipeline/w2_slides.py 5` → `report/連假返鄉幾點出門最不塞_簡報_5分鐘.pptx`。完整版的 `out/` 不受影響。
+`V=5 node tools/shot.mjs`、`V=5 node tools/notes.mjs` 輸出到 `out5/`（上台開 `out5/播放.html`）和 `講稿_5分鐘.md`，`.venv/bin/python -I pipeline/w2_slides.py 5` → `report/連假返鄉幾點出門最不塞_簡報_5分鐘.pptx`。交 PDF 用 `V=5 node tools/shot.mjs --pdf` → `report/連假返鄉幾點出門最不塞_簡報_5分鐘.pdf`（背景是圖，文字和圖表是向量，可以放大、搜尋；不含講稿）。完整版的 `out/` 不受影響。
 改了文字、用到新的字，先跑 `.venv/bin/python -I deck/build_font.py` 重做字型；漏跑的話 `shot.mjs` 會列出缺哪些字。
 
 字型：5 分鐘版用昭源環方（Chiron GoRound TC，SIL OFL），字型檔跟著 repo，在哪台電腦輸出都一樣；原檔 51 MB 不在 repo，來源和放的位置寫在 `build_font.py`。

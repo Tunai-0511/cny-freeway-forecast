@@ -3,7 +3,7 @@ numbers.json 沒有的少數數字直接讀檔，例如成本的原始秒數、�
 第七章 2024 年的實際值（data/ 的資料表）、圖 17 那段的逐時值（results/forecast/cny2027_hourly.csv）、
 6.7 節的分裂次數與 SHAP（results/params/ 的 CSV）。
 
-黃底的地方留給本人：封面的姓名、學號、課程，以及心得。
+封面的姓名、學號讀 deck/author.js；空著的話顯示黃底「（請填寫）」。
 用法：python -I pipeline/w1_report.py   → report/連假返鄉幾點出門最不塞_期末報告.docx
 """
 import datetime as dt
@@ -514,6 +514,11 @@ class Report:
 
 
 # ---------------------------------------------------------------- 內容
+def author():
+    """姓名、學號：和簡報封面共用 deck/author.js；空著的話封面顯示黃底「（請填寫）」。"""
+    return dict(re.findall(r"(\w+): '([^']*)'", (ROOT / "deck" / "author.js").read_text(encoding="utf-8")))
+
+
 def cover(r):
     for _ in range(5):
         r.doc.add_paragraph()
@@ -522,8 +527,10 @@ def cover(r):
     r.p("用高速公路 ETC 門架資料預測連假每個出發時刻的行車時間", indent=False, align="center", size=14, after=60)
     for _ in range(4):
         r.doc.add_paragraph()
-    for k in ("課程", "姓名", "學號"):
-        r.p(f"{k}：[[（請填寫）]]", indent=False, align="center", size=13)
+    r.p("課程：資料科學", indent=False, align="center", size=13)
+    a = author()
+    for k, key in (("姓名", "name"), ("學號", "id")):
+        r.p(f"{k}：{a.get(key) or '[[（請填寫）]]'}", indent=False, align="center", size=13)
     r.p("日期：2026 年 12 月", indent=False, align="center", size=13)
     r.page_break()
 
@@ -1741,8 +1748,6 @@ def sec_conclusion(r):
     r.h("九、結論", 1)
     for para in RESULT_TEXT.get("conclusion", ["（結論待補）"]):
         r.p(para)
-    r.h("心得", 1)
-    r.p("[[（請本人撰寫心得）]]")
     r.h("資料來源", 1)
     r.bullets([
         "交通部高速公路局「交通資料庫」：TDCS 各類車種旅次路徑原始資料（M06A），https://tisvcloud.freeway.gov.tw/",

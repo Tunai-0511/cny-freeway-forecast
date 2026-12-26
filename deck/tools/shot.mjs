@@ -1,7 +1,7 @@
 // 用 headless Chrome 把每頁的完成狀態存成 PNG（out/slides/NN.png），可選擇再合成 PDF。
 // 用法：node tools/shot.mjs            → 全部頁
 //       node tools/shot.mjs 3 5        → 只輸出第 3、5 頁（1 起算）
-//       node tools/shot.mjs --pdf      → 全部頁＋ out/連假返鄉幾點出門最不塞_簡報.pdf
+//       node tools/shot.mjs --pdf      → 全部頁＋ ../report/連假返鄉幾點出門最不塞_簡報.pdf（文字和圖表是向量）
 //       node tools/shot.mjs --check    → 只做版面檢查、不存圖
 // 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小；5 分鐘版再加：字型裡沒有的字）和用語檢查（tools/jargon.mjs：完整版不能有沒解釋的術語；5 分鐘版用報告用語，不能有口號句型和考試的比喻），
 // 有問題就列出來並以代碼 1 結束。
@@ -94,7 +94,24 @@ const missing = async () => {
   return lack.length ? [`字型裡沒有這些字（重跑 build_font.py）：${lack.join('')}`] : [];
 };
 
-const files = [];
+/** PDF 的一頁：背景（紙、馬路的筆觸）用圖，文字和圖表留向量，放大不會糊，也能搜尋 */
+async function sheet(p) {
+  const show = (v) => pg.evaluate(async (v) => { document.getElementById('txt').style.visibility = v; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, v);
+  await show('hidden');
+  const bg = Buffer.from(await pg.screenshot({ type: 'png' })).toString('base64');
+  await show('visible');
+  const txt = await pg.evaluate((k) => {
+    const t = document.getElementById('txt'), c = t.cloneNode(true), to = c.querySelectorAll('canvas');
+    // 電子看板的燈點畫在 canvas 上，複製不到內容，換成圖
+    t.querySelectorAll('canvas').forEach((cv, i) => { const im = new Image(); im.src = cv.toDataURL(); im.alt = ''; im.style.cssText = cv.style.cssText; im.style.width = `${cv.offsetWidth}px`; im.style.height = `${cv.offsetHeight}px`; to[i].replaceWith(im); });
+    c.querySelectorAll('.sr').forEach((e) => e.remove());
+    // 各頁的裁切代號會撞名，排在同一份裡要分開
+    return c.outerHTML.replace(/\bid="(?!txt")([^"]+)"/g, `id="p${k}-$1"`).replace(/url\((&quot;|["']?)#/g, `url($1#p${k}-`).replace(/href="#/g, `href="#p${k}-`);
+  }, p);
+  return `<section><img alt="" src="data:image/png;base64,${bg}">${txt}</section>`;
+}
+
+const files = [], sheets = [];
 let bad = 0;
 for (const p of pages) {
   const t0 = Date.now();
@@ -105,17 +122,22 @@ for (const p of pages) {
   const f = path.join(outDir, String(p).padStart(2, '0') + '.png');
   fs.writeFileSync(f, await pg.screenshot({ type: 'png' }));
   files.push(f);
+  if (wantPdf) sheets.push(await sheet(p));
   console.log(`${p} -> ${path.relative(root, f)} (${Date.now() - t0}ms)`);
 }
 console.log(bad ? `版面檢查：${bad} 頁有問題` : `版面檢查：${pages.length} 頁都通過`);
 
 if (wantPdf) {
-  const imgs = files.map((f) => `<img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}">`).join('');
-  const pp = await browser.newPage();
-  await pp.setContent(`<style>@page{size:1920px 1080px;margin:0}body{margin:0}img{display:block;width:1920px;height:1080px;page-break-after:always}</style>${imgs}`);
-  const pdf = path.join(OUT, `連假返鄉幾點出門最不塞_簡報${V5 ? '_5分鐘' : ''}.pdf`);
-  await pp.pdf({ path: pdf, width: '1920px', height: '1080px', printBackground: true });
-  console.log('pdf ->', path.relative(root, pdf));
+  await pg.evaluate(async (html) => {
+    const css = document.createElement('style');
+    css.textContent = '@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:#fff}section{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page;break-inside:avoid}section:last-child{break-after:auto}section>img{position:absolute;left:0;top:0;width:1920px;height:1080px}';
+    document.head.append(css); document.body.innerHTML = html;
+    await Promise.all([...document.images].map((i) => i.decode())); await document.fonts.ready;
+  }, sheets.join(''));
+  await pg.emulateMediaType('screen');
+  const pdf = path.join(root, '..', 'report', `連假返鄉幾點出門最不塞_簡報${V5 ? '_5分鐘' : ''}.pdf`);
+  await pg.pdf({ path: pdf, width: '1920px', height: '1080px', printBackground: true, timeout: 120000 });
+  console.log(`pdf -> ${path.relative(root, pdf)} (${(fs.statSync(pdf).size / 1e6).toFixed(1)} MB)`);
 }
 // 簡報改過以後，舊的動畫（out/anim/NN.mp4）會和新的圖對不上：比原始檔舊、或頁碼已經不存在的就刪掉；
 // 播放頁沒有動畫會直接顯示圖，要動畫就重跑 node tools/anim.mjs
