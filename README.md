@@ -9,7 +9,7 @@
 
 **影片：** 93 秒，最後一段說明期末報告五種模型的加權方式。GitHub 的播放器預設是靜音，要聽配樂請點一下喇叭。
 
-https://github.com/user-attachments/assets/c02577f4-92fa-44a4-93d2-40fc454bb4e8
+https://github.com/user-attachments/assets/b8d6db98-e3a4-4793-ba6e-bf074c50f2ed
 
 這裡放的是壓縮過的版本，畫質最好的原檔（94 MB）[在這裡下載](https://github.com/Tunai-0511/cny-freeway-forecast/releases/download/demo-video/freeway-demo.mp4)，說明在 [Releases](https://github.com/Tunai-0511/cny-freeway-forecast/releases/tag/demo-video)。
 配樂："Inspired" Kevin MacLeod (incompetech.com)，以 [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) 授權，配合影片長度剪接過。
