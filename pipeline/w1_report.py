@@ -43,6 +43,8 @@ SV = {r["model"]: r for r in E.get("scores_valid", [])}
 ST = {r["model"]: r for r in E.get("scores_test", [])}
 PT = {r["model"]: r for r in E.get("paired_test", [])}
 DT = {r["model"]: r for r in E.get("decision_test", [])}
+SCOPE = {(r["scope"], r["model"]): r for r in E.get("scopes_test", [])}      # 測試期分範圍的誤差：all／day／holiday_day／cny_day
+DEP = E.get("departures_test") or {}                                        # 「幾點出門」的幾種選法，比最快多花幾分
 COST = {r["model"]: r for r in (N.get("figures") or {}).get("cost", [])}
 REF = D["ref_model"]
 REF_TERM = "查表＋水準校正；簡報裡叫「查表＋今年路況」"    # 報告第一次提到比較基準時（摘要）用，對照簡報的叫法
@@ -309,6 +311,77 @@ def best_count_text(split="valid"):
     return f"{lab} {len(bh)} 個連假裡，沒有一個模型每次都最準（" + "，".join(parts) + "）"
 
 
+def ff_late_text():
+    """1.2 節：不塞時用到 FF_UNTIL，比前幾個測試連假的訓練截止日還晚；混合系統又用它分情況，照實說並附上重算的差距（numbers.json 的 ff_check）。"""
+    c = N.get("ff_check") or {}
+    if not c or not c["late_holidays"]:
+        return ""
+    late = c["late_holidays"]
+    a, b = fx(c["mae"], 3), fx(c["mae_alt"], 3)
+    if abs(c["mae_alt"] - c["mae"]) > 0.02:
+        raise SystemExit("不塞時改用較早的資料，成績差超過 0.02 分，1.2 節不能說影響可以忽略")
+    return (f"要照實說明的是，前 {len(late)} 個測試連假（{'、'.join(hn(h) for h in late)}）的訓練截止日早於 {D['ff_until'][:4]} 年底，"
+            "所以它們的「不塞時」用到了截止日之後的資料，混合系統又用不塞時判斷塞車程度（5.9 節）。"
+            f"我們改用 {c['ff_end_alt']} 以前的資料重新判斷，其他都不動，混合系統的測試期 MAE 從 {a} 變成 {b} 分，影響可以忽略。")
+
+
+def scope_text():
+    """6.1 節：總平均包含連假前後的日子和夜間；把範圍縮到連假當天白天、春節白天，混合系統和查表的高下會反過來。"""
+    fin = final_model()
+    ms = [m for m in (fin, "B1_lookup", REF, "M4_lgbm") if ("holiday_day", m) in SCOPE]
+    if fin != "HYB" or len(ms) < 4:
+        return ""
+    v = lambda k, m: SCOPE[k, m]["mae"]                                     # noqa: E731
+    look = ("B1_lookup", REF)
+    if not all(v(k, m) < v(k, fin) for k in ("holiday_day", "cny_day") for m in look):
+        raise SystemExit("連假白天查表不再比混合系統準，6.1 節的說法要改")
+    share = 1 - SCOPE["holiday_day", fin]["n"] / SCOPE["day", fin]["n"]
+    b = SCOPE["cny_day", fin]["bias"]
+    return (f"**連假當天的誤差比總平均大。**測試期的窗口包含每個連假前後各 {D['window_pad_days']} 天，白天的格子有 {share * 100:.0f}% 是這些前後的日子。"
+            f"只看連假當天的白天，{Q(fin)}的 MAE 是 {fx(v('holiday_day', fin))} 分，春節當天的白天是 {fx(v('cny_day', fin))} 分"
+            + (f"（平均低估 {fx(-b, 1)} 分）" if b < 0 else "") + f"。在這兩個範圍裡，兩種查表都比混合系統準（{tref('scopes')}）："
+            f"春節白天{Q('B1_lookup')}是 {fx(v('cny_day', 'B1_lookup'))} 分。"
+            "所以要估「連假白天會開多久」，本系統沒有比照農曆查表更好；拿來決定幾點出門就可靠得多（6.4 節）。"
+            "這張表是看過測試期成績之後才加算的，只用來說明，沒有因此更換模型。")
+
+
+def scope_table(r):
+    fin = final_model()
+    ms = [m for m in (fin, "M4_lgbm", "B1_lookup", REF) if ("holiday_day", m) in SCOPE]
+    if not ms:
+        return
+    ks = [("all", "全部時段"), ("day", "白天"), ("holiday_day", "連假當天的白天"), ("cny_day", "春節當天的白天")]
+    r.table(["範圍", "格數"] + [L(m) for m in ms],
+            [[name, f"{SCOPE[k, fin]['n']:,}"] + [fx(SCOPE[k, m]["mae"]) for m in ms] for k, name in ks],
+            "測試期的 MAE（分鐘），範圍逐步縮小到連假當天（白天＝6～21 時出發）",
+            widths=[3.4, 1.8] + [2.75] * len(ms), align_right=tuple(range(1, 2 + len(ms))), key="scopes")
+
+
+def departure_rows():
+    """6.4 節的表：各種選法 × 三個範圍，比當天最快的時刻平均多花幾分。"""
+    d, fin = DEP.get("day"), final_model()
+    if not d:
+        return []
+    lo, hi = d["hours"]
+    rules = [(fin, f"照{Q(fin)}的預測"), ("B1_lookup", f"照{Q('B1_lookup')}的預測"), (REF, f"照{Q(REF)}的預測"), ("M4_lgbm", f"照{Q('M4_lgbm')}的預測"),
+             ("first", f"固定 {lo} 時出發"), ("last", f"固定 {hi} 時出發"), ("any", f"任選一個整點（{hi - lo + 1} 個整點的平均）")]
+    return [[name] + [fx(d["loss"][g][k]) for g in ("all", "holiday", "holiday_jam")] for k, name in rules if k in d["loss"]["all"]]
+
+
+def departure_text():
+    """6.4 節：預測比固定時刻好多少、和查表差多少、系統多半建議哪些時刻、不能清早或深夜出門時怎樣。"""
+    d, m, fin = DEP["day"], DEP["mid"], final_model()
+    h, (lo, hi), (a, b) = d["loss"]["holiday"], d["hours"], m["hours"]
+    if not (h[fin] < min(h["B1_lookup"], h[REF]) and min(h["B1_lookup"], h[REF]) - h[fin] < 0.5 and min(h["first"], h["last"]) > 10 * h[fin]):
+        raise SystemExit("幾點出門的比較結果變了，6.4 節的說法要改")
+    return (f"**和不看預測的選法比。**{tref('departures')} 把照預測和固定時刻放在一起。{Q(fin)}的建議有 {d['edge_share'][fin] * 100:.0f}% 是 {lo} 時或 {hi} 時，"
+            f"但固定同一個時刻並不夠：連假當天永遠 {lo} 時出發，平均比最快多花 {fx(h['first'])} 分，永遠 {hi} 時是 {fx(h['last'])} 分，"
+            f"照預測是 {fx(h[fin])} 分，因為哪一天該早走、哪一天該晚走，要看方向和是連假第幾天。"
+            f"查表也做得到（{fx(h['B1_lookup'])} 分），和混合系統只差幾秒，實際上分不出高下。"
+            f"如果只能在 {a}～{b} 時之間出發，連假當天照預測平均多花 {fx(m['loss']['holiday'][fin])} 分，任選是 {fx(m['loss']['holiday']['any'])} 分。"
+            "這張表也是看過測試期成績之後才加算的，沒有拿來挑模型或改設定。")
+
+
 def hyb_disclosure():
     """摘要用的揭露：改用混合系統的時間點、事先規則原本選誰、單一模型測試期重跑過一次。"""
     return (f"改用混合系統是看過單一模型的測試成績之後才決定的，事先定的規則原本選{Q(rule_pick())}；"
@@ -565,11 +638,15 @@ def abstract(r):
         r.p(f"模型由簡到難做了查表法、複迴歸、KNN、k-means、LightGBM、LSTM 與混合專家（MoE）。{best_count_text()}，"
             f"所以最終系統把其中 {nm} 個模型的預測依「事前預測的塞車程度」分情況加權合成（**混合系統**），"
             f"權重只用驗證期決定（{hyb_disclosure()}）。"
-            f"測試期平均絕對誤差 {ST[fin]['mae']:.2f} 分鐘（白天 6～21 時出發 {ST[fin]['mae_day']:.2f} 分鐘），"
+            f"測試期平均絕對誤差 {ST[fin]['mae']:.2f} 分鐘（白天 6～21 時出發 {ST[fin]['mae_day']:.2f} 分鐘"
+            + (f"，只看連假當天的白天是 {fx(SCOPE['holiday_day', fin]['mae'])} 分鐘" if ("holiday_day", fin) in SCOPE else "") + "），"
             f"單一模型裡驗證期最好的{Q(rp)}是 {ST[rp]['mae']:.2f} 分鐘，比較基準（{REF_TERM}）{ST[REF]['mae']:.2f} 分鐘"
             + abstract_paired_text()
             + (f"；測試期最準的是{Q(best_t)}（{ST[best_t]['mae']:.2f} 分鐘）"
                if (best_t := min(ST, key=lambda m: ST[m]["mae"])) != fin else "")
+            + (f"。拿來決定幾點出門，連假當天照預測出發，平均只比最快的時刻多花 {fx(DEP['day']['loss']['holiday'][fin])} 分鐘，"
+               f"固定早上 {DEP['day']['hours'][0]} 點出發則多 {fx(DEP['day']['loss']['holiday']['first'])} 分鐘；"
+               "但要估連假白天會開多久，查表仍比較準（6.1、6.4 節）" if DEP else "")
             + f"。{reco}")
     elif fin and fin in ST:
         r.p(f"模型由簡到難比較了查表法、複迴歸、KNN、k-means、LightGBM、LSTM 與混合專家（MoE）。"
@@ -647,7 +724,7 @@ def sec_topic(r):
     r.p(f"這段期間包含驗證期的 {len(T['folds']['valid'])} 個連假，但不含測試期（測試期從 {hn(T['folds']['test'][0])}開始）。"
         f"改成只用 {T['ff_prevalid_end']} 以前（第一個驗證連假的訓練截止日）的資料來算，不塞時只差 "
         f"{min(fp, key=abs):+.1f}%～{max(fp, key=abs):+.1f}%（例如{c0['name']} {c0['ff']:.1f} 分變成 {c0['ff_prevalid']:.1f} 分）；"
-        "它是每條路線一個固定的倍數，所有模型都用同一個值，所以不影響模型之間的比較。")
+        "它是每條路線一個固定的值，所有模型都用同一個。" + ff_late_text())
     r.h("1.3 怎樣算「預測得好」", 2)
     lv = {}
     for x in E.get("by_level_test", []):
@@ -702,7 +779,8 @@ def sec_topic(r):
         "報告裡的數字都是這一輪的；模型設計、比較基準和當時選最終模型的規則都沒有因為第一輪的測試成績而改變。"
         f"同一輪也修正了審查發現的一個小問題：「四個月前的平常水準」原本取目標日前 {S6.REF_FROM}～{S6.REF_TO} 天，"
         "連假窗口後段的日子會用到訓練截止日之後幾天的普通日，比實際預測 2027 春節時（資料只到 2026-10-05）多看到一點；"
-        "現在一律截在各連假的訓練截止日，回測和實際預測的條件完全一樣。這個修正對所有模型都一樣，"
+        "現在一律截在各連假的訓練截止日，模型的輸入和實際預測時一樣，只用得到截止日以前的資料"
+        "（唯一的例外是 1.2 節的「不塞時」，影響可以忽略）。這個修正對所有模型都一樣，"
         "審查時在第一輪重算，查表的測試期誤差只差約 0.01 分。")
     r.fig("eda_01_backtest_timeline", "回測設計：每個連假窗口在時間軸上的位置與用途")
 
@@ -1400,6 +1478,15 @@ def sec_hybrid(r):
                      + ("，比單一模型還差" if a5["mae"] > SV[anc]["mae"] else "")
                      + (f"；把混合專家加回去是 {a6['mae']:.3f} 分（比採用版少 {SV['HYB']['mae'] - a6['mae']:.3f} 分）" if a6 else "")
                      + "。這些數字由 m7_hybrid.py 用同樣的巢狀驗證重算，記在 results/params/HYB.json（混合系統的參數檔）。")
+    fw = hd.get("forward") or {}
+    if fw:
+        x, y = fw["as_designed"], fw["anchor_fixed"]
+        if not (x["diff"] > 0 and y["diff"] > 0):
+            raise SystemExit("往前推的檢查結果變了，5.9 節的說法要改")
+        items.append(f"**只用更早的連假決定權重時，混合系統沒有比較準。**留一連假會用到比較晚的連假來決定權重；定案前另外做過一次往前推的檢查，"
+                     f"權重只用更早的驗證連假決定，評後面的 {x['n_hol']} 個連假：混合系統的 MAE 比單獨的{Q('M4_lgbm')}多 {fx(x['diff'])} 分，"
+                     f"{x['n_hol']} 個裡只有 {x['wins']} 個比較準。主要原因是一開始只有兩三個連假，會把最佳單一模型選成 KNN；固定以 LightGBM 為主時，差距縮小到 {fx(y['diff'])} 分。"
+                     "所以巢狀驗證的進步要保守看待（紀錄在 experiments/hybrid_design/judge/j2_forward.log）。")
     sel = E.get("selection") or {}
     if sel.get("single_rule_pick"):
         items.append("**測試期的使用紀錄**：加入混合系統之前，各單一模型的測試期分數已經算過、看過（第六章的表）；"
@@ -1572,6 +1659,9 @@ def sec_results(r):
                 f"各模型的成績（分鐘；「誤差 ≤10%」＝誤差在實際行車時間 10% 以內的格子比例；秒數＝{len(T['folds']['test'])} 個測試連假合計）",
                 widths=[3.9, 1.6, 1.6, 1.9, 1.7, 1.9, 1.7, 2.0], align_right=(1, 2, 3, 4, 5, 6, 7), key="scores")
         r.p(RESULT_TEXT.get("overall", "（結果說明待補）"))      # 文字放在圖前面：大圖換頁時，空白由文字補上
+        if scope_text():
+            r.p(scope_text())
+            scope_table(r)
         r.fig("res_01_models", "各模型驗證期與測試期的 MAE"
               + (f"（「{L(final_model())}」是看過單一模型的測試期成績後才加入的，見 1.4 節；它的驗證期分數是巢狀留一連假）"
                  if final_model() == "HYB" and final_model() != rule_pick() else ""))
@@ -1607,6 +1697,12 @@ def sec_results(r):
             f"照預測挑白天（6～21 時出發）最快的時刻出門，平均只比「事後看真正最快的時刻」多花 {d['regret']:.1f} 分鐘；"
             f"挑一個排在中間（中位數）的白天時刻，平均要多花 {d['regret_random']:.1f} 分鐘。" + regret_ref_text(fin),
         ])
+        if DEP:
+            r.p(departure_text())
+            r.table(["出發時刻怎麼選", f"全部（{DEP['day']['days']['all']:,} 個）", f"連假當天（{DEP['day']['days']['holiday']:,} 個）",
+                     f"連假當天且有塞車（{DEP['day']['days']['holiday_jam']:,} 個）"], departure_rows(),
+                    "照不同方法選白天的出發時刻，比當天最快的時刻平均多花幾分鐘（測試期；個數＝路線 × 日，16 個整點都有實際值才算）",
+                    widths=[6.6, 2.9, 3.2, 3.5], align_right=(1, 2, 3), key="departures")
     r.h("6.5 預測區間", 2)
     iv = (E.get("intervals") or {}).get(fin) if fin else None
     if iv:
@@ -2759,7 +2855,8 @@ def t_conclusion():
                    "（" + (f"查表＋水準校正 {fx(DT[REF]['regret'], 1)} 分；" if REF in DT and fin != REF else "")
                    + f"所有模型介於 {min(rg):.1f}～{max(rg):.1f} 分），挑排在中間（中位數）的白天時刻則要多 {d['regret_random']:.1f} 分鐘；"
                    f"實際有塞的日子裡，最塞的時刻有 {d['worst_in_top3'] * 100:.0f}% 落在預測最塞的前三名。"
-                   + ("就「幾點出門」這個決定而言，預測已經夠用；要再進步，可能要靠出發當天的即時資訊（事故、車流），這一點本報告沒有測試。"
+                   + (f"只看連假當天，照預測平均多 {fx(DEP['day']['loss']['holiday'][fin])} 分，固定早上 {DEP['day']['hours'][0]} 點出發則多 {fx(DEP['day']['loss']['holiday']['first'])} 分。" if DEP else "")
+                   + ("就「幾點出門」這個決定而言，預測已經夠用，但連假白天的分鐘數誤差仍大（6.1 節），尖峰要多留時間；要再進步，可能要靠出發當天的即時資訊（事故、車流），這一點本報告沒有測試。"
                       if d["regret"] < 0.2 * d["regret_random"] else ""))
     if fin in COST and REF in COST:
         out.append(f"**運算成本**：{fin_word(fin)}{Q(fin)}回測 {len(T['folds']['test'])} 個連假（每個都重新訓練）共 {ri(COST[fin]['seconds']):,} 秒"

@@ -10,7 +10,8 @@
        最塞時刻差幾小時、尖峰行車時間誤差、實際最塞的小時有沒有落在預測最塞的前 3 名、
        「照模型挑最快的時刻出門」比真正最快的時刻多花幾分（遺憾值）、
        塞車（≥ 1.3 倍自由車流時間）的開始／結束時刻誤差
-  5. 預測區間：用驗證期殘差（ln 尺度）的 10%／90% 分位數，依預測的塞車程度分層，看測試期的覆蓋率
+  5. 分範圍的誤差（連假當天、春節）和「幾點出門」的幾種選法（照預測、固定時刻、任選）
+  6. 預測區間：用驗證期殘差（ln 尺度）的 10%／90% 分位數，依預測的塞車程度分層，看測試期的覆蓋率
 選模型只看驗證期；測試期每個模型只評一次。
 
 輸出 results/eval/*.csv、results/eval/eval.json
@@ -135,6 +136,47 @@ def decisions(d: pl.DataFrame) -> pl.DataFrame:
         .with_columns((pl.col("hit") / pl.col("congested_days")).alias("hit_rate")))
 
 
+IN_HOLIDAY = ~pl.col("pos_key").cast(pl.Utf8).str.contains("^(pre|post)")     # 連假當天；其餘是前後各 3 天
+
+
+def scopes(d: pl.DataFrame) -> list[dict]:
+    """同一批預測，範圍逐步縮小到使用者最在意的時段。測試期窗口有一半以上是連假前後的日子，只看總平均會低估連假當天的誤差。"""
+    day = pl.col("hour").is_between(*bt.DAY_HOURS)
+    out = []
+    for key, f in (("all", pl.lit(True)), ("day", day), ("holiday_day", day & IN_HOLIDAY),
+                   ("cny_day", day & IN_HOLIDAY & pl.col("hol_ref").str.contains("春節"))):
+        out += [{"scope": key, **r} for r in scores(d.filter(f), ["model"]).select("model", "n", "mae", "mape", "bias").to_dicts()]
+    return out
+
+
+def departures(d: pl.DataFrame, models: list[str]) -> dict:
+    """「幾點出門」的幾種選法，平均比當天真正最快的時刻多花幾分鐘：照各模型的預測、永遠最早（6 時）、永遠最晚（21 時）、
+    任選（各整點的平均，也就是隨便挑一個的期望值）。窗口另外算 9–17 時：不能清早或深夜出門的人。
+    看過測試期成績之後才加的分析（2026-12-28），只用來說明，沒有拿來挑模型或改設定。"""
+    def table(lo, hi):
+        w = d.filter(pl.col("hour").is_between(lo, hi)).sort("model", "corridor", "date", "hour")
+        rows = []
+        for (m, c, dte), g in w.group_by(["model", "corridor", "date"], maintain_order=True):
+            if g.height != hi - lo + 1:
+                continue
+            a, p = g["tt"].to_numpy(), g["tt_hat"].to_numpy()
+            r = {"corridor": str(c), "date": dte, "holiday": bool(g.select(IN_HOLIDAY).to_series()[0]), "jam": bool((a >= CONGEST * g["ff"][0]).any())}
+            rows.append(r | {"rule": m, "loss": float(a[np.argmin(p)] - a.min()), "pick": lo + int(np.argmin(p))})
+            if m == models[0]:       # 不看預測的選法和模型無關，算一次
+                rows += [r | {"rule": k, "loss": float(v - a.min()), "pick": h} for k, v, h in
+                         (("first", a[0], lo), ("last", a[-1], hi), ("any", a.mean(), None))]
+        t = pl.DataFrame(rows, infer_schema_length=None)
+        res = {"hours": [lo, hi], "loss": {}, "days": {}}
+        for key, f in (("all", pl.lit(True)), ("holiday", pl.col("holiday")), ("holiday_jam", pl.col("holiday") & pl.col("jam"))):
+            q = t.filter(f)
+            res["days"][key] = q.filter(pl.col("rule") == "any").height
+            res["loss"][key] = dict(q.group_by("rule", maintain_order=True).agg(pl.col("loss").mean()).iter_rows())
+        res["edge_share"] = dict(t.filter(pl.col("rule").is_in(models)).group_by("rule", maintain_order=True)
+                                 .agg(pl.col("pick").is_in([lo, hi]).mean()).iter_rows())     # 挑到最早或最晚那個整點的比例
+        return res
+    return {"day": table(*bt.DAY_HOURS), "mid": table(9, 17)}
+
+
 def intervals(valid: pl.DataFrame, test: pl.DataFrame, model: str) -> dict:
     """80% 預測區間：驗證期 ln 尺度殘差的 10%／90% 分位數，依預測值分層；看測試期覆蓋率。"""
     def binned(d):
@@ -235,6 +277,9 @@ def main():
     dec.write_csv(OUT / "decision_test.csv")
     res["decision_test"] = dec.with_columns(pl.col("model").cast(pl.Utf8)).to_dicts()
     print("== 決策指標（測試期）"); print(dec)
+    res["scopes_test"] = scopes(test)
+    res["departures_test"] = departures(test, models)
+    print("== 幾點出門的選法（測試期，比最快多花幾分）", res["departures_test"]["day"]["loss"])
     res["intervals"] = {m: intervals(valid, test, m) for m in models}
     # 最終系統＝混合系統 HYB（使用者 12/10：要用多個模型一起預測、讓預測更準）。它的權重只用驗證期決定，
     # 驗證分數是巢狀留一連假的。原本事先定的規則（單一模型裡驗證期 MAE 最小）會選到誰也記下來，報告照實寫。

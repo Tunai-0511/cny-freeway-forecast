@@ -184,7 +184,7 @@
       html: G.svg(rib, 0.3) + G.svg(cars, 0.7) + lg + html,
       foot: `${SRC}；壅塞＝行車時間達自由流（不塞車時）的 ${CR} 倍以上，嚴重壅塞＝${JR} 倍以上；車輛位置依各路段當時的車速推算`,
       short: `以 ${p.date.slice(0, 4)} 年春節初四為例，台中到五股，早上 6 點出發需要 ${R(p.tt[HA])} 分鐘，下午 4 點出發需要 ${R(p.tt[HB])} 分鐘，是 ${ratio.toFixed(1)} 倍。`
-        + `我們預測返鄉和回程各 ${nS} 條路線，資料截至 ${ymdSay(N.design.last_day).slice(7)}，提前 ${gapM} 個月預測。`,
+        + `我們用截至 ${ymdSay(N.design.last_day).slice(7)}的資料，提前 ${gapM} 個月預測返鄉和回程各 ${nS} 條路線。`,
       draw() {
         Rd.asphalt(LX, YA, RX, YA + SH, { seed: 320 });
         Rd.asphalt(LX, YB, RX, YB + SH, { seed: 340 });
@@ -386,20 +386,21 @@
     html += Rd.led(PX, Y0, RX - PX, 156, [{ t: `${md(Vt.date)}${Vt.day_label} ${Vt.hour}時出發`, d: 22 }, { t: `約${R(Vt.hyb)}分`, d: 22 }], { pitch: 2.7, at: 1.0, gap: 5 });
     html += tx('lab', PX, YT - 54, '黑框範例：套用壅塞時段的權重', 1.1);
     const row = FAM.map((m) => ({ ...m, tt: Vt.members.find((x) => x.model === m.L[0]).tt }));
+    const d1 = (v) => (v ? (Math.round(v * 10) / 10).toFixed(1) : '0');   // 一位小數：取整數的話 167 × 94% 和畫面上的 158 對不起來
     row.forEach((m, i) => {
-      const y = YT + 6 + i * DY, w = m.pc[k], at = 1.2 + i * 0.1, st = w ? 'font-weight:700' : 'color:var(--ink2)';
-      html += tx('sm', PX, y, m.name, at, st) + tx('sm', PX + 300, y, `${R(m.tt)} 分`, at, RT + st) + tx('sm', PX + 430, y, `× ${w}%`, at, RT + st) + tx('sm', RX, y, `＝ ${R(m.tt * m.w[k])} 分`, at, RT + st);
+      const y = YT + 6 + i * DY, w = m.w[k] * 100, at = 1.2 + i * 0.1, st = w > 0.5 ? 'font-weight:700' : 'color:var(--ink2)';
+      html += tx('sm', PX, y, m.name, at, st) + tx('sm', PX + 300, y, `${d1(m.tt)} 分`, at, RT + st) + tx('sm', PX + 440, y, `× ${d1(w)}%`, at, RT + st) + tx('sm', RX, y, `＝ ${d1(m.tt * m.w[k])} 分`, at, RT + st);
     });
-    if (row.reduce((q, m) => q + R(m.tt * m.w[k]), 0) !== R(Vt.hyb)) console.error('預測頁：四捨五入後加不起來，要多寫一位小數');
+    if (d1(row.reduce((q, m) => q + +d1(m.tt * m.w[k]), 0)) !== d1(Vt.hyb) || row.some((m) => d1(+d1(m.tt) * +d1(m.w[k] * 100) / 100) !== d1(m.tt * m.w[k]))) console.error('預測頁：照畫面上的數字驗算對不起來，要多寫一位小數');
     const yy = YT + 6 + FAM.length * DY + 4;
     svg += G.line(PX, yy, RX, yy, { w: 3 });
-    html += tx('sm', PX, yy + 14, '加權平均', 1.7, 'font-weight:700') + tx('sm', RX, yy + 14, `${R(Vt.hyb)} 分`, 1.7, RT + 'font-weight:800');
+    html += tx('sm', PX, yy + 14, '加權平均', 1.7, 'font-weight:700') + tx('sm', RX, yy + 14, `${d1(Vt.hyb)} 分`, 1.7, RT + 'font-weight:800');
     html += tx('sm', PX, yy + 58, `自由流（不塞車時）${R(Vt.ff)} 分`, 1.8, 'color:var(--ink2)');
     const used = row.filter((m) => m.w[k] > 0.005).sort((a, b) => b.w[k] - a.w[k]);
     D.page({
       id: 'fc-how', title: `${FY} 年春節的預測結果`, dur: 2.2, html: G.svg(svg, 0.4) + G.svg(box, 0.9) + lg + html,
-      foot: `時段類別依歷史中位數相對自由流的倍數判定（黑框為 ${Vt.regime_ratio.toFixed(1)} 倍）；分鐘數與權重經四捨五入；查表法和複迴歸各有多個版本，此處各列一個`,
-      short: `以 ${FY} 年${Vt.day_label}${D.clock(Vt.hour)}、五股到台中為例，${used.map((m) => `${m.name} 預測 ${R(m.tt)} 分鐘，權重 ${m.pc[k]}%`).join('；')}；加權平均是 ${R(Vt.hyb)} 分鐘，約為自由流的 ${R(Vt.hyb / Vt.ff)} 倍。`,
+      foot: `時段類別依歷史中位數相對自由流的倍數判定（黑框為 ${Vt.regime_ratio.toFixed(1)} 倍）；權重為上一頁的數字取到小數一位；查表法和複迴歸各有多個版本，此處各列一個`,
+      short: `以${Vt.day_label}${D.clock(Vt.hour)}、五股到台中為例，${used.map((m) => `${m.name} 預測 ${R(m.tt)} 分鐘，權重 ${d1(m.w[k] * 100)}%`).join('；')}；加權平均是 ${R(Vt.hyb)} 分鐘。`,
     });
   }
 
@@ -407,7 +408,7 @@
   {
     const FIN = DD.texts.final_model, LV = N.design.levels;
     const tF = DD.folds.filter((f) => f.split === 'test'), tY = [...new Set(tF.map((f) => f.holiday.slice(0, 4)))].sort();
-    const all = N.eval.scores_test.find((r) => r.model === FIN), dec = N.eval.decision_test.find((r) => r.model === FIN), rg = dec.regret, rnd = dec.regret_random;
+    const all = N.eval.scores_test.find((r) => r.model === FIN), dec = N.eval.decision_test.find((r) => r.model === FIN), rg = dec.regret, rnd = N.eval.departures_test.day.loss.all.any;
     // 某幾層合起來的誤差：照筆數加權
     const err = (lo, hi) => {
       const q = N.eval.by_level_test.filter((r) => r.model === FIN && LV.some((l) => l[2] === r.level && l[0] >= lo && l[0] < hi)), n = q.reduce((a, r) => a + r.n, 0);
@@ -415,6 +416,7 @@
     };
     const c0 = LV[0][1], KIND = [['全部時段', all], ['順暢時段', err(0, c0)], ['車多時段', err(c0, CR)], ['壅塞時段', err(CR, 99)]], jam = KIND[3][1], pc = (v) => `${v < 0.1 ? (v * 100).toFixed(1) : R(v * 100)}%`;
     if (KIND.slice(1).reduce((q, [, e]) => q + e.n, 0) !== all.n || Math.abs(jam.mape - all.mape_cong) > 1e-9) console.error('測試頁：三類時段加起來不是全部，分類要改');
+    if (Math.abs(N.eval.departures_test.day.loss.all[FIN] - rg) > 1e-9) console.error('測試頁：兩種算法的「依預測選擇」對不上');
     if (!(rg < 1.5 && KIND[1][1].mae < KIND[2][1].mae && KIND[2][1].mae < jam.mae)) console.error('測試頁：成績變了，標題和說法要改');
     // 上：比最佳時刻多花幾分鐘。下：平均絕對誤差。兩張圖同一把尺（1 分鐘＝PM px）
     const PM = 62, X0 = 470, FL = 1700, Y0 = 306, LH = 96;
@@ -441,7 +443,7 @@
     html += tx('key', LX, 872, `壅塞時段的平均絕對誤差為 ${E(R(jam.mae))} 分鐘，約為實際行車時間的 ${pc(jam.mape)}`, 1.5);
     D.page({
       id: 'fc-test', title: '測試資料的評估結果', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(cars, 0.7) + html,
-      foot: `任選時刻取日間 ${N.design.day_hours[1] - N.design.day_hours[0] + 1} 個整點的中位數；實際行車時間為自由流（不塞車時）${c0} 倍以內為順暢，${CR} 倍以上為壅塞；加權平均的做法是在看過各模型的測試結果後才加入`,
+      foot: `任選時刻為日間 ${N.design.day_hours[1] - N.design.day_hours[0] + 1} 個整點的平均；實際行車時間為自由流（不塞車時）${c0} 倍以內為順暢，${CR} 倍以上為壅塞；加權平均的做法是在看過各模型的測試結果後才加入`,
       short: `測試資料是 ${tY[0]} 和 ${tY[tY.length - 1]} 年的 ${tF.length} 個連假。依預測選擇日間出發時刻，平均只比最佳時刻多 ${rg.toFixed(1)} 分鐘，任選時刻則多 ${R(rnd)} 分鐘。`
         + `壅塞時段的平均絕對誤差較大，為 ${R(jam.mae)} 分鐘，約為實際行車時間的 ${pc(jam.mape)}，這是目前系統的限制。`,
       draw() { Rd.asphalt(X0, Y0, RX, Y0 + 2 * LH, { seed: 720, lanes: [Y0 + LH] }); },
@@ -452,6 +454,11 @@
   {
     const bh = BACK.best_hour, both = GO.calm_hours.filter((h) => BACK.calm_hours.includes(h)), run = D.hourRuns(both).find(([a, b]) => a <= bh && bh <= b);
     if (!run) console.error('答案頁：返鄉和回程沒有共同的順暢時段，標題要改');
+    // 這個時段只對圖上這兩趟成立：同一條路線找出「建議時段裡就已經壅塞」的日子，寫在副標
+    const jamAt = (d) => { const h = N.hourly2027[GO.corridor][d]; for (let i = run[0]; i <= run[1]; i++) if (h.tt[i] / h.ff >= CR) return i; return -1; };
+    const ex = N.forecast.reco.filter((x) => x.corridor === GO.corridor && jamAt(x.date) >= 0);
+    if (ex.length !== 1) console.error('答案頁：建議時段不適用的日子變了，副標和說法要改', ex.map((x) => x.date).join());
+    const EX = ex[0], exH = jamAt(EX.date);
     const Y0 = 868, Y1 = 474, W = 660, bw = W / 24, PN = [[GO, '返鄉', 150], [BACK, '回程', 1020]], PW = 750;   // 門架兩根柱子相距 PW
     const vmax = 300, py = G.lin(0, vmax, Y0, Y1), ticks = [0, 100, 200, 300];
     if (BACK.worst_hi > vmax) console.error('答案頁：範圍超出圖的上緣');
@@ -483,17 +490,17 @@
     const pk = N.eval.decision_test.find((r) => r.model === DD.texts.final_model).peak_bias;
     if (!(pk < 0)) console.error('答案頁：尖峰沒有低估，說法要改');
     const IV = N.eval.intervals[DD.texts.final_model], hard = N.design.levels[N.design.levels.length - 1];   // 預測區間在測試資料的涵蓋率；hard：最塞的那一層從幾倍開始
-    html += sub(`長條為各整點出發的預測行車時間，虛線為自由流（不塞車時）；測試中尖峰平均低估 ${R(-pk)} 分鐘`);
-    const lg = Rd.levels(224, 918, [['ok', '順暢'], ['slow', '壅塞'], ['jam', '嚴重壅塞']], 1.0) + tx('sm', PN[0][2] + 74 + W, 918, `虛線：${R(BACK.ff)} 分`, 1.1, RT);
+    html += sub(`長條為預測行車時間；其他日期不同，例如${EX.day_label}南下 ${exH} 時已壅塞；測試中尖峰平均低估 ${R(-pk)} 分鐘`);
+    const lg = Rd.levels(224, 918, [['ok', '順暢'], ['slow', '壅塞'], ['jam', '嚴重壅塞']], 1.0) + tx('sm', PN[1][2] + 74, 918, `虛線：自由流（不塞車時）${R(BACK.ff)} 分`, 1.1);
     axis += Rd.plate(...TK);
     html += tx('key wht c', TK[0] + TK[2] / 2, TK[1] + 17, '謝謝大家', 1.6, 'font-weight:800');
     D.page({
-      id: 'answer-N1_TXG_TPE', title: `返鄉與回程建議 ${run[0]}～${run[1]} 時出發`, dur: 2.4,
+      id: 'answer-N1_TXG_TPE', title: `範例行程建議 ${run[0]}～${run[1]} 時出發`, dur: 2.4,
       html: G.svg(axis, 0.3) + G.svg(bars, 0.5) + G.svg(ffl, 0.8) + lg + html,
       foot: `緊鄰壅塞時段的整點不列入建議（驗證資料中這類整點有 ${R(N.forecast.edge_check.valid.edge_rate * 100)}% 已壅塞）；預測區間的目標涵蓋率為 80%，測試結果為 ${R(IV.coverage * 100)}%，實際達自由流 ${hard[0]} 倍以上時為 ${R(IV.by_level[IV.by_level.length - 1].coverage * 100)}%`,
-      short: `最後是出發時段的建議。返鄉以${GO.day_label}為例，五股到台中，${D.clock(bh)}出發約 ${R(ttAt(GO, bh))} 分鐘，尖峰在${D.clock(GO.worst_hour)}，約 ${R(GO.worst_tt)} 分鐘。`
+      short: `最後是出發建議。返鄉以${GO.day_label}為例，五股到台中，${D.clock(bh)}出發約 ${R(ttAt(GO, bh))} 分鐘，尖峰在${D.clock(GO.worst_hour)}，約 ${R(GO.worst_tt)} 分鐘。`
         + `回程以${BACK.day_label}為例，${D.clock(bh)}出發約 ${R(BACK.best_tt)} 分鐘，尖峰在${D.clock(BACK.worst_hour)}，約 ${R(BACK.worst_tt)} 分鐘。`
-        + `兩個方向在${D.clock(run[0])}到${D.clock(run[1])}都順暢。測試中尖峰平均低估 ${R(-pk)} 分鐘，建議預留時間。`,
+        + `這兩趟在${D.clock(run[0])}到${D.clock(run[1])}都順暢；${EX.day_label}南下則在${D.clock(exH)}就已壅塞。測試中尖峰平均低估 ${R(-pk)} 分鐘，建議預留時間。`,
       draw() {
         [60, TK[2] - 60].forEach((dx, i) => Rd.post(TK[0] + dx, TK[1] + TK[3], 252, 840 + i));
         PN.forEach(([, , PX], k) => K.gantry(PX, PX + PW, 250, Rd.Y, { seed: 800 + k * 20, bh: 30, w: 0.9 }));

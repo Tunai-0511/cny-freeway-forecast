@@ -100,6 +100,32 @@ def target_stats():
             "gap_days": int((folds.filter(pl.col("split") == "forecast")["win_start"][0] - folds.filter(pl.col("split") == "forecast")["train_end"][0]).days)}
 
 
+def ff_check():
+    """不塞時（ff）用到 FF_UNTIL 為止的資料，比前幾個測試連假的訓練截止日還晚。混合系統用 ff 判斷塞車程度屬於哪一種情況，
+    所以改用第一個驗證連假截止日以前的資料重算 ff，成員預測與權重不動，看測試期 MAE 差多少。"""
+    import backtest as bt
+    import s6_dataset as s6
+    H = rjson(RESULTS / "params" / "HYB.json")
+    folds = pl.read_csv(DATA / "folds.csv", try_parse_dates=True)
+    pre_end = folds.filter(pl.col("split") == "valid")["train_end"].min()
+    late = folds.filter((pl.col("split") == "test") & (pl.col("train_end") < s6.FF_UNTIL))["holiday"].to_list()
+    pre = dict(pl.read_parquet(DATA / "model_table.parquet", columns=["corridor", "date", "tt"]).filter(pl.col("date") <= pre_end)
+               .group_by(pl.col("corridor").cast(pl.Utf8)).agg(pl.col("tt").quantile(0.05)).iter_rows())
+    X = [bt.load_pred(m, "test").sort("corridor", "t") for m in H["members"]]
+    y, ok = X[0]["tt"].to_numpy(), (X[0]["usable"] & X[0]["tt"].is_not_null()).to_numpy()
+    P, W = np.stack([x["tt_hat"].to_numpy() for x in X], 1), np.array(H["final"]["weights"])
+    look = P[:, H["members"].index("B1_lookup_norm")]
+
+    def mae(ff):
+        g = np.digitize(look / ff, [1.1, 1.3])
+        return float(np.abs((P * W[g]).sum(1) - y)[ok].mean()), g
+    (now, g0), (alt, g1) = mae(X[0]["ff"].to_numpy()), mae(np.array([pre[c] for c in X[0]["corridor"].cast(pl.Utf8)]))
+    sc = next(r for r in rjson(RESULTS / "eval" / "eval.json")["scores_test"] if r["model"] == "HYB")
+    if abs(now - sc["mae"]) > 1e-3:
+        raise SystemExit(f"ff_check：重算的混合系統 MAE {now:.4f} 和 e1 的 {sc['mae']:.4f} 對不上")
+    return {"late_holidays": late, "ff_end_alt": str(pre_end), "mae": now, "mae_alt": alt, "regime_changed": float((g0 != g1)[ok].mean())}
+
+
 def paired_t():
     """逐連假差（模型 − 比較基準）的 t 區間。e1 用百分位 bootstrap，連假很少時區間會偏窄（驗證期只有 6 個）；
     這裡只拿 e1 已經算好的逐連假 MAE 重算區間，不重新評分、也不碰預測。"""
@@ -241,6 +267,7 @@ def main():
         "paired_t": paired_t(),   # 逐連假差的 t 區間（驗證期只有 6 個連假，bootstrap 區間偏窄）
         "vs_hyb": vs_hyb(),       # 逐連假差（模型 − 混合系統）：測試期 bootstrap、驗證期 t 區間
         "accuracy_split": accuracy_split(),   # 混合系統測試期的 10%／5 分鐘／中位數，依白天、夜間、會塞拆開
+        "ff_check": ff_check(),   # 不塞時改用較早的資料，混合系統測試期 MAE 差多少（報告 1.2 節）
         "follow": follow(),       # 一起變的程度換成「幾成」：往年塞今年也塞、連假第一天／收假日依方向（只用 2024 年底以前）
         "download": rjson(RESULTS / "download_size.json"),   # 原始 M06A 壓縮檔多大（pipeline/s1_size.py 問伺服器量的）
     }

@@ -15,6 +15,7 @@ adopted    ＝最後採用的版本（從 results/params/HYB.json 讀）：分�
 用法：python -I experiments/hybrid_design/make_summary.py
 """
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,6 +27,17 @@ def load(rel):
 
 def by_name(rows):
     return {r["name"]: r for r in rows}
+
+
+def forward():
+    """往前推的檢查（judge/j2_forward.py）：權重和收縮比例只用更早的驗證連假決定，評後面的連假。取 8 個成員、分三種情況、
+    比例用留一連假挑的那兩行；diff＝混合系統 − 單獨的 LightGBM（分鐘），正的代表比較差。"""
+    log = (HERE / "judge" / "j2_forward.log").read_text()
+    out = {"anchor_mae": float(re.search(r"M4 on the 4 later holidays: ([\d.]+)", log)[1])}
+    for key, anchor in (("as_designed", "best member"), ("anchor_fixed", "M4 fixed")):
+        m = re.search(rf"noM5M6 \(B\)\s+anchor={anchor}\s+cong3\s+s=LOHO: pooled ([+-][\d.]+) wins (\d+)/(\d+)", log)
+        out[key] = {"diff": float(m[1]), "wins": int(m[2]), "n_hol": int(m[3])}
+    return out
 
 
 def main():
@@ -71,7 +83,7 @@ def main():
                "cost_sec": sum(hyb["member_cost"][m]["fit_sec"] + hyb["member_cost"][m]["pred_sec"] for m in hyb["used"]),
                "M6_cost_sec": sum(hyb["excluded_cost_valid"]["M6_moe"].values())}
     out = {"anchor": {"model": "M4_lgbm", "mae": m4, "per_holiday": dict(zip(st["holidays"], st["m4"]["per_holiday"]))},
-           "families": fam, "chosen": "regime", "adopted": adopted,
+           "families": fam, "chosen": "regime", "adopted": adopted, "forward": forward(),
            "note": "best_mae 是看過各設定的巢狀結果後挑的（偏樂觀）；honest_mae 連挑設定也放進巢狀留一連假。"
                    "regime 的 honest_noM5_mae 是事先排除 M5（LSTM）時的分數。只用驗證期，沒有讀測試期。"}
     (HERE / "summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

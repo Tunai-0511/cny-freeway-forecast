@@ -102,5 +102,18 @@
   "cost_sec": 8.025697355507873,
   "M6_cost_sec": 48.94785465893801
  },
+ "forward": {
+  "anchor_mae": 5.9759,
+  "as_designed": {
+   "diff": 0.3013,
+   "wins": 1,
+   "n_hol": 4
+  },
+  "anchor_fixed": {
+   "diff": 0.0256,
+   "wins": 1,
+   "n_hol": 4
+  }
+ },
  "note": "best_mae 是看過各設定的巢狀結果後挑的（偏樂觀）；honest_mae 連挑設定也放進巢狀留一連假。regime 的 honest_noM5_mae 是事先排除 M5（LSTM）時的分數。只用驗證期，沒有讀測試期。"
 }
