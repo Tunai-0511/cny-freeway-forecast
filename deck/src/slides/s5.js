@@ -16,7 +16,7 @@
   const ymd = (s) => s.split('-').map(Number).join('/');
   const md = (s) => `${+s.slice(5, 7)}/${+s.slice(8, 10)}`;
   const gapM = R(N.design.gap_days / 30);
-  // 「壅塞」全簡報只有這一種定義：行車時間是自由流（不塞車時）的幾倍。第 2 頁的時速也由它換算
+  // 「壅塞」全簡報只有這一種定義：行車時間是不塞車時的幾倍。第 2 頁的時速也由它換算
   const CR = N.design.congest_ratio, JR = 2;
   const byRatio = (r) => (r < CR ? 'ok' : r < JR ? 'slow' : 'jam');
   // 返鄉＝南下（連假第一天）、回程＝北上（預測最塞那天）；封面和答案頁用同一組
@@ -155,7 +155,7 @@
     D.page({
       id: 'problem', title: '出發時刻對行車時間的影響', dur: 2.0,
       html: G.svg(rib + [1470, 1730].map((x) => Rd.post(x, 914, Rd.Y)).join(''), 0.3) + G.svg(cars, 0.7) + lg + html,
-      foot: `${SRC}；壅塞＝行車時間達自由流（不塞車時）的 ${CR} 倍以上，嚴重壅塞＝${JR} 倍以上；車輛位置依各路段當時的車速推算`,
+      foot: `${SRC}；壅塞＝行車時間達不塞車時的 ${CR} 倍以上，嚴重壅塞＝${JR} 倍以上；車輛位置依各路段當時的車速推算`,
       short: `以 ${p.date.slice(0, 4)} 年春節${p.day_label}、台中到五股為例，${D.clock(HA)}出發要 ${R(p.tt[HA])} 分鐘，${D.clock(HB)}要 ${R(p.tt[HB])} 分鐘，是 ${ratio.toFixed(1)} 倍。`
         + `我們提前 ${gapM} 個月，預測返鄉和回程各 ${nS} 條路線。`,
       draw() {
@@ -236,29 +236,36 @@
     const Q = PREP.dist, sc = N.eda.scaling.knn_mae, none = sc['不縮放'], mm = sc['最小最大縮放'], std = sc['標準化（z 分數）'];
     if (!(Q.log.skew < Q.ratio.skew && Q.log.skew > 0.5)) console.error('對數頁：偏態沒有降低，或已經不是右偏，說法要改');
     if (!(std < none && std < mm)) console.error('對數頁：標準化不是誤差最低的，說法要改');
-    let svg = '', html = sub('行車時間先換算為自由流（不塞車時）的倍數再取對數；日曆特徵則以標準化統一單位');
+    const EX = PREP.pair.ex, e1 = EX.years[1], EN = rn(corr(EX.code).name), ffs = Object.values(Q.ff), xr = e1.tt.toFixed(1) / EX.ff.toFixed(1);
+    if (EX.pos_key !== 'cny3' || e1.date !== DD.problem.date || Math.abs(DD.problem.tt[EX.hour] - e1.tt) > 0.1) console.error('對數頁：範例和問題頁不是同一個時段');
+    if (xr.toFixed(2) !== e1.ratio.toFixed(2) || Math.log(xr).toFixed(2) !== e1.y.toFixed(2)) console.error('對數頁：照畫面的數字算不出範例的倍數');
+    if (!(Q.scale.share > 0.9)) console.error('對數頁：不統一單位時，距離不是幾乎都由天數決定，說法要改');
+    const binShare = (a, b) => R(Q.ratio.pct.reduce((q, v, i) => { const x = Q.ratio.lo + (i + 0.5) * Q.ratio.w; return q + (x >= a && x < b ? v : 0); }, 0));
+    let svg = '', html = sub(`路線長短不同（不塞車時 ${R(Math.min(...ffs))}～${R(Math.max(...ffs))} 分鐘），先將行車時間換成「不塞車時的幾倍」，才能一起比較`);
     // 左：對數轉換
     const PA = 1110;
     html += tx('key', LX, 250, '對數轉換', 0.3, 'font-weight:800') + fx(LX + 220, 236, `y = ln ${fr('T', T0)}`, 0.4);
     html += note(LX + 520, 246, `T：行車時間`, 0.4) + note(LX + 520, 282, `${T0}：自由流，不塞車時的行車時間`, 0.4);
-    const HY = 778, HH = 392, WD = 400;
-    [[Q.ratio, LX + 50, '轉換前', [1, 1.5, 2, 2.5, 3, 3.5], (v) => `${v}`, `T ÷ ${T0}（倍）`, '#9aa7ad'], [Q.log, LX + 550, '轉換後', [0, 0.4, 0.8, 1.2], (v) => `${v}`, `ln（T ÷ ${T0}）`, C.hero]].forEach(([q, x0, nm, ticks, f, ax, col], k) => {
+    html += tx('p', LX, 366, `<b style="font-weight:800">範例</b>　${EN.replace(/^國 \d /, '')}，${e1.date.slice(0, 4)} 年初四 ${EX.hour} 時：${e1.tt.toFixed(1)} 分 ÷ 不塞車時 ${EX.ff.toFixed(1)} 分 ＝ <b style="font-weight:800;color:var(--red)">${e1.ratio.toFixed(2)} 倍</b>`, 0.45, 'font-size:26px');
+    const HY = 778, HH = 336, WD = 400;
+    [[Q.ratio, LX + 50, '轉換前', [1, 1.5, 2, 2.5, 3, 3.5], (v) => `${v}`, `不塞車時的幾倍（T ÷ ${T0}）`, '#9aa7ad', e1.ratio, `範例 ${e1.ratio.toFixed(2)} 倍`], [Q.log, LX + 550, '轉換後', [0, 0.4, 0.8, 1.2], (v) => `${v}`, `取對數後：ln（T ÷ ${T0}）`, C.hero, e1.y, `範例 ${e1.y.toFixed(2)}`]].forEach(([q, x0, nm, ticks, f, ax, col, ev, et], k) => {
       const hi = q.lo + q.w * q.pct.length, px = G.lin(q.lo, hi, x0, x0 + WD), py = G.lin(0, 24, HY, HY - HH), at = 0.5 + k * 0.3;
       const ya = G.yAxis({ x0, x1: x0 + WD, ticks: [0, 10, 20], py, fmt: (v) => v + '%', at, size: 24 });
       svg += ya.svg;
       q.pct.forEach((v, i) => { if (v > 0) svg += G.rect(px(q.lo + i * q.w) + 0.8, py(v), px(q.lo + (i + 1) * q.w) - px(q.lo + i * q.w) - 1.6, HY - py(v), { fill: col }); });
-      svg += G.line(x0, HY, x0 + WD, HY, { w: 3 });
+      svg += G.line(x0, HY, x0 + WD, HY, { w: 3 }) + G.line(px(ev), HY, px(ev), HY - 58, { stroke: C.jam, w: 3 }) + G.dot(px(ev), HY - 58, 8, { fill: C.jam });
+      html += tx('sm c', px(ev), HY - 104, et, at + 0.2, 'color:var(--red);font-weight:800');
       html += ya.html + G.xTicks({ ticks, px, y: HY + 8, fmt: f, at }) + tx('sm c', x0 + WD / 2, HY + 42, ax, at, dim);
-      html += tx('lab', x0 + 130, HY - HH + 84, nm, at) + tx('p', x0 + 130, HY - HH + 136, `偏態係數 ${k ? E(q.skew.toFixed(2)) : `<b style="font-weight:800">${q.skew.toFixed(2)}</b>`}`, at);
+      html += tx('lab', x0 + 130, HY - HH + 60, nm, at) + tx('p', x0 + 130, HY - HH + 108, `偏態係數 ${k ? E(q.skew.toFixed(2)) : `<b style="font-weight:800">${q.skew.toFixed(2)}</b>`}`, at);
     });
-    html += tx('sm', LX, 866, '偏態係數為 0 時左右對稱，數值越大，右側的極端值越多', 1.2) + tx('sm', LX, 902, '轉換後仍為右偏，但極端值的影響降低', 1.2);
+    html += tx('sm', LX, 866, `${binShare(0, CR)}% 的時段不到 ${CR} 倍，${binShare(JR, 99)}% 超過 ${JR} 倍；取對數可縮小極端值的差距`, 1.2) + tx('sm', LX, 902, '偏態係數為 0 時左右對稱，越大表示右側的極端值越多；轉換後仍為右偏', 1.2);
     // 右：標準化
     svg += G.line(PA + 12, 250, PA + 12, 920, { stroke: K.C.band, w: 2 });
     const PX = PA + 60;
     html += tx('key', PX, 250, '標準化', 0.6, 'font-weight:800') + fx(PX + 190, 236, `z = ${fr('x − μ', 'σ')}`, 0.7);
     html += note(PX + 450, 246, 'μ：平均數', 0.7) + note(PX + 450, 282, 'σ：標準差', 0.7);
-    html += tx('p', PX, 372, '日數與 0／1 欄位的單位不同，需統一<br>尺度後，才能計算兩個日期的距離', 0.8, 'font-size:30px');
-    html += tx('lab', PX, 500, 'KNN 的平均絕對誤差（驗證資料）', 0.9);
+    html += tx('p', PX, 358, `「距下一個假日幾天」為 ${Q.scale.min}～${Q.scale.max}，<br>「是否放假」為 0 或 1；不統一單位，<br>兩天的距離幾乎都由天數決定`, 0.8, 'font-size:29px');
+    html += tx('lab', PX, 504, 'KNN 的平均絕對誤差（驗證資料）', 0.9);
     [['未處理', none, 0], ['最小最大縮放', mm, 0], ['標準化', std, 1]].forEach(([nm, v, on], i) => {
       const y = 556 + i * 78, x0 = PX + 180, PM = 42;
       svg += G.rect(x0, y, v * PM, 46, { fill: on ? C.hero : '#c3cbc8', rx: 4 });
@@ -269,8 +276,8 @@
     D.page({
       id: 'log', title: '對數轉換與標準化', dur: 2.0, html: G.svg(svg, 0.4) + html,
       foot: `${SRC}；分布圖為 ${Q.until.slice(0, 4)} 年底以前連假日間 ${fmt(Q.n)} 筆，縱軸為占樣本的比例；最小最大縮放＝將數值換算到 0～1`,
-      short: `行車時間先除以自由流，也就是不塞車時的時間；再取對數，偏態係數從 ${Q.ratio.skew.toFixed(1)} 降到 ${Q.log.skew.toFixed(1)}，減少極端值的影響。`
-        + `日曆特徵單位不同，再做標準化，KNN 的驗證誤差從 ${none.toFixed(2)} 降到 ${std.toFixed(2)} 分鐘。`,
+      short: `路線有長有短，不塞車時最短 ${R(Math.min(...ffs))} 分鐘、最長 ${R(Math.max(...ffs))} 分鐘，不能直接比分鐘數，所以先換成「不塞車時的幾倍」。例如台中到五股，不塞車要 ${R(EX.ff)} 分鐘，初四${D.clock(EX.hour)}開了 ${R(e1.tt)} 分鐘，就是 ${e1.ratio.toFixed(2)} 倍。`
+        + `再取對數，偏態係數從 ${Q.ratio.skew.toFixed(1)} 降到 ${Q.log.skew.toFixed(1)}，減少極端值的影響。日曆特徵有的是天數、有的只有 0 和 1，要先標準化、統一單位，KNN 的驗證誤差從 ${none.toFixed(2)} 降到 ${std.toFixed(2)} 分鐘。`,
     });
   }
 
@@ -278,34 +285,45 @@
   {
     const Q = PREP.pair, pt = FO.persist, a = R(pt.after_cong.pct), b = R(pt.after_free.pct);
     if (!(Q.r > 0.7 && Q.n === pt.after_cong.n + pt.after_free.n)) console.error('相關頁：r 不到 0.7，不能說高度正相關；或筆數對不上');
-    let svg = '', html = sub('比較同一連假、同一日序、同一路線、同一整點，前後兩年的行車時間（自由流的倍數）');
-    const S = 600, X0 = 1140, Y1 = 856, lo = Math.log(0.95), hi = Math.log(3.6), px = (v) => G.lin(lo, hi, X0, X0 + S)(Math.log(v)), py = (v) => G.lin(lo, hi, Y1, Y1 - S)(Math.log(v));
+    const EX = Q.ex, [p0, p1] = EX.years, EN = rn(corr(EX.code).name);
+    if (EX.pos_key !== 'cny3' || !(p0.ratio >= CR && p1.ratio >= CR)) console.error('相關頁：範例不是初四，或不是兩年都壅塞');
+    let svg = '', html = sub('檢查去年壅塞的時段，今年是否仍然壅塞');
+    const S = 566, X0 = 1160, Y1 = 856, lo = Math.log(0.95), hi = Math.log(3.6), px = (v) => G.lin(lo, hi, X0, X0 + S)(Math.log(v)), py = (v) => G.lin(lo, hi, Y1, Y1 - S)(Math.log(v));
     if (Q.dots.some(([x, y]) => Math.max(x, y) > 3.6)) console.error('相關頁：有點超出圖的範圍');
     svg += G.rect(px(CR), Y1 - S, X0 + S - px(CR), py(CR) - (Y1 - S), { fill: '#fae3df' });
     [1, 1.5, 2, 3].forEach((v) => {
       svg += G.line(X0, py(v), X0 + S, py(v), { stroke: K.C.band, w: 1.5 }) + G.line(px(v), Y1, px(v), Y1 - S, { stroke: K.C.band, w: 1.5 });
-      html += tx('sm c', px(v), Y1 + 8, `${v}`, 0.4, 'font-size:24px') + tx('sm', X0 - 14, py(v) - 16, `${v}`, 0.4, RT + 'font-size:24px');
+      html += tx('sm c', px(v), Y1 + 8, `${v} 倍`, 0.4, 'font-size:24px') + tx('sm', X0 - 14, py(v) - 16, `${v} 倍`, 0.4, RT + 'font-size:24px');
     });
     let dots = '';
     Q.dots.forEach(([x, y]) => { dots += `<circle cx="${px(x).toFixed(1)}" cy="${py(y).toFixed(1)}" r="4.2" fill="${x >= CR && y >= CR ? C.jam : '#5f6f78'}" fill-opacity="0.42"/>`; });
     svg += G.line(X0, Y1, X0 + S, Y1, { w: 3 }) + G.line(X0, Y1, X0, Y1 - S, { w: 3 });
     const cut = G.line(px(CR), Y1, px(CR), Y1 - S, { w: 2.5, dash: '9 7' }) + G.line(X0, py(CR), X0 + S, py(CR), { w: 2.5, dash: '9 7' });
-    html += tx('sm c', X0 + S / 2, Y1 + 42, '去年的倍數', 0.4, dim) + tx('sm', X0 - 76, Y1 - S / 2 - 18, '今年的倍數', 0.4, dim + 'transform:translateX(-50%) rotate(-90deg)');
+    html += tx('sm c', X0 + S / 2, Y1 + 42, '去年：不塞車時的幾倍', 0.4, dim) + tx('sm', X0 - 104, Y1 - S / 2 - 18, '今年：不塞車時的幾倍', 0.4, dim + 'transform:translateX(-50%) rotate(-90deg)');
     html += tx('sm', X0 + S + 10, py(CR) - 18, `${CR} 倍`, 0.9) + tx('sm', px(CR) + 16, Y1 - S + 12, '兩年皆壅塞', 0.9, 'color:var(--red);font-weight:800');
-    // 左：公式、係數、兩個比例、解讀
-    html += fx(LX, 262, `r = ${fr('Cov(x, y)', `σ${sb('x')} σ${sb('y')}`)} = ${E(Q.r.toFixed(2))}`, 0.5, 50);
-    html += tx('p', LX, 396, '相關係數 r 介於 −1 與 1，越接近 1，兩年同增同減的程度越高', 0.7, 'font-size:28px') + note(LX, 440, `x、y 為去年與今年的倍數取對數，共 ${fmt(Q.n)} 組`, 0.7);
-    html += tx('key', LX, 518, `去年壅塞的時段，今年 ${E(a + '%')} 仍然壅塞`, 1.0);
-    html += tx('key', LX, 598, `去年未壅塞的時段，今年 ${E(b + '%')} 壅塞`, 1.1);
-    svg += G.line(LX, 678, 940, 678, { stroke: K.C.band, w: 2 });
-    html += tx('p', LX, 706, '<b style="font-weight:800">解讀</b>　返鄉與收假的日期固定，出門時間也相近', 1.3);
-    html += tx('p', LX, 762, '<b style="font-weight:800">應用</b>　將歷年同時段的中位數作為模型特徵', 1.4);
-    html += tx('p', LX, 818, '<b style="font-weight:800">限制</b>　相關性不代表因果關係', 1.5);
+    html += note(X0, 238, `一點為一個時段，${fmt(Q.n)} 個時段的相關係數為 ${Q.r.toFixed(2)}`, 0.5);
+    const mark = G.dot(px(p0.ratio), py(p1.ratio), 13, { fill: C.jam, stroke: '#ffffff', w: 4 });
+    html += tx('sm', px(p0.ratio) + 22, py(p1.ratio) - 18, '範例', 1.0, 'font-weight:800;background:#fae3df;padding:0 4px');
+    // 左：先看一個例子，再看全部的比例，最後才是相關係數
+    html += tx('lab', LX, 244, `範例：${EN}，春節初四 ${EX.hour} 時`, 0.4);
+    [['不塞車時', EX.ff, '#c3cbc8', ''], [`去年 ${p0.date.slice(0, 4)}`, p0.tt, '#e8a29b', `${p0.ratio.toFixed(2)} 倍`], [`今年 ${p1.date.slice(0, 4)}`, p1.tt, C.jam, `${p1.ratio.toFixed(2)} 倍`]].forEach(([nm, v, col, x], i) => {
+      const y = 298 + i * 46, x0 = LX + 160, w = v * 2.15, at = 0.5 + i * 0.12;
+      svg += G.rect(x0, y, w, 34, { fill: col, rx: 3 });
+      html += tx('p', LX, y - 3, nm, at, 'font-size:28px') + tx('p', x0 + w + 14, y - 3, `${v.toFixed(1)} 分${x ? `，<b style="font-weight:800">${x}</b>` : ''}`, at, 'font-size:28px');
+    });
+    html += tx('key', LX, 450, `去年壅塞的時段，今年 ${E(a + '%')} 仍然壅塞`, 1.0);
+    html += tx('key', LX, 530, `去年未壅塞的時段，今年 ${E(b + '%')} 壅塞`, 1.1);
+    svg += G.line(LX, 612, 1000, 612, { stroke: K.C.band, w: 2 });
+    html += fx(LX, 628, `r = ${fr('Cov(x, y)', `σ${sb('x')} σ${sb('y')}`)} = ${E(Q.r.toFixed(2))}`, 1.2, 38);
+    html += tx('sm', LX + 420, 644, '相關係數 r 介於 −1 與 1，越接近 1，', 1.2) + tx('sm', LX + 420, 682, '兩年同增同減的程度越高', 1.2);
+    html += tx('p', LX, 746, '<b style="font-weight:800">解讀</b>　返鄉與收假的日期固定，出門時間也相近', 1.3, 'font-size:30px');
+    html += tx('p', LX, 796, '<b style="font-weight:800">應用</b>　將歷年同時段的中位數作為模型特徵', 1.4, 'font-size:30px');
+    html += tx('p', LX, 846, '<b style="font-weight:800">限制</b>　相關性不代表因果關係', 1.5, 'font-size:30px');
     D.page({
-      id: 'eda-pct', title: '前後兩年同時段的相關分析', dur: 2.0, html: G.svg(svg, 0.4) + G.svg(dots, 0.6) + G.svg(cut, 0.9) + html,
-      foot: `${SRC}；${FO.until.slice(0, 4)} 年底以前的資料，圖上隨機抽樣 ${fmt(Q.dots.length)} 組；壅塞＝行車時間達自由流（不塞車時）的 ${CR} 倍以上，紅點為兩年皆壅塞`,
-      short: `比較去年和今年的同一個時段，相關係數 ${Q.r.toFixed(2)}，屬於高度正相關；去年壅塞的，今年 ${a}% 仍然壅塞。`
-        + '因為返鄉和收假的日期固定，所以把歷年中位數放進模型。',
+      id: 'eda-pct', title: '前後兩年同時段的相關分析', dur: 2.0, html: G.svg(svg, 0.4) + G.svg(dots, 0.6) + G.svg(cut + mark, 0.9) + html,
+      foot: `${FO.until.slice(0, 4)} 年底以前的資料，圖上隨機抽樣 ${fmt(Q.dots.length)} 個；同一時段＝同路線、同連假的同一天、同一小時；壅塞＝不塞車時的 ${CR} 倍以上；x、y 為兩年的倍數取對數`,
+      short: `接著檢查去年壅塞的時段，今年是不是仍然壅塞。同樣是初四${D.clock(EX.hour)}、台中到五股，${p0.date.slice(0, 4)} 年開了 ${R(p0.tt)} 分鐘，${p1.date.slice(0, 4)} 年開了 ${R(p1.tt)} 分鐘，兩年都是不塞車時的 ${Math.floor(Math.min(p0.ratio, p1.ratio))} 倍以上。`
+        + `把全部時段放在一起看，去年壅塞的，今年 ${a}% 仍然壅塞；去年沒有壅塞的，今年只有 ${b}% 壅塞。相關係數 ${Q.r.toFixed(2)}，屬於高度正相關。因為返鄉和收假的日期固定，所以把歷年中位數放進模型。`,
     });
   }
 
@@ -392,7 +410,7 @@
     const X0 = 190, X1 = 900, Y0 = 760, YT = 400, px = G.lin(0, 23, X0, X1), py = G.lin(1, 2.2, Y0, YT);
     const ya = G.yAxis({ x0: X0, x1: X1, ticks: [1, 1.4, 1.8, 2.2], py, fmt: (v) => v.toFixed(1), at: 0.5 });
     svg += ya.svg + G.line(X0, Y0, X1, Y0, { w: 3 });
-    html += tx('lab', LX, 344, '各群中心的 24 小時曲線', 0.5) + note(LX + 380, 348, '縱軸：自由流的倍數', 0.5) + ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 18, fmt: (v) => `${v} 時`, at: 0.5 });
+    html += tx('lab', LX, 344, '各群中心的 24 小時曲線', 0.5) + note(LX + 380, 348, '縱軸：不塞車時的幾倍', 0.5) + ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 18, fmt: (v) => `${v} 時`, at: 0.5 });
     let lines = '';
     NAMED.slice().reverse().forEach((m) => { lines += G.path(m.x.curve.map((v, h) => [px(h), py(v)]), { stroke: m.col, w: 6 }); });
     // 右：上午 × 下午，每點一天
@@ -418,9 +436,9 @@
     const H3 = g[3];
     D.page({
       id: 'kmeans', title: '以 k-means 區分每日壅塞型態', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(lines, 0.6) + G.svg(dots, 0.8) + html,
-      foot: `${rn(c.name)} ${fmt(Q.n)} 天，分群使用 8 條路線共 ${fmt(Q.n_all)} 天；自由流＝不塞車時的行車時間；以 24 小時曲線分群，散布圖只呈現上午和下午的平均，因此各群會有重疊`.replace('8 條', `${T.corridors.length} 條`),
+      foot: `${rn(c.name)} ${fmt(Q.n)} 天，分群使用 8 條路線共 ${fmt(Q.n_all)} 天；以 24 小時曲線分群，散布圖只呈現上午和下午的平均，因此各群會有重疊`.replace('8 條', `${T.corridors.length} 條`),
       short: `接著用 k-means 分群，把每一天的 24 小時曲線歸入最近的中心，再更新中心，直到穩定，共 ${Q.k} 群。`
-        + `例如紅色這群，${pc0(H3.hol / H3.n)} 是連假，${D.clock(pk(H3))}的行車時間是自由流的 ${top(H3).toFixed(0)} 倍。`,
+        + `例如紅色這群，${pc0(H3.hol / H3.n)} 是連假，${D.clock(pk(H3))}的行車時間是不塞車時的 ${top(H3).toFixed(0)} 倍。`,
     });
   }
 
@@ -428,8 +446,8 @@
   {
     const V8 = DD.vote, got = (m) => V8.members.find((x) => x.model === m).tt, P5 = N.params, rb = P5.M1b_ridge.best, kb = P5.M2_knn.best, cb = P5.M3_kmeans.best, lc = P5.M4_lgbm.final_cfg;
     if (!(kb.weights === 'distance' && kb.scaling === 'standard' && cb.soft && cb.k === PREP.kmeans.k && lc.variant === 'resid')) console.error('公式頁：模型的設定變了，公式要改');
-    let svg = '', html = sub('預測目標 y 是行車時間 T 除以自由流 T₀（不塞車時的行車時間）再取對數；預測後換算回分鐘'.replace('T₀', T0));
-    html += fx(LX, 248, `y = ln(T ÷ ${T0})`, 0.3, 42) + tx('p', LX + 330, 254, '換算回分鐘', 0.3, dim) + fx(LX + 520, 248, `${TH} = ${T0} · e<sup style="font-size:.66em;line-height:0">ŷ</sup>`, 0.3, 42);
+    let svg = '', html = sub('模型預測的 y 是「不塞車時的幾倍」取對數後的值，預測完再換算回分鐘');
+    html += fx(LX, 248, `y = ln(T ÷ ${T0})`, 0.3, 42) + tx('p', LX + 330, 254, '換算回分鐘', 0.3, dim) + fx(LX + 520, 248, `${TH} = ${T0} · e<sup style="font-size:.66em;line-height:0">ŷ</sup>`, 0.3, 42) + note(LX + 780, 262, `T：行車時間；${T0}：自由流，不塞車時的行車時間`, 0.3);
     const XF = 370, XN = 790, XS = 1500, YH = 316, Y0 = 376, RH = 106, sq = '<sup style="font-size:.62em;line-height:0">2</sup>';
     html += tx('sm', LX, YH, '模型', 0.5, dim) + tx('sm', XF, YH, '預測公式', 0.5, dim) + tx('sm', XN, YH, '符號說明', 0.5, dim) + tx('sm', XS, YH, '設定', 0.5, RT + dim)
       + tx('sm', RX, YH - 36, `範例：初二 10 時`, 0.5, RT + 'font-weight:800').replace('初二 10', `${V8.day_label} ${V8.hour}`) + tx('sm', RX, YH, rn(corr(V8.code).name), 0.5, RT + dim);
@@ -451,7 +469,7 @@
     D.page({
       id: 'formulas', title: '五種預測模型的公式', dur: 2.2, html: G.svg(svg, 0.4) + html,
       foot: `範例為 ${FY} 年春節；設定由驗證誤差選出；標準化＝將各特徵統一單位；複迴歸為每條路線、每小時各一條方程式，共 ${T.corridors.length * 24} 條；查表法和複迴歸各有多個版本，列出主要的一種`,
-      short: `接下來說明五種預測模型，公式都列在這張表。每個模型預測的 y，是行車時間除以自由流，也就是不塞車時的時間，再取對數；預測之後再換算回分鐘。`
+      short: `接下來說明五種預測模型，公式都列在這張表。每個模型預測的 y，就是前面說的「不塞車時的幾倍」取對數後的值，預測完再換算回分鐘。`
         + `後面用同一個範例，${V8.day_label}${D.clock(V8.hour)}、五股到台中，逐一說明每個模型怎麼算。`,
     });
   }
@@ -499,7 +517,7 @@
       ['限制', `每個時段只有 ${L.length} 筆往年紀錄，且未考慮當天是星期幾`]]);
     D.page({
       id: 'm-lookup', title: '以查表法預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
-      foot: '取對數前先除以自由流（不塞車時的行車時間），圖中已換算為分鐘；系統另採用兩種查表版本：以連假的第幾天對齊，以及依近期壅塞水準調整',
+      foot: '取對數前先換成不塞車時的幾倍，圖中已換算為分鐘；系統另採用兩種查表版本：以連假的第幾天對齊，以及依近期壅塞水準調整',
       short: `第一種是查表法，找出往年同路線、同假期位置、同一小時的紀錄，取中位數。以初二早上 ${SA} 點五股到台中為例，過去 ${L.length} 年的初二分別是 ${R(L[0].x)} 到 ${R(L[L.length - 1].x)} 分鐘，中位數 ${R(mid.x)} 分鐘就是預測值。`
         + `春節要用農曆對齊，驗證誤差才會從 ${sv('B1_lookup_naive').toFixed(1)} 分降到 ${sv('B1_lookup').toFixed(1)} 分。`,
     });
@@ -572,7 +590,7 @@
       ['設定', `K ＝ ${best.k} 時驗證誤差 ${best.mae.toFixed(2)} 分最低；K ＝ ${k0[0]} 時 ${k0[1].toFixed(2)} 分，K ＝ ${k1[0]} 時 ${k1[1].toFixed(2)} 分`]]);
     D.page({
       id: 'm-knn', title: '以 KNN 預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
-      foot: `KNN：K 個最近鄰居；特徵包含星期、假期位置、連假長度等 ${Q.n_feat} 項；加權平均在取對數後計算，再乘回自由流（不塞車時的行車時間）；相似日限同一條路線`,
+      foot: `KNN：K 個最近鄰居；特徵包含星期、假期位置、連假長度等 ${Q.n_feat} 項；加權平均在取對數後計算，再換算回分鐘；相似日限同一條路線`,
       short: `第三種是 KNN，找出特徵最相似的 ${L.length} 天，用距離的倒數當權重，再加權平均。同一個範例，最像的是 ${a.date.slice(0, 4)} 年初二，同樣是星期日，權重占 ${pc0(a.w)}；${L.length} 天加權起來是 ${R(ST.ff * Math.exp(Q.y))} 分鐘。`
         + `K 取 ${best.k}，是因為驗證誤差最低。`,
     });
@@ -606,7 +624,7 @@
       ['限制', `「${CN[3].nm}」在這條路線的訓練資料中只有 ${nH} 天，邏輯斯迴歸可學習的例子較少`]]);
     D.page({
       id: 'm-kmeans', title: '以 k-means 分群結果預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
-      foot: `各群的平均為${CNM}的資料；μ 為自由流（不塞車時）倍數的對數，圖表已換算為分鐘；加權在取對數後計算；南下、北上各訓練一個邏輯斯迴歸；線越粗表示機率越高`,
+      foot: `各群的平均為${CNM}的資料；加權在取對數後計算，圖表已換算為分鐘；南下、北上各訓練一個邏輯斯迴歸；線越粗表示機率越高`,
       short: `第四種用前面 k-means 分出的 ${N.params.M3_kmeans.best.k} 群來預測。先用邏輯斯迴歸估計這一天屬於每一群的機率，再把各群的平均曲線依機率相加。同一個範例，機率最高的是週五下午壅塞，${pc0(L[0].p)}，連假上午壅塞只有 ${pc0(hol.p)}，`
         + `所以預測只有 ${R(me)} 分鐘，明顯低於其他模型。可能的原因是這條路線連假上午壅塞的日子只有 ${nH} 天，可以學習的例子比較少。`,
     });
@@ -645,7 +663,7 @@
       ['優點', '決策樹依序判斷多個條件，可以學習特徵之間的搭配，例如「春節」與「路線」']]);
     D.page({
       id: 'm-lgbm', title: '以 LightGBM 預測行車時間', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(c2, 0.9) + html,
-      foot: `F 為自由流（不塞車時）倍數的對數，圖中已換算為分鐘；F${sb('0')} 採用依近期壅塞水準調整的查表版本，因此與查表法的 ${m1(ST.ff * Math.exp(ST.lookup.y))} 分不同；決策樹只畫出範例經過的條件`,
+      foot: `F 為取對數後的值，圖中已換算為分鐘；F${sb('0')} 採用依近期壅塞水準調整的查表版本，因此與查表法的 ${m1(ST.ff * Math.exp(ST.lookup.y))} 分不同；決策樹只畫出範例經過的條件`,
       short: `第五種是 LightGBM，從歷史中位數開始，每一棵決策樹修正前面累積的誤差，修正的幅度乘上學習率 ${cfg.learning_rate}。左邊是第一棵樹的判斷過程，依序看初一落在連假的第幾天、是不是清明、是不是週六、是不是春節、是哪一條路線，最後得到一個修正值。`
         + `同一個範例，從 ${R(tt[0])} 分鐘開始，加到 ${n} 棵樹之後是 ${R(last)} 分鐘。`,
     });
@@ -729,7 +747,7 @@
     // 表：模型、做法、壅塞時段的驗證誤差、三種時段的權重
     const Y0 = 432, RH = 64, XM = 720, XW = [870, 1190, 1510], BW = 270;
     html += tx('sm', LX, 372, '模型', 0.5, dim) + tx('sm', XM, 336, '驗證誤差', 0.5, RT + dim) + tx('sm', XM, 372, '（壅塞時段）', 0.5, RT + dim);
-    [['順暢時段', `${c0} 倍以內`], ['車多時段', `${c0}～${c1} 倍`], ['壅塞時段', `${c1} 倍以上`]].forEach(([a, b], k) => { html += tx('sm', XW[k], 336, `${a}的權重`, 0.5, 'font-weight:800') + tx('sm', XW[k], 372, `自由流的 ${b}`, 0.5, dim); });
+    [['順暢時段', `${c0} 倍以內`], ['車多時段', `${c0}～${c1} 倍`], ['壅塞時段', `${c1} 倍以上`]].forEach(([a, b], k) => { html += tx('sm', XW[k], 336, `${a}的權重`, 0.5, 'font-weight:800') + tx('sm', XW[k], 372, `不塞車時的 ${b}`, 0.5, dim); });
     svg += G.line(LX, Y0 - 16, RX, Y0 - 16, { w: 3 });
     FAM.forEach((m, i) => {
       const y = Y0 + i * RH, b = m === BEST, at = 0.6 + i * 0.1;
@@ -750,7 +768,7 @@
     html += tx('p', LX, YB + 56, `<b style="font-weight:800">範例</b>　${FY} 年春節${Vt.day_label} ${Vt.hour} 時，${rn(corr(Vt.code).name)}：`, 1.4) + tx('key', LX + 96, YB + 118, `${line} ＝ ${E(Vt.hyb.toFixed(1))} 分鐘`, 1.5);
     D.page({
       id: 'fc-mix', title: '五種模型的加權平均', dur: 2.2, html: G.svg(svg, 0.4) + html,
-      foot: `自由流＝不塞車時的行車時間；驗證資料共 ${fmt(MX.regimes.reduce((q, r) => q + r.n, 0))} 筆，誤差為平均絕對誤差；${pc0(S)} 由留一連假交叉驗證選出；查表法和複迴歸各有多個版本，誤差列最低者，權重為合計`,
+      foot: `驗證資料共 ${fmt(MX.regimes.reduce((q, r) => q + r.n, 0))} 筆，誤差為平均絕對誤差；${pc0(S)} 由留一連假交叉驗證選出；查表法和複迴歸各有多個版本，誤差列最低者，權重為合計`,
       short: `再把五種模型加權平均。${pc0(S)} 固定給驗證誤差最低的 LightGBM，其餘 ${pc0(1 - S)} 依 ${MX.holidays.length} 個驗證連假求出誤差最小的分配。`
         + `例如${Vt.day_label}${D.clock(Vt.hour)}，五股到台中，加權後是 ${R(Vt.hyb)} 分鐘。`,
     });
@@ -794,7 +812,7 @@
     html += tx('p', PX, 900, `依預測選擇日間出發時刻，平均只比最佳時刻多 ${E(rg.toFixed(1))} 分鐘`, 1.6, 'font-size:29px;font-weight:700');
     D.page({
       id: 'fc-test', title: '測試資料的誤差指標', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(dots, 0.6) + G.svg(dg, 0.8) + html + lg.html,
-      foot: `T：實際行車時間，${TH}：預測行車時間，n：筆數；圖上隨機抽樣 ${fmt(ERR.dots.length)} 筆；壅塞＝自由流（不塞車時）的 ${CR} 倍以上；任選日間時刻平均多 ${R(rnd)} 分鐘；加權平均的做法是在看過各模型的測試結果後才加入`,
+      foot: `T：實際行車時間，${TH}：預測行車時間，n：筆數；圖上隨機抽樣 ${fmt(ERR.dots.length)} 筆；壅塞＝不塞車時的 ${CR} 倍以上；任選日間時刻平均多 ${R(rnd)} 分鐘；加權平均的做法是在看過各模型的測試結果後才加入`,
       short: `測試資料是 ${tY[0]} 和 ${tY[tY.length - 1]} 年的 ${tF.length} 個連假。平均絕對誤差 MAE 是 ${A.mae.toFixed(1)} 分鐘；均方根誤差 RMSE 會放大較大的誤差，是 ${A.rmse.toFixed(1)} 分鐘。`
         + `RMSE 是 MAE 的兩倍，因為壅塞時段的誤差特別大，MAE 是 ${B.mae.toFixed(1)} 分鐘。`,
     });
@@ -830,13 +848,13 @@
     if (!(pk < 0)) console.error('答案頁：尖峰沒有低估，說法要改');
     const IV = N.eval.intervals[DD.texts.final_model];
     html += sub(`每格為該日該整點出發的預測行車時間；黑框為上方情報板的日期，藍框為該日的建議時段`);
-    const lg = Rd.levels(LX, 846, [['ok', `順暢（自由流 ${CR} 倍以內）`], ['slow', `壅塞（${CR}～${JR} 倍）`], ['jam', `嚴重壅塞（${JR} 倍以上）`]], 1.0);
+    const lg = Rd.levels(LX, 846, [['ok', `順暢（不塞車時的 ${CR} 倍以內）`], ['slow', `壅塞（${CR}～${JR} 倍）`], ['jam', `嚴重壅塞（${JR} 倍以上）`]], 1.0);
     html += tx('key', LX, 896, `兩趟皆建議 ${E(`${run[0]}～${run[1]}`)} 時出發`, 1.5, 'font-size:42px') + tx('sm', 700, 908, `其他日期不同，例如${EX.day_label}南下 ${exH} 時已壅塞；測試中尖峰平均低估 ${R(-pk)} 分鐘，應預留時間`, 1.6);
     svg += [60, TK[2] - 60].map((dx) => Rd.post(TK[0] + dx, TK[1] + TK[3] - 3, 238)).join('') + Rd.plate(...TK);
     html += tx('key wht c', TK[0] + TK[2] / 2, TK[1] + 17, '謝謝大家', 1.6, 'font-weight:800');
     D.page({
       id: 'answer-N1_TXG_TPE', title: `${FY} 年春節預測與出發建議`, dur: 2.4, html: G.svg(svg, 0.3) + G.svg(cells, 0.5) + G.svg(box, 0.9) + lg + html,
-      foot: `資料截至 ${ymd(N.design.last_day)}；自由流＝不塞車時的行車時間；回程尖峰的預測區間 ${R(BACK.worst_lo)}～${R(BACK.worst_hi)} 分，區間目標涵蓋率 80%、測試結果 ${pc0(IV.coverage)}；其餘 ${T.corridors.length - 2} 條路線見書面報告`,
+      foot: `資料截至 ${ymd(N.design.last_day)}；回程尖峰的預測區間 ${R(BACK.worst_lo)}～${R(BACK.worst_hi)} 分，區間目標涵蓋率 80%、測試結果 ${pc0(IV.coverage)}；其餘 ${T.corridors.length - 2} 條路線見書面報告`,
       short: `返鄉以${GO.day_label}為例，五股到台中，${D.clock(bh)}約 ${R(ttAt(GO, bh))} 分鐘，${D.clock(GO.worst_hour)}約 ${R(GO.worst_tt)} 分鐘。`
         + `回程以${BACK.day_label}為例，${D.clock(bh)}約 ${R(BACK.best_tt)} 分鐘，${D.clock(BACK.worst_hour)}約 ${R(BACK.worst_tt)} 分鐘。`
         + `兩趟都建議 ${run[0]} 到 ${run[1]} 點出發；尖峰平均低估 ${R(-pk)} 分鐘，請預留時間。`,

@@ -21,6 +21,7 @@ import f1_figures as f1  # noqa: E402
 import w1_report as w  # noqa: E402
 from common import DATA  # noqa: E402
 
+PROBLEM = ("N1_TXG_TPE", "2024-02-13")   # 簡報第 2 頁的例子，第 4、5 頁也用
 OUT = Path(__file__).resolve().parent / "src" / "data.js"
 
 
@@ -239,7 +240,20 @@ def prep_figs(n, route="N1_TPE_TXG", n_dots=1600):
     ps = n["follow"]["persist"]
     assert (int((x >= g).sum()), int((x < g).sum())) == (ps["after_cong"]["n"], ps["after_free"]["n"])
     i = np.sort(np.random.default_rng(0).choice(len(x), n_dots, replace=False))
-    pair = {"n": len(x), "r": r(np.corrcoef(x, y)[0, 1], 4), "dots": [[r(np.exp(x[j]), 3), r(np.exp(y[j]), 3)] for j in i]}
+    # 範例：第 2 頁那一天最久的那個時段，和前一年的同一個時段；第 4、5 頁用它說明「幾倍」怎麼算
+    pb = t.filter((pl.col("corridor").cast(pl.Utf8) == PROBLEM[0]) & (pl.col("date") == dt.date.fromisoformat(PROBLEM[1])) & pl.col("usable")).sort("tt").tail(1).row(0, named=True)
+    two = [t.filter((pl.col("corridor") == pb["corridor"]) & (pl.col("ref_name") == pb["ref_name"]) & (pl.col("pos_key") == pb["pos_key"]) & (pl.col("hour") == pb["hour"])
+                    & (pl.col("date").dt.year() == yr) & pl.col("usable")).row(0, named=True) for yr in (pb["date"].year - 1, pb["date"].year)]
+    assert pr.filter((pl.col("corridor") == pb["corridor"]) & (pl.col("ref_name") == pb["ref_name"]) & (pl.col("pos_key") == pb["pos_key"]) & (pl.col("hour") == pb["hour"]) & (pl.col("yr") == pb["date"].year)).height == 1
+    ex = {"code": PROBLEM[0], "pos_key": pb["pos_key"], "hour": pb["hour"], "ff": r(pb["ff"], 3),
+          "years": [{"date": str(q_["date"]), "tt": r(q_["tt"], 2), "ratio": r(q_["tt"] / q_["ff"], 4), "y": r(q_["y"], 4)} for q_ in two]}
+    dist["ff"] = {str(c): r(v, 2) for c, v in sorted(t.group_by(pl.col("corridor").cast(pl.Utf8)).agg(pl.col("ff").first()).iter_rows())}
+    # 標準化的例子：不統一單位時，KNN 的距離有多少來自「距上／下一個假日幾天」這兩欄（各欄變異數的占比）
+    from m2_knn import KNN_COLS
+    fc = json.loads((ROOT / "results" / "detail.json").read_text())["features"]["cols"]
+    far = ("to_next_c", "from_prev_c")
+    dist["scale"] = {"max": fc[far[0]]["max"], "min": fc[far[0]]["min"], "share": r(sum(fc[c]["std"] ** 2 for c in far) / sum(fc[c]["std"] ** 2 for c in KNN_COLS), 4)}
+    pair = {"ex": ex, "n": len(x), "r": r(np.corrcoef(x, y)[0, 1], 4), "dots": [[r(np.exp(x[j]), 3), r(np.exp(y[j]), 3)] for j in i]}
     # k-means：和 m3_kmeans.final("forecast") 同一組設定、同一份訓練資料
     b, f = n["params"]["M3_kmeans"]["best"], bt.folds("forecast")[0]
     tr = t.filter((pl.col("date") <= f["train_end"]) & pl.col("usable"))
@@ -422,7 +436,7 @@ def main():
     w.model_texts()
     n = json.loads((ROOT / "results" / "numbers.json").read_text())
     n["hourly2027"] = hourly2027()
-    n["deck"] = {"folds": folds(), "problem": day_series("N1_TXG_TPE", "2024-02-13"), "relay": relay_example(),
+    n["deck"] = {"folds": folds(), "problem": day_series(*PROBLEM), "relay": relay_example(),
                  "cny_heat": cny_heat(), "gantry": gantry(), "pred_actual": pred_actual(), "texts": texts(),
                  "last_alt": last_alt_actual(n), "train_example": train_example(), "train_rows": train_rows(), "vote": vote_example(n), "mix": mix_rule(n),
                  "prep": prep_figs(n), "errors": errors(n), "steps": model_steps(n)}
