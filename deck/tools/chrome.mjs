@@ -23,3 +23,6 @@ export function findChrome() {
   }
   return p;
 }
+
+// 筆刷要用 WebGL。Mac 用內建的 Metal；Linux 用軟體繪圖（Chromium 159 起要明講，不然拿不到 WebGL），不跟別的程式搶顯示卡
+export const GL_ARGS = process.platform === 'darwin' ? ['--use-angle=metal'] : ['--allow-file-access-from-files', '--enable-unsafe-swiftshader'];

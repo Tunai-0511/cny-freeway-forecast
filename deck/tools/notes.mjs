@@ -1,5 +1,5 @@
 // 從每頁的 notes 產生講稿（講稿.md）、播放器用的 out/notes.js、包 pptx 用的 out/notes.json；用每分鐘約 230 字估時間
-import { findChrome } from './chrome.mjs';
+import { findChrome, GL_ARGS } from './chrome.mjs';
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, pipe: true, headless: 'new', args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--allow-file-access-from-files'])] });
+const browser = await puppeteer.launch({ executablePath: CHROME, pipe: true, headless: 'new', args: [...GL_ARGS] });
 const pg = await browser.newPage();
 await pg.goto(`${process.platform === 'linux' ? 'file://' + root : 'http://localhost:' + server.address().port}/index.html?export${V5 ? '&v=5' : ''}`);
 await pg.waitForFunction('window.__ready === true', { timeout: 120000 });
@@ -30,7 +30,7 @@ const rows = await pg.evaluate(() => D.slides.map((s) => ({ id: s.id, title: s.n
 await browser.close();
 server.close();
 
-const SECS = V5 ? ['開場', '一、問題', '二、資料', '三、訓練', '四、預測'] : ['開場', '一、做什麼', '二、資料來源', '三、用什麼模型訓練', '四、視覺化圖表', '五、結論'];
+const SECS = V5 ? ['開場', '一、問題', '二、資料前處理', '三、模型訓練與評估', '四、預測與建議'] : ['開場', '一、做什麼', '二、資料來源', '三、用什麼模型訓練', '四、視覺化圖表', '五、結論'];
 let md = `# 連假返鄉幾點出門最不塞 講稿${V5 ? '（5 分鐘版）' : ''}\n\n`;
 md += `播放：開 \`${path.basename(OUT)}/播放.html\`（→／空白下一頁，← 上一頁，F 全螢幕，N 顯示講稿）。秒數是照每分鐘約 230 字估的，實際會因停頓和臨場補充變長。\n\n`;
 let total = 0, lastSec = -1;

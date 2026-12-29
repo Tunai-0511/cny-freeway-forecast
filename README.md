@@ -80,6 +80,7 @@ bash pipeline/run_all.sh                    # 其餘全部：目標值、模型�
 | `r1_forecast.py` | 2027 春節每條路線每天的出發時刻建議 |
 | `f1_figures.py` | 全部的圖 |
 | `r0_numbers.py` | 報告與簡報用到的數字大多收進 `results/numbers.json`；少數由 `w1_report.py`、`deck/build_data.py` 直接讀 `data/`、`results/` 的檔（例如 5.3 節 KNN 的例子、2027 逐時預測） |
+| `r2_detail.py` | 逐步說明用的細節數字 → `results/detail.json`：每一步剩幾筆、路線之間的相關、一個例子從原始紀錄算到預測；和正式預測對不上就停下。5 分鐘簡報第 6 頁用它的路線相關 |
 | `w1_report.py`、`w2_slides.py`、`w3_package.py` | 產生 Word 報告、簡報 pptx（把 `deck/` 每頁的 PNG 包起來，講稿放備註）、這個壓縮檔 |
 | `deck/` | 簡報本體：網頁簡報，手繪裝飾用 p5.brush，圖表用 SVG 照數值畫；用法見 `deck/README.md` |
 | `check_gates.py` | 檢查門架改編（每條路線每天的車數突然變 0 或掉一半的日期）；不在 `run_all.sh` 裡，ETL 之後另外跑 |

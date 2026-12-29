@@ -1,7 +1,7 @@
 // 檢查動畫中途的殘影：筆觸只會越畫越多，所以「中途是深色、完成時是淺色」的像素就是不該出現的東西（例如大黑點）
 // 用法：node tools/scan.mjs [頁碼...]
 // 圖表是文字層的 SVG（不在畫布上），這裡只檢查 p5.brush 畫的部分：路面、指示牌、情報板、紅筆圈。
-import { findChrome } from './chrome.mjs';
+import { findChrome, GL_ARGS } from './chrome.mjs';
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -22,7 +22,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, r));
-const browser = await puppeteer.launch({ executablePath: CHROME, pipe: true, headless: 'new', args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--allow-file-access-from-files']), '--ignore-gpu-blocklist'], defaultViewport: { width: 1920, height: 1080 } });
+const browser = await puppeteer.launch({ executablePath: CHROME, pipe: true, headless: 'new', args: [...GL_ARGS, '--ignore-gpu-blocklist'], defaultViewport: { width: 1920, height: 1080 } });
 const pg = await browser.newPage();
 await pg.goto(`${process.platform === 'linux' ? 'file://' + root : 'http://localhost:' + server.address().port}/index.html?export`);
 await pg.waitForFunction('window.__ready === true', { timeout: 120000 });

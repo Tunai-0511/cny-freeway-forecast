@@ -15,13 +15,13 @@
     [4, ['part4', 'results', 'accuracy', 'paired', 'pred-actual', 'importance', 'fc-how', 'fc-heat', 'answer-N1_TPE_TXG', 'answer-N1_TXG_TPE', 'fc-cms', 'fc-lastday']],
     [5, ['part5', 'limits', 'conclusion']],
   ];
-  // 5 分鐘版：從哪抓資料、怎麼整理 → 怎麼解釋 → 怎麼訓練 → 怎麼預測 → 答案
+  // 5 分鐘版：問題 → 前處理（清理、轉換、相關、分群）→ 訓練、加權、評估 → 預測和建議
   const SHORT = [
     [0, ['cover']],
     [1, ['problem']],
-    [2, ['prep', 'eda-pct']],
-    [3, ['train']],
-    [4, ['fc-mix', 'fc-how', 'fc-test', 'answer-N1_TXG_TPE']],
+    [2, ['prep', 'log', 'eda-pct', 'eda-route', 'kmeans']],
+    [3, ['formulas', 'm-lookup', 'm-ridge', 'm-knn', 'm-kmeans', 'm-lgbm', 'train', 'fc-mix', 'fc-test']],
+    [4, ['answer-N1_TXG_TPE']],
   ];
   if (D.short) {
     D.flow(SHORT);

@@ -1,6 +1,6 @@
 // 逐格算出每頁的「畫出來」動畫（連文字）→ out/anim/NN.mp4，給 out/播放.html 用；停住的畫面用 tools/shot.mjs 的 out/slides/NN.png
 // 用法：node tools/anim.mjs [頁碼...]
-import { findChrome } from './chrome.mjs';
+import { findChrome, GL_ARGS } from './chrome.mjs';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -38,7 +38,7 @@ await new Promise((r) => server.listen(0, r));
 const LAUNCH = {
   executablePath: CHROME, pipe: true,
   headless: 'new',
-  args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--allow-file-access-from-files']), '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--hide-scrollbars', `--force-device-scale-factor=${SCALE}`],
+  args: [...GL_ARGS, '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--hide-scrollbars', `--force-device-scale-factor=${SCALE}`],
   defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: SCALE },
 };
 const URL_ = `${process.platform === 'linux' ? 'file://' + root : 'http://localhost:' + server.address().port}/index.html?export&pd=${SCALE}${V5 ? '&v=5' : ''}`;

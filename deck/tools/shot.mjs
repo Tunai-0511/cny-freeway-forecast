@@ -5,7 +5,7 @@
 //       node tools/shot.mjs --check    → 只做版面檢查、不存圖
 // 每一頁都會做版面檢查（文字互相重疊、超出畫面、標題壓到右上角指示牌、字太小；5 分鐘版再加：字型裡沒有的字）和用語檢查（tools/jargon.mjs：完整版不能有沒解釋的術語；5 分鐘版用報告用語，不能有口號句型和考試的比喻），
 // 有問題就列出來並以代碼 1 結束。
-import { findChrome } from './chrome.mjs';
+import { findChrome, GL_ARGS } from './chrome.mjs';
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -43,15 +43,17 @@ const port = server.address().port;
 const browser = await puppeteer.launch({
   executablePath: CHROME, pipe: true,
   headless: 'new',
-  args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : ['--allow-file-access-from-files']), '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--hide-scrollbars', `--force-device-scale-factor=${SCALE}`],
+  args: [...GL_ARGS, '--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--hide-scrollbars', `--force-device-scale-factor=${SCALE}`],
   defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: SCALE },
 });
 const pg = await browser.newPage();
 pg.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
-pg.on('pageerror', (e) => console.log('[pageerror]', e.message));
+let boot = true;   // 還沒準備好就出錯（例如拿不到 WebGL）：馬上停，不要空等
+pg.on('pageerror', (e) => { console.log('[pageerror]', e.message); if (boot) process.exit(1); });
 pg.on('console', (m) => { if (m.type() === 'error') console.log('[console.error]', m.text()); });
 await pg.goto(`${process.platform === 'linux' ? 'file://' + root : 'http://localhost:' + port}/index.html?export&pd=${SCALE}${V5 ? '&v=5' : ''}`);
 await pg.waitForFunction('window.__ready === true', { timeout: 120000 });
+boot = false;
 const n = await pg.evaluate(() => D.slides.length);
 // 指到別頁一律用 D.ref('頁 id')：寫死的「第 N 頁」在加頁、換頁序後會指錯（12/11 加了資料清理頁，好幾處就指錯了）
 const hard = [];
@@ -132,7 +134,7 @@ if (wantPdf) {
     const css = document.createElement('style');
     css.textContent = '@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:#fff}section{position:relative;width:1920px;height:1080px;overflow:hidden;break-after:page;break-inside:avoid}section:last-child{break-after:auto}section>img{position:absolute;left:0;top:0;width:1920px;height:1080px}';
     document.head.append(css); document.body.innerHTML = html;
-    await Promise.all([...document.images].map((i) => i.decode())); await document.fonts.ready;
+    await Promise.all([...document.images, ...document.querySelectorAll('svg image')].map((i) => i.decode())); await document.fonts.ready;
   }, sheets.join(''));
   await pg.emulateMediaType('screen');
   const pdf = path.join(root, '..', 'report', `連假返鄉幾點出門最不塞_簡報${V5 ? '_5分鐘' : ''}.pdf`);
