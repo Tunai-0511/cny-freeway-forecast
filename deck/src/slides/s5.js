@@ -674,20 +674,22 @@
     const Rw = DD.train_rows, cfg = N.params.M4_lgbm.final_cfg;
     const tr = N.fitcheck.M4_lgbm.trees, sel = tr.find((r) => r.selected), last = tr[tr.length - 1];
     if (cfg.n_estimators !== sel.x || cfg.objective !== 'huber' || cfg.variant !== 'resid') console.error('訓練頁：LightGBM 的設定變了，公式和說明要改');
-    let svg = '', html = sub(`依時間先後切分資料；特徵只採用連假前約 ${gapM} 個月已知的資訊，避免使用未來資料`);
-    // 左上：時間軸，每一格是一個連假
-    const first = `${DL.first_day.slice(0, 4)}-${DL.first_day.slice(4, 6)}-${DL.first_day.slice(6)}`;
-    const F = DD.folds, X0a = LX, X1a = 800, day = (s) => Date.parse(s) / 864e5, tx0 = G.lin(day(first), day('2027-03-01'), X0a, X1a), by = (k) => F.filter((f) => f.split === k), TL = 400;
-    html += tx('lab', LX, 246, '資料切分', 0.3) + note(LX + 150, 250, '每一格為一個連假', 0.3);
-    svg += G.line(X0a, TL, X1a, TL, { w: 3 });
+    // 左上：資料切分。一格一個連假，依時間先後排，格數就是比例（照日期畫的話，相鄰的連假會疊在一起數不出來）
+    const F = [...DD.folds].sort((a, b) => a.win_start.localeCompare(b.win_start)), X0a = LX, X1a = 800, by = (k) => F.filter((f) => f.split === k), TL = 410, CW = (X1a - X0a) / F.length;
+    const known = F.filter((f) => f.split !== 'forecast').length, part = (k) => by(k).length / known, pct = (k) => R(part(k) * 100), tenth = (k) => `${'零一兩三四五六七八九'[R(part(k) * 10)]}成`;
+    if (F.map((f) => f.split).filter((k, i, a) => k !== a[i - 1]).join() !== 'train,valid,test,forecast') console.error('訓練頁：切分不是照時間先後');
+    if (pct('train') + pct('valid') + pct('test') !== 100 || R(part('train') * 10) + R(part('valid') * 10) + R(part('test') * 10) !== 10) console.error('訓練頁：切分比例四捨五入之後加起來不是 100%');
+    let svg = '', html = sub(`${known} 個連假依時間先後切分；每預測一個連假，只用約 ${gapM} 個月以前的資料重新訓練，避免使用未來資料`);
+    html += tx('lab', LX, 246, '資料切分', 0.3) + note(LX + 150, 250, '每一格為一個連假，依時間先後排列', 0.3);
     [['train', '#aab4b0', '訓練'], ['valid', '#3f7fc4', '驗證'], ['test', C.jam, '測試'], ['forecast', C.hero, '預測']].forEach(([k, col, nm]) => {
-      const L = by(k), a = tx0(day(L[0].win_start)), b = tx0(day(L[L.length - 1].win_end));
-      L.forEach((f) => { svg += G.rect(tx0(day(f.win_start)), TL - 40, Math.max(7, tx0(day(f.win_end)) - tx0(day(f.win_start))), 40, { fill: col }); });
-      html += tx('sm c', (a + b) / 2, TL - 84, k === 'forecast' ? nm : `${nm} ${L.length}`, 0.5, 'font-weight:800');
+      const L = by(k), i0 = F.indexOf(L[0]), mid = X0a + (i0 + L.length / 2) * CW;
+      L.forEach((_, i) => { svg += G.rect(X0a + (i0 + i) * CW + 1.5, TL - 40, CW - 3, 40, { fill: col }); });
+      html += tx('sm c', mid, TL - 114, k === 'forecast' ? nm : `${nm} ${pct(k)}%`, 0.5, 'font-weight:800') + tx('sm c', mid, TL - 78, `${L.length} 個`, 0.5, dim + 'font-size:24px');
     });
-    [2022, 2023, 2024, 2025, 2026, 2027].forEach((y) => { const x = tx0(day(`${y}-01-01`)); svg += G.line(x, TL, x, TL + 9, { w: 3 }); html += tx('sm c', x, TL + 12, String(y), 0.4, 'font-size:24px'); });
+    // 年份：同一年的連假底下畫一條線（元旦的窗口從前一年底開始，所以看連假的名字，不看窗口第一天）
+    [...new Set(F.map((f) => f.holiday.slice(0, 4)))].forEach((y) => { const L = F.filter((f) => f.holiday.slice(0, 4) === y), x = X0a + F.indexOf(L[0]) * CW; svg += G.line(x + 3, TL + 8, x + L.length * CW - 3, TL + 8, { w: 3 }); html += tx('sm c', x + L.length * CW / 2, TL + 14, y, 0.4, 'font-size:24px'); });
     const ex = by('valid').find((f) => /春節/.test(f.holiday));
-    html += tx('sm', LX, TL + 58, `例：驗證 ${ex.holiday.slice(0, 4)} 春節時，訓練資料截至 ${ymd(ex.train_end)}`, 0.7);
+    html += tx('sm', LX, TL + 54, `例：驗證 ${ex.holiday.slice(0, 4)} 春節時，訓練資料截至 ${ymd(ex.train_end)}`, 0.7);
     // 左下：各模型的設定都由驗證誤差決定（LightGBM 的公式在它自己的頁）
     {
       const P5 = N.params, rg = (L) => [Math.min(...L), Math.max(...L)].join('～'), kb = Object.keys(P5.M3_kmeans.best_by_k).map(Number), X = [LX, 296, 632, 800];
@@ -720,7 +722,7 @@
     D.page({
       id: 'train', title: '模型訓練與過度擬合檢查', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(c2, 0.8) + html,
       foot: `曲線為 LightGBM 在 ${by('valid').length} 個驗證連假的誤差；LightGBM 採用連假前後的 ${fmt(Rw.win_rows)} 筆樣本；驗證誤差為全部時段的平均絕對誤差`,
-      short: `資料依時間切分，只用連假 ${gapM} 個月前已知的資訊。各模型的設定都取驗證誤差最低的。LightGBM 的每棵新樹都修正前面累積的誤差；`
+      short: `${known} 個連假依時間先後切分，約${tenth('train')}訓練、${tenth('valid')}驗證、${tenth('test')}測試。每預測一個連假，都只用它約 ${gapM} 個月以前的資料重新訓練，避免用到未來的資訊。各模型的設定都取驗證誤差最低的。LightGBM 的每棵新樹都修正前面累積的誤差；`
         + `超過 ${sel.x} 棵，驗證誤差開始回升，就是過度擬合，所以取 ${sel.x} 棵。`,
     });
   }
