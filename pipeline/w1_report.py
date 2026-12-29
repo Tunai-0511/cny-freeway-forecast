@@ -10,15 +10,19 @@ import datetime as dt
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
 import polars as pl
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -31,6 +35,8 @@ import features as ft  # noqa: E402
 import s6_dataset as S6  # noqa: E402
 from s2_calendar import REF_PAD  # noqa: E402
 from r1_forecast import offset_label, ranges  # noqa: E402
+import w1_detail as X  # noqa: E402  逐步說明的章節（算式、門檻、筆數、同一個例子）
+from omml import omml  # noqa: E402
 
 OUT = ROOT / "report"
 BODY, HEAD, LATIN = "標楷體", "微軟正黑體", "Times New Roman"
@@ -410,7 +416,7 @@ class Report:
     def __init__(self):
         self.doc = Document()
         self.nfig = self.ntab = 0
-        self.order, self.tab_order = [], []
+        self.order, self.tab_order, self.heads = [], [], []
         sec = self.doc.sections[0]
         sec.page_width, sec.page_height = Cm(21), Cm(29.7)
         sec.left_margin = sec.right_margin = Cm(2.3)
@@ -418,14 +424,25 @@ class Report:
         st = self.doc.styles
         self._font(st["Normal"], BODY, 12)
         pf = st["Normal"].paragraph_format
-        pf.line_spacing, pf.space_after, pf.space_before = 1.35, Pt(4), Pt(0)
-        for lvl, size in ((1, 16), (2, 13.5), (3, 12)):
+        # 行高用固定值：標楷體、微軟正黑體在每台電腦上的預設行高不同，用倍數的話分頁會跟著變，目錄的頁碼就不準
+        pf.line_spacing, pf.space_after, pf.space_before = Pt(20), Pt(4), Pt(0)
+        for lvl, size in ((1, 17), (2, 14), (3, 12.5)):
             s = st[f"Heading {lvl}"]
             self._font(s, HEAD, size, bold=True)
             s.paragraph_format.space_before = Pt(14 if lvl == 1 else 10)
             s.paragraph_format.space_after = Pt(6)
             s.paragraph_format.keep_with_next = True
-        self._font(st["Caption"], HEAD, 10, color="666666")
+            s.paragraph_format.line_spacing = Pt(round(size * 1.6))
+            s.paragraph_format.page_break_before = lvl == 1
+            t = st.add_style(f"TOC {lvl}", WD_STYLE_TYPE.PARAGRAPH)
+            t.base_style = st["Normal"]
+            t.paragraph_format.line_spacing, t.paragraph_format.space_after = Pt(15), Pt(0)
+            t.paragraph_format.space_before = Pt(5 if lvl == 1 else 0)
+            t.paragraph_format.left_indent = Pt(16 * (lvl - 1))
+            t.paragraph_format.tab_stops.add_tab_stop(Cm(16.4), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+            t.font.size, t.font.bold = Pt(11 if lvl == 1 else 10), lvl == 1
+        self._font(st["Caption"], HEAD, 10, color="555555")
+        st["Caption"].paragraph_format.line_spacing = Pt(15)
         self._footer_page_number(sec)
 
     @staticmethod
@@ -460,8 +477,8 @@ class Report:
             r._r.append(el)
 
     def runs(self, p, text, size=None, bold=False):
-        """**粗體**、[[黃底：留給本人填]]"""
-        for part in re.split(r"(\*\*.+?\*\*|\[\[.+?\]\])", text):
+        """**粗體**、[[黃底：留給本人填]]、^^上標^^"""
+        for part in re.split(r"(\*\*.+?\*\*|\[\[.+?\]\]|\^\^.+?\^\^)", text):
             if not part:
                 continue
             if part.startswith("**"):
@@ -470,6 +487,9 @@ class Report:
             elif part.startswith("[["):
                 r = p.add_run(part[2:-2])
                 r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+            elif part.startswith("^^"):
+                r = p.add_run(part[2:-2])
+                r.font.superscript = True
             else:
                 r = p.add_run(part)
                 r.bold = bold or None
@@ -477,8 +497,68 @@ class Report:
                 r.font.size = Pt(size)
         return p
 
-    def h(self, text, level=1):
-        return self.doc.add_heading(text, level)
+    def h(self, text, level=1, new_page=True):
+        """標題，順便加書籤給目錄連過去。章（level 1）預設從新的一頁開始。"""
+        p = self.doc.add_heading(text, level)
+        if level == 1 and not new_page:
+            p.paragraph_format.page_break_before, p.paragraph_format.space_before = False, Pt(26)
+        self.heads.append((level, text))
+        i = len(self.heads)
+        a, b = OxmlElement("w:bookmarkStart"), OxmlElement("w:bookmarkEnd")
+        a.set(qn("w:id"), str(i)), a.set(qn("w:name"), f"_Toc{i:08d}"), b.set(qn("w:id"), str(i))
+        p._p.insert(1 if p._p.pPr is not None else 0, a), p._p.append(b)
+        return p
+
+    @staticmethod
+    def _field(p, kind, instr=None):
+        r = p.add_run()
+        if instr:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = instr
+        else:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), kind)
+        r._r.append(el)
+
+    def toc(self, heads, pages):
+        """目錄：Word 的目錄欄位（在 Word 裡按右鍵可以更新），內容先照 PDF 量到的頁碼填好。"""
+        t = self.doc.add_paragraph()
+        t.paragraph_format.space_after, t.paragraph_format.line_spacing = Pt(8), Pt(27)
+        t.paragraph_format.page_break_before = True
+        r = t.add_run("目錄")
+        r.bold, r.font.size, r.font.name = True, Pt(17), LATIN
+        r._r.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), HEAD)
+        for i, ((lvl, text), page) in enumerate(zip(heads, pages or [""] * len(heads)), 1):
+            p = self.doc.add_paragraph(style=f"TOC {lvl}")
+            if i == 1:
+                self._field(p, "begin"), self._field(p, None, 'TOC \\o "1-3" \\h \\z \\u'), self._field(p, "separate")
+            link = OxmlElement("w:hyperlink")
+            link.set(qn("w:anchor"), f"_Toc{i:08d}")
+            link.append(p.add_run(f"{text}\t{page}")._r)
+            p._p.append(link)
+            if i == len(heads):
+                self._field(p, "end")
+
+    def eq(self, tex):
+        """置中的方程式（Word 內建的方程式物件，可以點進去改）。用 \\quad 隔開的幾個式子各佔一行。"""
+        parts = [x.strip() for x in re.split(r"(?:\\quad\s*)+", tex) if x.strip()]
+        for i, x in enumerate(parts):
+            p = self.doc.add_paragraph()
+            p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(3), Pt(8 if i == len(parts) - 1 else 2)
+            p.paragraph_format.keep_with_next = i < len(parts) - 1
+            p._p.append(omml(x))
+
+    def mono(self, text):
+        """原始資料的樣子：等寬字、淺灰底。"""
+        p = self.doc.add_paragraph()
+        p.paragraph_format.line_spacing, p.paragraph_format.space_after = Pt(14), Pt(8)
+        r = p.add_run(text)
+        r.font.name, r.font.size = "Consolas", Pt(9)
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear"), shd.set(qn("w:color"), "auto"), shd.set(qn("w:fill"), "F2F2F2")
+        p._p.get_or_add_pPr().append(shd)
 
     def p(self, text, indent=True, align=None, size=None, bold=False, after=None):
         p = self.doc.add_paragraph()
@@ -488,6 +568,8 @@ class Report:
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         if after is not None:
             p.paragraph_format.space_after = Pt(after)
+        if size and size > 13:
+            p.paragraph_format.line_spacing = Pt(round(size * 1.6))
         return self.runs(p, text, size=size, bold=bold)
 
     def bullets(self, items):
@@ -514,6 +596,7 @@ class Report:
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True
+        p.paragraph_format.line_spacing = 1.0                # 圖不能用固定行高，會被切掉
         p.add_run().add_picture(str(path), width=Cm(width))
         c = self.doc.add_paragraph(style="Caption")
         c.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -532,7 +615,8 @@ class Report:
         section(False)
         return n
 
-    def table(self, header, rows, caption, widths=None, size=9.5, align_right=(), key=None):
+    def table(self, header, rows, caption, widths=None, size=9.5, align_right=(), key=None, pad=None):
+        """pad：儲存格左右留白（公分）；欄位很多的表才需要縮小，預設用 Word 的 0.19。"""
         self.ntab += 1
         self.tab_order.append(key or f"_t{self.ntab}")
         c = self.doc.add_paragraph(style="Caption")
@@ -546,13 +630,13 @@ class Report:
         lay = OxmlElement("w:tblLayout")
         lay.set(qn("w:type"), "fixed")
         t._tbl.tblPr.append(lay)
+        grid = [list(row.cells) for row in t.rows]           # t.cell() 每次都重掃整張表，大表會很慢
         for i, row in enumerate([header] + rows):
             for j, val in enumerate(row):
-                cell = t.cell(i, j)
-                cell.text = ""
+                cell = grid[i][j]
                 p = cell.paragraphs[0]
                 p.paragraph_format.space_after = Pt(0)
-                p.paragraph_format.line_spacing = 1.1
+                p.paragraph_format.line_spacing = Pt(round(size * 1.42 * 2) / 2)
                 if j in align_right and i > 0:
                     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
                 elif i == 0:
@@ -566,8 +650,16 @@ class Report:
                     cell._tc.get_or_add_tcPr().append(shd)
         if widths:
             for j, w in enumerate(widths):
-                for cell in t.columns[j].cells:
-                    cell.width = Cm(w)
+                t.columns[j].width = Cm(w)                   # 表格格線的欄寬；只設儲存格的話，LibreOffice 會把每欄畫成一樣寬
+                for row in grid:
+                    row[j].width = Cm(w)
+        if pad is not None:
+            mar = OxmlElement("w:tblCellMar")
+            for side in ("left", "right"):
+                el = OxmlElement(f"w:{side}")
+                el.set(qn("w:w"), str(round(pad * 567))), el.set(qn("w:type"), "dxa")
+                mar.append(el)
+            t._tbl.tblPr.append(mar)
         hdr = OxmlElement("w:tblHeader")                     # 跨頁時重複標題列
         hdr.set(qn("w:val"), "true")
         t.rows[0]._tr.get_or_add_trPr().append(hdr)
@@ -579,11 +671,10 @@ class Report:
                 for cell in row.cells:
                     for par in cell.paragraphs:
                         par.paragraph_format.keep_with_next = True
-        self.doc.add_paragraph().paragraph_format.space_after = Pt(2)
+        gap = self.doc.add_paragraph().paragraph_format
+        gap.line_spacing, gap.space_after = Pt(8), Pt(0)
         return self.ntab
 
-    def page_break(self):
-        self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
 # ---------------------------------------------------------------- 內容
@@ -605,7 +696,6 @@ def cover(r):
     for k, key in (("姓名", "name"), ("學號", "id")):
         r.p(f"{k}：{a.get(key) or '[[（請填寫）]]'}", indent=False, align="center", size=13)
     r.p("日期：2026 年 12 月", indent=False, align="center", size=13)
-    r.page_break()
 
 
 def final_model():
@@ -620,45 +710,6 @@ def fin_word(m=None):
 def rule_pick():
     """原本事先定的規則（單一模型裡驗證期 MAE 最小）會選到的模型。"""
     return (E.get("selection") or {}).get("single_rule_pick")
-
-
-def abstract(r):
-    r.h("摘要", 1)
-    fin = final_model()
-    reco = key_reco()
-    r.p(f"連假返鄉最常被問的問題是「幾點出門比較不塞」。本報告用交通部高速公路局 TDCS 的 M06A 逐車旅次資料"
-        f"（{ETL['first_day'][:4]} 年 {int(ETL['first_day'][4:6])} 月至 {ETL['last_day'][:4]} 年 {int(ETL['last_day'][4:6])} 月，"
-        f"共 {ETL['days_files']:,} 天、約 {ETL['trips_total'] / 1e8:.0f} 億筆旅次）與行政院人事行政總處的辦公日曆，"
-        f"對 8 條返鄉與收假路線（國 1、國 3、國 5 的南北向）預測「連假第幾天、幾點出門，要開多久」。")
-    r.p(f"預測目標用「路段接力法」從相鄰門架的通過時間重建，避開服務區停留與樣本太少的問題。"
-        f"驗證方式是滾動原點回測：模擬「10 月初拿到資料、預測隔年春節」，每個連假只用 {D['gap_days']} 天以前的資料訓練；"
-        f"以 {len(T['folds']['valid'])} 個連假選參數，再用模型從沒看過的 {len(T['folds']['test'])} 個連假（2025～2026 年）評分。")
-    if fin == "HYB" and fin in ST and rule_pick() in ST:
-        rp, nm = rule_pick(), len((P.get("HYB") or {}).get("members", []))
-        r.p(f"模型由簡到難做了查表法、複迴歸、KNN、k-means、LightGBM、LSTM 與混合專家（MoE）。{best_count_text()}，"
-            f"所以最終系統把其中 {nm} 個模型的預測依「事前預測的塞車程度」分情況加權合成（**混合系統**），"
-            f"權重只用驗證期決定（{hyb_disclosure()}）。"
-            f"測試期平均絕對誤差 {ST[fin]['mae']:.2f} 分鐘（白天 6～21 時出發 {ST[fin]['mae_day']:.2f} 分鐘"
-            + (f"，只看連假當天的白天是 {fx(SCOPE['holiday_day', fin]['mae'])} 分鐘" if ("holiday_day", fin) in SCOPE else "") + "），"
-            f"單一模型裡驗證期最好的{Q(rp)}是 {ST[rp]['mae']:.2f} 分鐘，比較基準（{REF_TERM}）{ST[REF]['mae']:.2f} 分鐘"
-            + abstract_paired_text()
-            + (f"；測試期最準的是{Q(best_t)}（{ST[best_t]['mae']:.2f} 分鐘）"
-               if (best_t := min(ST, key=lambda m: ST[m]["mae"])) != fin else "")
-            + (f"。拿來決定幾點出門，連假當天照預測出發，平均只比最快的時刻多花 {fx(DEP['day']['loss']['holiday'][fin])} 分鐘，"
-               f"固定早上 {DEP['day']['hours'][0]} 點出發則多 {fx(DEP['day']['loss']['holiday']['first'])} 分鐘；"
-               "但要估連假白天會開多久，查表仍比較準（6.1、6.4 節）" if DEP else "")
-            + f"。{reco}")
-    elif fin and fin in ST:
-        r.p(f"模型由簡到難比較了查表法、複迴歸、KNN、k-means、LightGBM、LSTM 與混合專家（MoE）。"
-            f"依事先定好的規則（驗證期誤差最小）選出的最終模型是 **{L(fin)}**，"
-            f"測試期平均絕對誤差 {ST[fin]['mae']:.2f} 分鐘（白天 6～21 時出發 {ST[fin]['mae_day']:.2f} 分鐘），"
-            f"比較基準（{REF_TERM}）為 {ST[REF]['mae']:.2f} 分鐘"
-            + ("，最終模型在測試期沒有贏過它" if ST[fin]["mae"] >= ST[REF]["mae"] else "")
-            + (f"；測試期最準的是{Q(best_t)}（{ST[best_t]['mae']:.2f} 分鐘）"
-               if (best_t := min(ST, key=lambda m: ST[m]["mae"])) != fin else "")
-            + f"。{reco}")
-    else:
-        r.p("（模型結果待補）")
 
 
 def key_reco():
@@ -783,6 +834,7 @@ def sec_topic(r):
         "（唯一的例外是 1.2 節的「不塞時」，影響可以忽略）。這個修正對所有模型都一樣，"
         "審查時在第一輪重算，查表的測試期誤差只差約 0.01 分。")
     r.fig("eda_01_backtest_timeline", "回測設計：每個連假窗口在時間軸上的位置與用途")
+    X.flow(r)
 
 
 def sec_data(r):
@@ -808,6 +860,7 @@ def sec_data(r):
         ["TripInformation", "沿途每個門架的「通過時間＋門架代碼」，以分號分隔",
          f"拆成相鄰門架的路段時間與門架通過量；驗證用的直達旅次（{tref('relay')}）也從這裡取通過路線起訖門架的時間"],
     ], "M06A 的欄位", widths=[4.2, 7.0, 5.0])
+    X.raw_rows(r)
     r.h("2.2 辦公日曆與特殊天候日", 2)
     r.p(f"連假的日期來自政府資料開放平臺上行政院人事行政總處的「中華民國政府行政機關辦公日曆表」（2021～2027 年）。"
         f"資料期間共有 {C['long_holidays_in_data']} 個 3 天以上的連假（{C['long_holiday_days']} 天）、"
@@ -842,6 +895,7 @@ def sec_data(r):
             f"{sh[2][-1] * 100:.1f}%。" + skew_text(dist, g0, g2)
             + "所以模型的目標值用 y＝ln(行車時間÷不塞時間)，評分再換回分鐘（1.3 節）。")
         r.fig("eda_07_distribution", "(a) 8 條路線每小時行車時間的分布；(b) 行車時間 ÷ 不塞時落在各區間的比例（全部 24 個出發時刻）")
+        X.describe(r)
     r.h("2.4 關聯性分析", 2)
     sp = EDA.get("spearman", {})
     s, n = sp.get("S", {}), sp.get("N", {})
@@ -904,6 +958,7 @@ def sec_data(r):
         f"（用到 {until[:4]} 年底為止的每一個整點算，不只連假窗口）。短期自我相關很高，但本題要在{AHEAD}預測，"
         "「前一小時的實際值」拿不到，所以模型不能用這類落後值（lag）特徵——這是本題和一般「預測下一小時車況」最大的不同。")
     r.fig("eda_05_correlation", "(a) 特徵與塞車程度的 Spearman 相關；(b) 路線之間的相關；(c) 自我相關")
+    X.corr(r)
     r.h("2.5 特徵縮放", 2)
     sc = EDA.get("scaling", {})
     km = sc.get("kmeans_k8", {})
@@ -934,6 +989,7 @@ def sec_data(r):
         "KNN 的特徵、分時段 Ridge 迴歸的特徵（不然懲罰會偏向單位大的特徵，5.2 節）、k-means 後面分類器的特徵與類神經網路的輸入，"
         "先用訓練期的平均與標準差標準化。")
     r.fig("eda_06_scaling", "特徵縮放的影響：(a) KNN 的驗證期誤差；(b) k-means 分群和路線的重疊程度")
+    X.scaling(r)
 
 
 def dropped_days_text():
@@ -956,6 +1012,7 @@ def sec_clean(r):
         f"(1) 相鄰門架之間的路段行車時間（每 15 分鐘的車數與中位數）、(2) 每個門架每 15 分鐘的通過量、"
         f"(3) 檢查用的直達旅次（從路線起點門架開到終點門架的車）。{ETL['days_files']:,} 天彙整後共 "
         f"{ETL['bytes_parquet'] / 1e9:.1f} GB（parquet 格式）。")
+    X.agg_steps(r)
     r.h("3.2 資料品質問題與處理", 2)
     r.table(["問題", "怎麼發現", "怎麼處理"], [
         ["門架代碼改編（例：五股北向 2021 年是 01F0339N，之後改成 01F0340N）",
@@ -969,6 +1026,7 @@ def sec_clean(r):
          "不當訓練資料、不評分，也不拿來算「平常水準」"],
         [f"疫情三級警戒（2021-06-22～07-26，{T['covid_l3_days']} 天）", "車流明顯比往年同期少", "不拿來算「平常水準」"],
     ], "資料品質問題與處理方式", widths=[5.6, 5.2, 5.4], size=9, key="quality")
+    X.quality(r)
     r.h("3.3 預測目標：為什麼用「路段接力法」", 2)
     r.p("最直覺的目標是「從起點門架開到終點門架的車，行車時間的中位數」。實際算過之後發現三個問題：")
     r.numbered([
@@ -1018,6 +1076,7 @@ def sec_clean(r):
                f"延伸的這 {EXT['north']['km']} 公里沒有和直達車比過。" if rv else "")
             + f"南下同一段不管哪種日子，白天平均都在 {min(v['day_mean'] for v in sb.values()):.1f}～{max(v['day_mean'] for v in sb.values()):.1f} 分鐘，"
             "不會塞，所以終點維持頭城。")
+    X.relay(r)
     r.h("3.4 模型資料表與特徵", 2)
     n_blank = T["model_table_rows"] - T["forecast_rows"] - T["rows_with_target"]   # 接力法給缺值的列
     r.p(f"整理後的模型資料表每列是一個「路線 × 日期 × 出發小時」，共 {T['model_table_rows']:,} 列："
@@ -1047,10 +1106,12 @@ def sec_clean(r):
     r.p(f"刻意**不用**的資訊：當天或前幾小時的實際車況（{GAP_MON} 個月前拿不到）、天氣與颱風（無法提前 {GAP_MON} 個月預測）、"
         "事故、當天的 k-means 型態（需要看到當天的實際曲線才知道）。這些如果放進去，回測的成績會很好看，但實際上無法使用，"
         "屬於資料洩漏（data leakage）。")
+    X.features(r)
 
 
 def sec_eda(r):
     r.h("四、探索性分析", 1)
+    r.h("4.1 春節每一天、每個出發時刻的塞車程度", 2)
     pk = EDA.get("cny_peak_cell", {})
     r.p(f"{fref('eda_03_cny_heatmap')} 是 2022～2026 年五個春節的平均：橫軸是出發時刻，縱軸是「距初一幾天」，"
         "顏色是行車時間÷不塞時間（1＝完全不塞，2＝要開兩倍久）。")
@@ -1081,8 +1142,10 @@ def sec_eda(r):
                if n5.get("night_max") else "")
             + "。可能是前一晚的車潮排到凌晨，也可能是刻意半夜出發的人變多；這裡沒有分開看。",
         ])
+    X.cny_peaks(r)
     r.fig_wide("eda_03_cny_heatmap", "春節每天每個出發時刻的平均塞車程度（2022～2026 年平均，圈起來的是最塞的格子）")
     gm = EDA.get("gantry_map", {})
+    r.h("4.2 塞車怎麼沿著路段移動", 2)
     if gm:
         r.p(f"{fref('eda_04_gantry_map')} 是 {gm['date']}（2024 春節初四）國 1 北上沿線 {gm['links']} 個路段的平均車速，"
             "橫軸是時刻、縱軸是里程（車往上開）。塞車不是整條路一起慢：上午先在台中、新竹附近變慢，接著苗栗、新竹到湖口一帶"
@@ -1223,6 +1286,7 @@ def sec_models(r):
             "它沒有任何參數要學，卻已經抓住了「哪個位置、幾點塞」的大形狀。"
             f"後面幾節逐連假和它比較時（同一個連假的 MAE 相減），平均差的 95% 信賴區間在測試期（{len(T['folds']['test'])} 個連假）"
             f"用以連假為單位重抽樣（bootstrap）估計；驗證期只有 {len(T['folds']['valid'])} 個連假，改用 t 區間（理由見 6.2 節）。")
+    X.lookup(r)
     # M1
     r.h("5.2 複迴歸（M1）", 2)
     b = (P.get("M1b_ridge") or {}).get("best", {})
@@ -1236,6 +1300,7 @@ def sec_models(r):
         f"每條迴歸只有幾百筆資料，係數很容易過度配適，所以用 Ridge（L2 正則化）把係數往 0 收縮；特徵先標準化，"
         f"不然懲罰會偏向單位大的特徵。在驗證期選出懲罰強度 alpha＝{b.get('alpha', '—')}、"
         f"訓練範圍＝{'只用連假窗口' if b.get('scope') == 'win' else '全部日子'}。{score_line('M1b_ridge')}")
+    X.ols(r)
     # M2
     r.h("5.3 KNN（M2）", 2)
     b = (P.get("M2_knn") or {}).get("best", {})
@@ -1252,6 +1317,7 @@ def sec_models(r):
            "最近的鄰居有時是位置不同、但其他特徵很像的日子；K 個鄰居的平均也會把尖峰抹平。"
            if worse_both("M2_knn", REF) else
            "它和查表的差距不大：KNN 找到的最近鄰居多半就是同一個位置的歷史日子，等於另一種形式的查表。"))
+    X.knn(r)
     # M3
     r.h("5.4 k-means 分群＋分類（M3）", 2)
     b = (P.get("M3_kmeans") or {}).get("best", {})
@@ -1275,6 +1341,7 @@ def sec_models(r):
         + ("軟分派又再把幾種型態平均一次。" if b.get("soft") else "硬分派一猜錯型態，那一整天都錯。")
         + "但它的價值在**解釋**：分出來的型態可以直接看懂（例如「收假北上下午塞」型），"
         "也是後面混合專家的簡化版——群中心＝固定的專家，分類器＝門控。")
+    X.kmeans(r)
     for key, title in (("M4_lgbm", "5.5 LightGBM（M4）"), ("M5_lstm", "5.6 LSTM（M5）"), ("M6_moe", "5.7 混合專家 MoE（M6）")):
         r.h(title, 2)
         for para in MODEL_TEXT.get(key, ["（說明待補）"]):
@@ -1282,12 +1349,15 @@ def sec_models(r):
         r.p(score_line(key), indent=False)
         if RESULT_TEXT.get("why_" + key):
             r.p(RESULT_TEXT["why_" + key])
+        {"M4_lgbm": X.lgbm, "M5_lstm": X.lstm, "M6_moe": X.moe}[key](r)
     if "ENS" in SV:
         r.h("5.8 前三名平均（ENS）", 2)
         mem = "、".join(L(m) for m in E.get("ens_members", []))
         r.p(f"把驗證期 MAE 最好的三個模型（{mem}）的預測在 y（對數）尺度上取平均。成員只用驗證期決定，不調權重。"
             f"不同方法犯的錯不完全一樣，平均起來可以互相抵銷一部分。{score_line('ENS')}")
+        X.ens(r)
     sec_hybrid(r)
+    X.hybrid(r)
 
 
 def best_by_holiday(split="valid", skip=("ENS", "HYB")):
@@ -1665,13 +1735,14 @@ def sec_results(r):
         r.fig("res_01_models", "各模型驗證期與測試期的 MAE"
               + (f"（「{L(final_model())}」是看過單一模型的測試期成績後才加入的，見 1.4 節；它的驗證期分數是巢狀留一連假）"
                  if final_model() == "HYB" and final_model() != rule_pick() else ""))
+    X.metrics(r)
     r.h("6.2 和查表＋水準校正逐連假比較", 2)
     r.p(f"同一個連假，模型的 MAE 減查表＋水準校正的 MAE，負的代表模型比較準。因為測試期只有 {len(T['folds']['test'])} 個連假，"
         f"我們用「以連假為單位重抽樣」（bootstrap，{D['n_boot']:,} 次）估計平均差的 95% 信賴區間，並記錄贏、輸幾個連假（{fref('res_02_paired')}）。"
         "95% 信賴區間可以讀成「真正的平均差距大概在這個範圍裡」；區間跨過 0 的，代表在這麼少的連假裡分不出誰比較好。"
         + boot_vs_t_text())
-    r.fig("res_02_paired", "各模型與查表＋水準校正的逐連假 MAE 差")
     r.p(RESULT_TEXT.get("paired", ""))
+    r.fig("res_02_paired", "各模型與查表＋水準校正的逐連假 MAE 差")
     r.h("6.3 預測與實際", 2)
     r.fig("res_03_pred_vs_actual", "2026 春節（測試期）國 1 南北向的預測與實際")
     r.p(RESULT_TEXT.get("pred_actual", ""))
@@ -1729,8 +1800,8 @@ def sec_results(r):
             + f"；上面 {iv['coverage'] * 100:.0f}% 的覆蓋率是「只用驗證期估、在測試期檢查」那一版的結果，"
             "新版用掉了全部有答案的連假，沒有另外留資料可以檢查。")
     r.h("6.6 運算成本", 2)
+    r.p(f"{fref('res_04_cost')} 把準確度和運算時間放在一起。" + RESULT_TEXT.get("cost", ""))
     r.fig("res_04_cost", f"準確度與運算成本（{len(T['folds']['test'])} 個測試連假的訓練＋預測總秒數）")
-    r.p(RESULT_TEXT.get("cost", ""))
     r.h("6.7 模型在看什麼", 2)
     H = P.get("HYB") or {}
     if final_model() == "HYB" and (H.get("final") or {}).get("anchor") == "M4_lgbm":
@@ -1844,7 +1915,7 @@ def sec_conclusion(r):
     r.h("九、結論", 1)
     for para in RESULT_TEXT.get("conclusion", ["（結論待補）"]):
         r.p(para)
-    r.h("資料來源", 1)
+    r.h("資料來源", 1, new_page=False)
     r.bullets([
         "交通部高速公路局「交通資料庫」：TDCS 各類車種旅次路徑原始資料（M06A），https://tisvcloud.freeway.gov.tw/",
         "行政院人事行政總處：中華民國政府行政機關辦公日曆表，政府資料開放平臺 https://data.gov.tw/dataset/14718",
@@ -1853,7 +1924,7 @@ def sec_conclusion(r):
         "Ke, G. et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. NeurIPS 30.",
         "Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. Neural Computation, 9(8), 1735–1780.",
     ])
-    r.h("附錄：程式與重現方式", 1)
+    r.h("附錄一：程式與重現方式", 1)
     r.p("pipeline/ 依 run_all.sh 的順序執行；5.9 節的設計比較在 experiments/hybrid_design/（Python 3.12，套件版本見 requirements.txt）：",
         indent=False)
     r.table(["程式", "做什麼"], [
@@ -1873,11 +1944,15 @@ def sec_conclusion(r):
         ["e1_evaluate.py", "全部模型的評分、逐連假配對比較、決策指標、預測區間、前三名平均"],
         ["e2_fitcheck.py", "有沒有欠擬合／過擬合（5.10 節，只用驗證期）：複雜度旋鈕 × 訓練／驗證誤差、亂數種子、選模穩定度"],
         ["r1_forecast.py", "2027 春節的出發時刻建議"],
+        ["experiments/hybrid_design/rolling_weights.py", "6.1.3 節的事後檢查：換一批連假決定混合系統的權重，測試期的誤差怎麼變"],
         ["f1_figures.py、r0_numbers.py", "產生全部圖表；把報告用到的數字收進 results/numbers.json"],
+        ["r2_detail.py、f2_detail.py", "逐步說明用的數字與圖：各步驟的筆數，以及同一筆樣本在每個模型裡的計算過程（重新訓練，並核對和正式預測相同）"],
+        ["w1_detail.py、omml.py", "報告裡各節的算式與計算例子；把算式轉成 Word 的方程式"],
         ["w1_report.py、w2_slides.py、w3_package.py", "由 numbers.json 與圖產生這份報告、簡報 pptx 與原始程式碼壓縮檔"],
         ["deck/", "簡報本體（網頁簡報：p5.brush 手繪裝飾、SVG 照數值畫的圖表；build_data.py 把 numbers.json 等轉成 data.js）"],
         ["run_all.sh", "依序執行上面的步驟（s1 下載、check_gates.py 要另外跑）"],
     ], "程式檔案說明", widths=[4.6, 11.6], size=9)
+    X.appendices(r)
 
 
 def special_src():
@@ -3474,20 +3549,47 @@ def model_texts():
                        conclusion_short=t_conclusion_short())
 
 
-def build():
+def build(heads=(), pages=()):
+    """heads、pages：目錄的標題與頁碼（要先做一次才知道，見 main）。"""
+    X.use(sys.modules[__name__])
     r = Report()
-    for f in (cover, abstract, sec_topic, sec_data, sec_clean, sec_eda, sec_models, sec_fitcheck, sec_results, sec_forecast,
+    cover(r)
+    X.abstract(r)
+    if heads:
+        r.toc(heads, pages)
+    for f in (X.glossary, sec_topic, sec_data, sec_clean, sec_eda, sec_models, sec_fitcheck, X.example_all, sec_results, sec_forecast,
               sec_limits, sec_conclusion):
         f(r)
     TABNUM.update({k: i + 1 for i, k in enumerate(r.tab_order)})     # 表號：第一次 build 之後文字裡的「表 n」就解析得到
     return r
 
 
+def head_pages(path, heads):
+    """把 docx 轉成 PDF，找出每個標題在第幾頁。沒有 LibreOffice 時回傳空的（目錄先不填頁碼，在 Word 裡更新）。"""
+    if not (shutil.which("soffice") and shutil.which("pdftotext")):
+        return []
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["soffice", f"-env:UserInstallation=file://{tmp}/lo", "--headless", "--convert-to", "pdf", "--outdir", tmp, str(path)],
+                       check=True, capture_output=True, timeout=300)
+        txt = subprocess.run(["pdftotext", "-layout", str(Path(tmp) / (path.stem + ".pdf")), "-"], check=True, capture_output=True, text=True).stdout
+    flat = [["".join(x.split()) for x in p.splitlines()] for p in txt.split("\f")]
+    out, at = [], 0
+    for _, text in heads:
+        key = "".join(text.split())
+        # 標題自己佔一行；目錄那幾頁的同一行後面還有點線和頁碼，不會相等。太長折行的標題比對開頭
+        at = next((i for i in range(at, len(flat)) if any(x == key or (len(x) >= 12 and key.startswith(x)) for x in flat[i])), None)
+        if at is None:
+            raise SystemExit(f"目錄：在 PDF 裡找不到標題「{text}」")
+        out.append(at + 1)
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     FIGNUM.update({n: i + 1 for i, n in enumerate(build().order)})   # 第一次：只為了記下圖的順序
     model_texts()                                                     # 文字裡的「圖 n」要用到圖號
-    r = build()
+    heads = build().heads
+    r = build(heads)
     bad = leftovers(r.doc)
     if bad:
         raise SystemExit("報告裡還有沒填好的地方：\n" + "\n".join(bad))
@@ -3499,7 +3601,11 @@ def main():
         raise SystemExit("報告裡的寫法前後不一：\n" + "\n".join(bad))
     path = OUT / "連假返鄉幾點出門最不塞_期末報告.docx"
     r.doc.save(path)
-    print("寫入", path, f"（{r.nfig} 張圖、{r.ntab} 個表）")
+    pages = head_pages(path, heads)                                   # 先量每個標題在第幾頁，再填回目錄
+    if pages:
+        r = build(heads, pages)
+        r.doc.save(path)
+    print("寫入", path, f"（{r.nfig} 張圖、{r.ntab} 個表、{sum(len(p.text) for p in r.doc.paragraphs):,} 字內文）")
 
 
 # 交件前的自動檢查：說明或成績還沒產生（待補）、圖號沒解析（圖 ?）、數字格式化失敗（nan、None）。

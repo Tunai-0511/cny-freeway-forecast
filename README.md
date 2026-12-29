@@ -9,9 +9,9 @@
 
 **影片：** 93 秒，最後一段說明期末報告五種模型的加權方式。GitHub 的播放器預設是靜音，要聽配樂請點一下喇叭。
 
-https://github.com/user-attachments/assets/19ad1bc8-3585-4570-a7cf-1eff0a4b4724
+https://github.com/user-attachments/assets/26f22899-e753-4d3f-aa4b-b383ee3d8f4a
 
-這裡放的是壓縮過的版本，畫質最好的原檔（94 MB）[在這裡下載](https://github.com/Tunai-0511/cny-freeway-forecast/releases/download/demo-video/freeway-demo.mp4)，說明在 [Releases](https://github.com/Tunai-0511/cny-freeway-forecast/releases/tag/demo-video)。
+這裡放的是壓縮過的版本，畫質最好的原檔（88 MB）[在這裡下載](https://github.com/Tunai-0511/cny-freeway-forecast/releases/download/demo-video/freeway-demo.mp4)，說明在 [Releases](https://github.com/Tunai-0511/cny-freeway-forecast/releases/tag/demo-video)。
 配樂："Inspired" Kevin MacLeod (incompetech.com)，以 [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) 授權，配合影片長度剪接過。
 
 ## 資料夾
@@ -81,7 +81,8 @@ bash pipeline/run_all.sh                    # 其餘全部：目標值、模型�
 | `f1_figures.py` | 全部的圖 |
 | `r0_numbers.py` | 報告與簡報用到的數字大多收進 `results/numbers.json`；少數由 `w1_report.py`、`deck/build_data.py` 直接讀 `data/`、`results/` 的檔（例如 5.3 節 KNN 的例子、2027 逐時預測） |
 | `r2_detail.py` | 逐步說明用的細節數字 → `results/detail.json`：每一步剩幾筆、路線之間的相關、一個例子從原始紀錄算到預測；和正式預測對不上就停下。5 分鐘簡報第 6 頁用它的路線相關 |
-| `w1_report.py`、`w2_slides.py`、`w3_package.py` | 產生 Word 報告、簡報 pptx（把 `deck/` 每頁的 PNG 包起來，講稿放備註）、這個壓縮檔 |
+| `f2_detail.py`、`w1_detail.py`、`omml.py` | 報告「逐步說明」用的圖（`figures/det_*.png`）、那幾節的內文、Word 的數學式 |
+| `w1_report.py`、`w2_slides.py`、`w3_package.py` | 產生 Word 報告（目錄頁碼用 LibreOffice 和 pdftotext 算）、簡報 pptx（把 `deck/` 每頁的 PNG 包起來，講稿放備註）、這個壓縮檔 |
 | `deck/` | 簡報本體：網頁簡報，手繪裝飾用 p5.brush，圖表用 SVG 照數值畫；用法見 `deck/README.md` |
 | `check_gates.py` | 檢查門架改編（每條路線每天的車數突然變 0 或掉一半的日期）；不在 `run_all.sh` 裡，ETL 之後另外跑 |
 | `experiments/hybrid_design/` | 混合系統的設計實驗：比較四類混合方法（只用驗證期），`make_summary.py` 把存好的結果整理成報告 5.9 節用的 summary.json（讀 m7 的結果，`run_all.sh` 排在 m7 之後）；`run_all.sh` 不重跑四類方法，要重跑先照該資料夾的 README 改路徑 |

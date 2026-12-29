@@ -40,8 +40,10 @@ $PY pipeline/e2_fitcheck.py          # 有沒有欠擬合／過擬合（只用�
 $PY pipeline/r1_forecast.py          # 2027 春節的出發時刻建議
 $PY pipeline/f1_figures.py all       # 全部的圖
 $PY pipeline/r0_numbers.py           # 報告用的數字 → results/numbers.json
-$PY pipeline/r2_detail.py links      # 逐步說明用的數字（重新訓練例子那一折，並核對和正式預測相同）→ results/detail.json
-$PY pipeline/w1_report.py            # Word 報告
+$PY experiments/hybrid_design/rolling_weights.py   # 事後檢查：換一批連假決定混合系統的權重（報告 6.1.3 節）→ results/eval/rolling_weights.json
+$PY pipeline/r2_detail.py links      # 報告逐步說明用的數字（重新訓練例子那一折，並核對和正式預測相同）→ results/detail.json
+$PY pipeline/f2_detail.py            # 逐步說明用的圖（det_*.png）
+$PY pipeline/w1_report.py            # Word 報告（要用 LibreOffice 算目錄頁碼）
 $PY deck/build_data.py              # 簡報用的資料 → deck/src/data.js
 (cd deck && node tools/shot.mjs && node tools/notes.mjs)   # 簡報每頁 PNG（含版面檢查）、講稿、播放頁
 $PY pipeline/w2_slides.py            # PNG 一頁一張包成 pptx（講稿放備註）
