@@ -83,7 +83,7 @@
     html += tx('sm', LX + 4, 522, `${fill(A.name)}　${fill(A.id)}`, 0.4, 'color:var(--ink2)');
     const bx = (k) => X((WAY[k][0] + WAY[k][1]) / 2, GS), BW = 372, BH = 200;
     [[bh, ttAt(r, bh)], [r.worst_hour, r.worst_tt]].forEach(([h, v], k) => {
-      html += Rd.led(bx(k) - BW / 2, BY + 44, BW, BH, [{ t: `${h}時出發`, d: 26 }, { t: `約${R(v)}分`, d: 26 }], { pitch: 3, at: 0.6 + k * 0.2, gap: 5 });
+      html += Rd.led(bx(k) - BW / 2, BY + 44, BW, BH, [{ t: `${h}點出發`, d: 33 }, { t: `約${R(v)}分`, d: 33 }], { pitch: 2.4, at: 0.6 + k * 0.2, gap: 5 });
     });
     const SX = 1560, SY = 548, SW = 268;
     html += tx('sm wht', SX + 106, SY + 20, `${r.day_label}返鄉`, 0.5, 'font-weight:700');
@@ -149,7 +149,7 @@
     const nN = T.corridors.filter((x) => x.code.endsWith('_TPE')).length, nS = T.corridors.length - nN;
     html += tx('key', LX, 778, `預測目標：${FY} 年春節各整點出發的行車時間`, 1.1);
     html += tx('p', LX, 852, `返鄉、回程各 ${nS} 條路線；資料截至 ${ymd(N.design.last_day)}，提前約 ${gapM} 個月預測`, 1.2);
-    html += Rd.led(1400, 752, 400, 168, [{ t: '？時出發', d: 21 }, { t: '約？？？分', d: 21 }], { pitch: 3, at: 1.2, gap: 4 });
+    html += Rd.led(1400, 752, 400, 168, [{ t: '？點出發', d: 26 }, { t: '約？？？分', d: 26 }], { pitch: 2.4, at: 1.2, gap: 4 });
     const ratio = p.tt[HB] / p.tt[HA];
     D.page({
       id: 'problem', title: '出發時刻對行車時間的影響', dur: 2.0,
@@ -218,7 +218,7 @@
     X.tt.forEach((v, h) => { bars += G.rect(xi(h) - bw * 0.39, py(v), bw * 0.78, YB - py(v), { fill: h === eh ? C.jam : '#b4c0bb', rx: 3 }); });
     bars += G.line(X0, YB, X0 + W, YB, { w: 3 });
     svg += ya.svg + G.line(950, YL + 4, 950, 924, { stroke: K.C.band, w: 2 });
-    html += ya.html + G.xTicks({ ticks: [0, 6, 12, 18, 23], px: xi, y: YB + 6, fmt: (v) => `${v} 時`, at: 0.9 });
+    html += ya.html + G.xTicks({ ticks: [0, 6, 12, 18, 23], px: xi, y: YB + 6, fmt: (v) => `${v} 點`, at: 0.9 });
     html += tx('lab', 990, YL, '同一天共 24 筆', 0.9) + tx('sm', RX, YL + 4, '每根長條為一個整點（分鐘）', 0.9, RT + dim);
     html += tx('sm c', xi(eh), py(X.tt[eh]) - 34, `${R(X.tt[eh])}`, 1.2, 'font-weight:800;color:var(--red)');
     html += tx('p', RX, 878, `24 筆 × ${fmt(Q.days)} 天 × ${Q.routes} 條路線 ＝ ${fmt(Q.cells)} 筆`, 1.5, RT + 'font-weight:800;font-size:34px');
@@ -245,7 +245,7 @@
     const PA = 1110;
     html += tx('key', LX, 250, '對數轉換', 0.3, 'font-weight:800') + fx(LX + 220, 236, `y = ln ${fr('T', T0)}`, 0.4);
     html += note(LX + 520, 246, `T：行車時間`, 0.4) + note(LX + 520, 282, `${T0}：自由流，不塞車時的行車時間`, 0.4);
-    html += tx('p', LX, 366, `<b style="font-weight:800">範例</b>　${EN.replace(/^國 \d /, '')}，${e1.date.slice(0, 4)} 年初四 ${EX.hour} 時：${e1.tt.toFixed(1)} 分 ÷ 不塞車時 ${EX.ff.toFixed(1)} 分 ＝ <b style="font-weight:800;color:var(--red)">${e1.ratio.toFixed(2)} 倍</b>`, 0.45, 'font-size:26px');
+    html += tx('p', LX, 366, `<b style="font-weight:800">範例</b>　${EN.replace(/^國 \d /, '')}，${e1.date.slice(0, 4)} 年初四 ${EX.hour} 點：${e1.tt.toFixed(1)} 分 ÷ 不塞車時 ${EX.ff.toFixed(1)} 分 ＝ <b style="font-weight:800;color:var(--red)">${e1.ratio.toFixed(2)} 倍</b>`, 0.45, 'font-size:26px');
     const HY = 778, HH = 336, WD = 400;
     [[Q.ratio, LX + 50, '轉換前', [1, 1.5, 2, 2.5, 3, 3.5], (v) => `${v}`, `不塞車時的幾倍（T ÷ ${T0}）`, '#9aa7ad', e1.ratio, `範例 ${e1.ratio.toFixed(2)} 倍`], [Q.log, LX + 550, '轉換後', [0, 0.4, 0.8, 1.2], (v) => `${v}`, `取對數後：ln（T ÷ ${T0}）`, C.hero, e1.y, `範例 ${e1.y.toFixed(2)}`]].forEach(([q, x0, nm, ticks, f, ax, col, ev, et], k) => {
       const hi = q.lo + q.w * q.pct.length, px = G.lin(q.lo, hi, x0, x0 + WD), py = G.lin(0, 24, HY, HY - HH), at = 0.5 + k * 0.3;
@@ -304,7 +304,7 @@
     const mark = G.dot(px(p0.ratio), py(p1.ratio), 13, { fill: C.jam, stroke: '#ffffff', w: 4 });
     html += tx('sm', px(p0.ratio) + 22, py(p1.ratio) - 18, '範例', 1.0, 'font-weight:800;background:#fae3df;padding:0 4px');
     // 左：先看一個例子，再看全部的比例，最後才是相關係數
-    html += tx('lab', LX, 244, `範例：${EN}，春節初四 ${EX.hour} 時`, 0.4);
+    html += tx('lab', LX, 244, `範例：${EN}，春節初四 ${EX.hour} 點`, 0.4);
     [['不塞車時', EX.ff, '#c3cbc8', ''], [`去年 ${p0.date.slice(0, 4)}`, p0.tt, '#e8a29b', `${p0.ratio.toFixed(2)} 倍`], [`今年 ${p1.date.slice(0, 4)}`, p1.tt, C.jam, `${p1.ratio.toFixed(2)} 倍`]].forEach(([nm, v, col, x], i) => {
       const y = 298 + i * 46, x0 = LX + 160, w = v * 2.15, at = 0.5 + i * 0.12;
       svg += G.rect(x0, y, w, 34, { fill: col, rx: 3 });
@@ -338,7 +338,7 @@
     if (!(sm[0] > 0.7 && sm[0] > n5[1] && sm[0] > op[1])) console.error('路線相關頁：同方向的國 1、國 3 不是最高的一組，說法要改');
     if (!(wk(A0) === 4 && wk(S5) === 5)) console.error('路線相關頁：國 1、國 5 南下最壅塞的星期和寫的不同');
     if (!(FO.S.first.pct > 5 * FO.N.first.pct && FO.N.last.pct > 5 * FO.S.last.pct)) console.error('路線相關頁：連假頭尾的方向差異和寫的不同');
-    let svg = '', cells = '', html = sub(`比較 ${CD.length} 條路線每一天的壅塞程度：各取 6～21 時的平均，兩條一組計算等級相關係數`);
+    let svg = '', cells = '', html = sub(`比較 ${CD.length} 條路線每一天的壅塞程度：各取 6～21 點的平均，兩條一組計算等級相關係數`);
     // 左：相關係數矩陣。南下、北上之間留一道縫，四塊一眼分得出來
     const X0 = 352, Y0 = 356, W = 78, H = 61, GAP = 10, cx = (i) => X0 + i * W + (i > 3 ? GAP : 0), cy = (i) => Y0 + i * H + (i > 3 ? GAP : 0);
     const mix = (t) => { const p = [238, 243, 248], q = [28, 86, 145], k = Math.max(0, Math.min(1, t)); return `rgb(${p.map((c, i) => R(c + (q[i] - c) * k)).join(',')})`; };
@@ -408,7 +408,7 @@
     const X0 = 190, X1 = 900, Y0 = 760, YT = 400, px = G.lin(0, 23, X0, X1), py = G.lin(1, 2.2, Y0, YT);
     const ya = G.yAxis({ x0: X0, x1: X1, ticks: [1, 1.4, 1.8, 2.2], py, fmt: (v) => v.toFixed(1), at: 0.5 });
     svg += ya.svg + G.line(X0, Y0, X1, Y0, { w: 3 });
-    html += tx('lab', LX, 344, '各群中心的 24 小時曲線', 0.5) + note(LX + 380, 348, '縱軸：不塞車時的幾倍', 0.5) + ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 18, fmt: (v) => `${v} 時`, at: 0.5 });
+    html += tx('lab', LX, 344, '各群中心的 24 小時曲線', 0.5) + note(LX + 380, 348, '縱軸：不塞車時的幾倍', 0.5) + ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 18, fmt: (v) => `${v} 點`, at: 0.5 });
     let lines = '';
     NAMED.slice().reverse().forEach((m) => { lines += G.path(m.x.curve.map((v, h) => [px(h), py(v)]), { stroke: m.col, w: 6 }); });
     // 右：上午 × 下午，每點一天
@@ -461,7 +461,7 @@
     const XF = 330, XN = 700, XS = 1352, XV = 1478, XT = 1592, YH = 316, Y0 = 376, RH = 106, sq = '<sup style="font-size:.62em;line-height:0">2</sup>';
     html += tx('sm', LX, YH, '模型', 0.5, dim) + tx('sm', XF, YH, '預測公式', 0.5, dim) + tx('sm', XN, YH, '符號說明', 0.5, dim) + tx('sm', XS, YH, '設定', 0.5, RT + dim)
       + tx('sm', XV, YH, '驗證誤差', 0.5, RT + dim) + tx('sm', XT, YH, '測試誤差', 0.5, RT + dim)
-      + tx('sm', RX, YH - 36, `範例：初二 10 時`, 0.5, RT + 'font-weight:800').replace('初二 10', `${V8.day_label} ${V8.hour}`) + tx('sm', RX, YH, rn(corr(V8.code).name), 0.5, RT + dim);
+      + tx('sm', RX, YH - 36, `範例：初二 10 點`, 0.5, RT + 'font-weight:800').replace('初二 10', `${V8.day_label} ${V8.hour}`) + tx('sm', RX, YH, rn(corr(V8.code).name), 0.5, RT + dim);
     svg += G.line(LX, Y0 - 14, RX, Y0 - 14, { w: 3 });
     [['查表法', '歷史中位數', [`ŷ = median { y${sb('i')} }`], [`y${sb('i')}：往年同路線、同假期位置、同一小時的 y`, '假期位置：例如初四、連假前一天'], '無', 'B1_lookup'],
       ['複迴歸', '線性模型', [`ŷ = β${sb('0')} + Σ${sb('j')} β${sb('j')} z${sb('j')}`, `min Σ (y − ŷ)${sq} + α Σ${sb('j')} β${sb('j')}${sq}`], [`z${sb('j')}：標準化後的特徵；β${sb('j')}：迴歸係數`, 'α：限制係數大小，降低過度擬合'], `α ＝ ${rb.alpha}`, 'M1b_ridge'],
@@ -489,7 +489,7 @@
 
   // ============================================================ 9～13 每個模型各一頁：公式、做法、同一個範例怎麼算出來
   // 範例和加權平均頁同一格（DD.vote）；每一步由 build_data.py 的 model_steps() 照公式重算，和系統存的預測不一致就停
-  const ST = DD.steps, SA = ST.hour, CNM = rn(corr(ST.code).name), EXN = `${FY} 年春節${ST.day_label} ${SA} 時，${CNM}`, m1 = (v) => v.toFixed(1);
+  const ST = DD.steps, SA = ST.hour, CNM = rn(corr(ST.code).name), EXN = `${FY} 年春節${ST.day_label} ${SA} 點，${CNM}`, m1 = (v) => v.toFixed(1);
   if (ST.date !== DD.vote.date || ST.hour !== DD.vote.hour || ST.code !== DD.vote.code) console.error('模型頁：範例和加權平均頁不是同一格');
   const posOf = (k) => { const v = +k.replace('cny', ''); return v < 0 ? (v === -1 ? '除夕' : '小年夜') : '初' + '一二三四五六七八'[v]; };
   const YB3 = 806;   // 下面三行：範例、解讀、誤差（模型的限制不放在畫面上，寫在書面報告）
@@ -501,7 +501,7 @@
     const ya = G.yAxis({ x0: X0, x1: X1, ticks, py, at });
     const s = ya.svg + G.line(X0, Y0, X1, Y0, { w: 3 }) + G.line(px(SA), Y0, px(SA), Y1 - 6, { w: 2.5, dash: '7 7', stroke: C.jam });
     const c = lines.map((l) => G.path(l.v.map((v, h) => [px(h), py(v)]), { stroke: l.col, w: l.w, op: l.op })).join('');
-    return { s, c, px, py, h: ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 10, fmt: (v) => `${v} 時`, at }) + tx('sm c', px(SA), Y1 - 40, `${SA} 時`, at, 'font-weight:800;color:var(--red)') };
+    return { s, c, px, py, h: ya.html + G.xTicks({ ticks: [0, 4, 8, 12, 16, 20], px, y: Y0 + 10, fmt: (v) => `${v} 點`, at }) + tx('sm c', px(SA), Y1 - 40, `${SA} 點`, at, 'font-weight:800;color:var(--red)') };
   };
   const pale = (hex, t) => { const n = parseInt(hex.slice(1), 16); return `rgb(${[n >> 16, (n >> 8) & 255, n & 255].map((c) => R(255 + (c - 255) * t)).join(',')})`; };
 
@@ -518,7 +518,7 @@
     const lg = G.legend([{ kind: 'line', color: '#b4bcc1', label: `各年${ST.day_label}` }, { kind: 'line', color: INK, label: '中位數' }], 640, 338, 0.6, 24);
     // 右：五筆由小到大，中間那筆
     const PX = 1070, BX = 1310, w = G.lin(0, 200, 0, 400), Y1 = 398, H = 70;
-    html += tx('lab', PX, 332, `${SA} 時的 ${L.length} 筆紀錄，由小到大排列`, 0.7);
+    html += tx('lab', PX, 332, `${SA} 點的 ${L.length} 筆紀錄，由小到大排列`, 0.7);
     L.forEach((y, i) => {
       const b = y === mid, yy = Y1 + i * H, at = 0.8 + i * 0.12, d = y.date.split('-').map(Number);
       svg += G.rect(BX, yy, w(y.x), 44, { fill: b ? C.jam : '#c3cacb', rx: 4 });
@@ -589,7 +589,7 @@
     html += tx('lab', LX, 332, `${L.length} 個相似日的 24 小時行車時間`, 0.5) + K1.h;
     const lg = G.legend([{ kind: 'line', color: blue, label: '相似日' }, { kind: 'line', color: INK, label: '加權平均' }], 610, 338, 0.6, 24);
     const X = [1000, 1200, 1450, 1480, RX], Y1 = 386, H = 44, bw = G.lin(0, mx, 0, 130);
-    [['日期', 0], ['假期位置', 1], ['距離', 2], ['權重', 3], [`${SA} 時`, 4]].forEach(([s, i]) => { html += tx('sm', X[i], 340, s, 0.6, dim + (i === 2 || i === 4 ? RT : '')); });
+    [['日期', 0], ['假期位置', 1], ['距離', 2], ['權重', 3], [`${SA} 點`, 4]].forEach(([s, i]) => { html += tx('sm', X[i], 340, s, 0.6, dim + (i === 2 || i === 4 ? RT : '')); });
     svg += G.line(1000, Y1 - 8, RX, Y1 - 8, { w: 3 });
     L.forEach((d, i) => {
       const y = Y1 + i * H, at = 0.7 + i * 0.08, b = i === 0 ? 'font-weight:800;' : '';
@@ -623,7 +623,7 @@
     html += tx('lab', LX, 332, '各群的平均曲線與加權結果', 0.5) + K1.h;
     const lg = G.legend([{ kind: 'line', color: INK, label: '加權結果' }], 700, 338, 0.6, 24);
     const PX = 1000, BX = 1290, bw = G.lin(0, L[0].p, 0, 250), Y1 = 392, H = 50;
-    html += tx('sm', PX, 340, '型態', 0.6, dim) + tx('sm', BX, 340, `機率 p${sb('k')}`, 0.6, dim) + tx('sm', RX, 340, `${SA} 時的平均`, 0.6, RT + dim);
+    html += tx('sm', PX, 340, '型態', 0.6, dim) + tx('sm', BX, 340, `機率 p${sb('k')}`, 0.6, dim) + tx('sm', RX, 340, `${SA} 點的平均`, 0.6, RT + dim);
     svg += G.line(PX, Y1 - 12, RX, Y1 - 12, { w: 3 });
     [...L, null].forEach((g, i) => {
       const y = Y1 + i * H, at = 0.7 + i * 0.1, p = g ? g.p : rest.reduce((q, x) => q + x.p, 0);
@@ -784,7 +784,7 @@
     html += tx('p', LX, YB, `<b style="font-weight:800">權重</b>　${pc0(S)} 固定給各時段誤差最低的 ${BEST.name}，其餘 ${pc0(1 - S)} 依上式最小化驗證誤差的結果分配，降低過度擬合的風險`, 1.2);
     const line = used.map((m) => `${m.tt.toFixed(1)} × ${m.w1.toFixed(1)}%`).join(' ＋ '), tot = used.reduce((q, m) => q + m.tt * m.w1 / 100, 0);
     if (tot.toFixed(1) !== Vt.hyb.toFixed(1)) console.error(`加權頁：照畫面上的數字算是 ${tot.toFixed(1)}，系統是 ${Vt.hyb.toFixed(1)}`);
-    html += tx('p', LX, YB + 56, `<b style="font-weight:800">範例</b>　${FY} 年春節${Vt.day_label} ${Vt.hour} 時，${rn(corr(Vt.code).name)}：`, 1.4) + tx('key', LX + 96, YB + 118, `${line} ＝ ${E(Vt.hyb.toFixed(1))} 分鐘`, 1.5);
+    html += tx('p', LX, YB + 56, `<b style="font-weight:800">範例</b>　${FY} 年春節${Vt.day_label} ${Vt.hour} 點，${rn(corr(Vt.code).name)}：`, 1.4) + tx('key', LX + 96, YB + 118, `${line} ＝ ${E(Vt.hyb.toFixed(1))} 分鐘`, 1.5);
     D.page({
       id: 'fc-mix', title: '五種模型的加權平均', dur: 2.2, html: G.svg(svg, 0.4) + html,
       foot: `驗證資料共 ${fmt(MX.regimes.reduce((q, r) => q + r.n, 0))} 筆，誤差為平均絕對誤差；${pc0(S)} 由留一連假交叉驗證選出；查表法和複迴歸各有多個版本，誤差列最低者，權重為合計`,
