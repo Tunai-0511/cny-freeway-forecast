@@ -26,7 +26,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, pipe: true, hea
 const pg = await browser.newPage();
 await pg.goto(`${process.platform === 'linux' ? 'file://' + root : 'http://localhost:' + server.address().port}/index.html?export${V5 ? '&v=5' : ''}`);
 await pg.waitForFunction('window.__ready === true', { timeout: 120000 });
-const rows = await pg.evaluate(() => D.slides.map((s) => ({ id: s.id, title: s.name || s.title || '', sec: s.sec || 0, notes: s.notes || '' })));
+const rows = await pg.evaluate(() => D.slides.map((s) => ({ id: s.id, title: s.name || s.title || '', sec: s.sec || 0, notes: s.notes || '', ...(s.links ? { links: s.links } : {}) })));
 await browser.close();
 server.close();
 

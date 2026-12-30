@@ -15,6 +15,7 @@ from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.oxml import parse_xml
 from pptx.util import Emu, Pt
@@ -37,7 +38,7 @@ def author_missing():
 
 def name_box(slide):
     """封面的姓名、學號：黃底文字框，蓋在 PNG 上的「（請填寫）」那一行（位置同 s01_intro.js 的 124, 820）。"""
-    tb = slide.shapes.add_textbox(px(112), px(552 if V5 else 806), px(530 if V5 else 820), px(50 if V5 else 62))   # 5 分鐘版封面見 s5.js（124, 560）
+    tb = slide.shapes.add_textbox(px(112), px(514 if V5 else 806), px(530 if V5 else 820), px(50 if V5 else 62))   # 5 分鐘版封面見 s5.js（124, 522）
     tb.fill.solid()
     tb.fill.fore_color.rgb = RGBColor(0xF4, 0xC9, 0x5A)
     tf = tb.text_frame
@@ -57,6 +58,18 @@ def push(slide):
         f'<mc:AlternateContent xmlns:mc="{MC}" xmlns:p="{P}">'
         f'<mc:Choice xmlns:p14="{P14}" Requires="p14"><p:transition spd="slow" p14:dur="700"><p:push dir="l"/></p:transition></mc:Choice>'
         '<mc:Fallback><p:transition spd="med"><p:push dir="l"/></p:transition></mc:Fallback></mc:AlternateContent>'))
+
+
+def link(slide, url, name, box):
+    """可以點開的區塊：全透明的實心矩形。沒有填色的圖形，放映時只有邊框點得到，所以用透明度 100% 的填色。"""
+    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, *(px(v) for v in box))
+    s.name = f"連結：{name}"
+    s.fill.solid()
+    s.fill.fore_color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+    s.fill._xPr.solidFill[0].append(parse_xml('<a:alpha xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" val="0"/>'))
+    s.line.fill.background()
+    s.shadow.inherit = False
+    s.click_action.hyperlink.address = url
 
 
 def main():
@@ -80,6 +93,8 @@ def main():
         s.notes_slide.notes_text_frame.text = r["notes"]
         if r["id"] == "cover" and author_missing():
             name_box(s)
+        for x in r.get("links", []):       # 位置和網址寫在該頁的 links（s5.js）
+            link(s, x["url"], x["name"], x["box"])
         if V5 and r["id"] != "cover":
             push(s)
     OUT.parent.mkdir(exist_ok=True)

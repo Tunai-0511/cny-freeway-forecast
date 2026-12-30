@@ -21,6 +21,7 @@ html, body { margin: 0; height: 100%; background: #2a2622; overflow: hidden; }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--paper); overflow: hidden; }
 #cv, #cv canvas { position: absolute; left: 0; top: 0; width: 1920px !important; height: 1080px !important; }
 #txt { position: absolute; inset: 0; pointer-events: none; font-family: Hand, Huninn, "PingFang TC", sans-serif; color: var(--ink); }
+#txt .hot { position: absolute; display: block; pointer-events: auto; }
 
 /* 文字元件：一律絕對定位，座標＝1920×1080 畫布座標 */
 #txt .t { position: absolute; white-space: nowrap; line-height: 1.15; }

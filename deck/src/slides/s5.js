@@ -80,8 +80,7 @@
     html += tx('h1', LX, 212, '幾點出門最不塞？', 0.1, 'font-size:142px');
     html += tx('p', LX + 4, 390, `以連假返鄉為例，用 ETC 門架資料預測 ${FY} 年春節各時段的行車時間`, 0.3, 'font-size:34px');
     html += tx('sm', LX + 4, 484, '資料科學期末報告', 0.4, 'color:var(--ink2)');
-    html += tx('sm', LX + 4, 522, `2026 年 12 月`, 0.4, 'color:var(--ink2)');
-    html += tx('sm', LX + 4, 560, `${fill(A.name)}　${fill(A.id)}`, 0.4, 'color:var(--ink2)');
+    html += tx('sm', LX + 4, 522, `${fill(A.name)}　${fill(A.id)}`, 0.4, 'color:var(--ink2)');
     const bx = (k) => X((WAY[k][0] + WAY[k][1]) / 2, GS), BW = 372, BH = 200;
     [[bh, ttAt(r, bh)], [r.worst_hour, r.worst_tt]].forEach(([h, v], k) => {
       html += Rd.led(bx(k) - BW / 2, BY + 44, BW, BH, [{ t: `${h}時出發`, d: 26 }, { t: `約${R(v)}分`, d: 26 }], { pitch: 3, at: 0.6 + k * 0.2, gap: 5 });
@@ -849,18 +848,21 @@
       return G.rect(x, y, side, side, { fill: '#ffffff', rx: 6 }) + `<path d="${d}" fill="#14171a" shape-rendering="crispEdges"/>`;
     };
     const side = (window.QR.repo.rows.length + 2 * QUIET) * M;
-    let signs = '', html = sub('掃描 QR code，開啟專案的原始碼與影片示範');
+    const SITE = 'https://freeway.tun9i.com', links = [], bare = (u) => `<span style="text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px">${u.replace('https://', '')}</span>`;
+    let signs = '', html = sub('掃描 QR code 或點選指示牌，開啟專案的原始碼與影片示範');
     [[window.QR.repo, 'GitHub 原始碼'], [window.QR.film, '影片示範（45 秒）']].forEach(([q, name], k) => {
       const cx = 960 + (k ? 370 : -370), at = 0.6 + k * 0.2;
       signs += Rd.plate(cx - SW / 2, SY, SW, SH) + code(q, cx - side / 2, SY + HEAD);
       html += tx('key wht c', cx, SY + 18, name, at, 'font-size:40px;font-weight:800');
-      html += tx('sm wht c', cx, SY + HEAD + side + 16, q.url.replace('https://', ''), at, 'font-size:25px');
+      html += tx('sm wht c', cx, SY + HEAD + side + 16, bare(q.url), at, 'font-size:25px');
+      links.push({ url: q.url, name, box: [cx - SW / 2, SY, SW, SH] });
     });
     // 影片介紹的網站和前面的模型是兩種算法，要講清楚。年底：網站日曆到 2027-12-31；26 個：平常日的取樣數（都在 web-next/trip.js）
-    html += tx('lab', 1010, 80, '影片中的網站：freeway.tun9i.com', 0.4) + tx('sm', 1010, 134, '可查詢 2027 年底前任何一天的行車時間', 0.4, dim) + tx('sm', 1010, 174, '不用前面的模型，取過去同類日子（如最近 26 個週日）的中位數', 0.4, dim);
+    html += tx('lab', 1010, 80, `影片中的網站：${bare(SITE)}`, 0.4) + tx('sm', 1010, 134, '可查詢 2027 年底前任何一天的行車時間', 0.4, dim) + tx('sm', 1010, 174, '不用前面的模型，取過去同類日子（如最近 26 個週日）的中位數', 0.4, dim);
+    links.push({ url: SITE, name: '影片中的網站', box: [1010, 72, 520, 56] });
     const BG = window.ART.cover_bg, bgH = (1920 * BG.h) / BG.w, gate = Rd.img('gantry', 130, 262, 1660, Rd.Y - 262, 'bare');
     D.page({
-      id: 'end', title: '謝謝大家', dur: 2.0, html: G.svg(Rd.img('cover_bg', 0, Rd.Y - 3 - bgH, 1920), 0) + G.svg(gate, 0.3) + G.svg(signs, 0.5) + html,
+      id: 'end', title: '謝謝大家', dur: 2.0, links, html: G.svg(Rd.img('cover_bg', 0, Rd.Y - 3 - bgH, 1920), 0) + G.svg(gate, 0.3) + G.svg(signs, 0.5) + html,
       foot: 'GitHub 專案包含資料處理與訓練的程式、書面報告和簡報；影片中的手機對話為示意，路線與時間由網站程式實際計算',
       short: '專案的原始碼和 45 秒的影片示範，都可以掃描畫面上的 QR code 開啟。影片裡的網站可以查 2027 年底前的任何一天，取的是過去同類日子的中位數。',
     });

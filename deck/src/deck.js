@@ -46,6 +46,8 @@
   D.firstPage = (sec) => D.slides.findIndex((s) => s.sec === sec) + 1;
   /** 一個文字元件：cls 見 deck.css；at＝第幾秒出現 */
   D.tx = (cls, x, y, s, at = 0, style = '') => `<div class="t ${cls}" data-at="${at}" style="left:${x}px;top:${y}px;${style}">${s}</div>`;
+  /** 可以點開的區塊（頁面的 links：[{ url, name, box: [x, y, w, h] }]）：透明的 <a>，轉 PDF 會變成連結；pptx 由 w2_slides.py 照同一份座標加 */
+  D.linkHtml = (L = []) => L.map(({ url, name, box: [x, y, w, h] }) => `<a class="hot" href="${url}" target="_blank" rel="noopener" aria-label="${name}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></a>`).join('');
   /** 標準頁：標題、右上角指示牌（段落，由 D.flow 決定；sign:false 不畫）、底部路面與資料來源 */
   D.page = function (o) {
     let html = '';
@@ -79,7 +81,7 @@
     const s = D.slides[D.i];
     const sign = s.sec && s.sign !== false ? D.tx('lab', 1688, 78, D.SECS[s.sec], 0.35, 'color:var(--paper);transform:translateX(-50%)') : '';
     const nav = D.short && s.sec ? Rd.navHtml(s.sec, D.i + 1, D.slides.length) : '';
-    txt.innerHTML = sign + (s.html || '') + nav;   // 底部的路名和小車放最上層，頁面的底圖才不會蓋到車
+    txt.innerHTML = sign + (s.html || '') + nav + D.linkHtml(s.links);   // 底部的路名和小車放最上層，頁面的底圖才不會蓋到車
     if (D.short) Rd.paint(txt);
     D.els = [...txt.querySelectorAll('[data-at]')];
     hud.textContent = `${D.i + 1} / ${D.slides.length}`;
@@ -136,7 +138,7 @@
     fit();
     addEventListener('resize', fit);
     addEventListener('keydown', onKey);
-    stage.addEventListener('click', () => onKey({ key: 'ArrowRight', preventDefault() {} }));
+    stage.addEventListener('click', (e) => e.target.closest('a') || onKey({ key: 'ArrowRight', preventDefault() {} }));
     const h = parseInt(location.hash.slice(1), 10);
     D.go(Number.isFinite(h) ? h - 1 : 0, D.exportMode);
     window.__ready = true;
