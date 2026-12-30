@@ -21,7 +21,7 @@
     [1, ['problem']],
     [2, ['prep', 'log', 'eda-pct', 'eda-route', 'kmeans']],
     [3, ['formulas', 'm-lookup', 'm-ridge', 'm-knn', 'm-kmeans', 'm-lgbm', 'train', 'fc-mix', 'fc-test']],
-    [4, ['answer-N1_TXG_TPE']],
+    [4, ['answer-N1_TXG_TPE', 'end']],
   ];
   if (D.short) {
     D.flow(SHORT);

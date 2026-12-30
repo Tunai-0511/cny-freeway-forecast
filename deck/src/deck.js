@@ -79,7 +79,7 @@
     const s = D.slides[D.i];
     const sign = s.sec && s.sign !== false ? D.tx('lab', 1688, 78, D.SECS[s.sec], 0.35, 'color:var(--paper);transform:translateX(-50%)') : '';
     const nav = D.short && s.sec ? Rd.navHtml(s.sec, D.i + 1, D.slides.length) : '';
-    txt.innerHTML = sign + nav + (s.html || '');
+    txt.innerHTML = sign + (s.html || '') + nav;   // 底部的路名和小車放最上層，頁面的底圖才不會蓋到車
     if (D.short) Rd.paint(txt);
     D.els = [...txt.querySelectorAll('[data-at]')];
     hud.textContent = `${D.i + 1} / ${D.slides.length}`;

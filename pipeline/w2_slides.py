@@ -5,7 +5,7 @@
   .venv/bin/python -I deck/build_data.py                    # numbers.json 等 → deck/src/data.js
   cd deck && node tools/shot.mjs && node tools/notes.mjs    # 每頁 PNG（含版面檢查）、講稿
 封面的姓名、學號在 deck/author.js；空著的話，pptx 封面會蓋一個可以直接打字的黃框。
-用法：python -I pipeline/w2_slides.py   → report/連假返鄉幾點出門最不塞_簡報.pptx
+用法：python -I pipeline/w2_slides.py   → report/走國道幾點出門最不塞_簡報.pptx
       python -I pipeline/w2_slides.py 5 → 5 分鐘版（deck/out5/，先跑 V=5 的 shot.mjs、notes.mjs）→ …_簡報_5分鐘.pptx
 """
 import json
@@ -25,7 +25,7 @@ from common import ROOT  # noqa: E402
 DECK = ROOT / "deck"
 V5 = sys.argv[1:2] == ["5"]
 SRC = DECK / ("out5" if V5 else "out")
-OUT = ROOT / "report" / f"連假返鄉幾點出門最不塞_簡報{'_5分鐘' if V5 else ''}.pptx"
+OUT = ROOT / "report" / f"走國道幾點出門最不塞_簡報{'_5分鐘' if V5 else ''}.pptx"
 W, H = Emu(12192000), Emu(6858000)   # 16:9（13.333 × 7.5 吋）
 px = lambda v: Emu(round(v / 1920 * W))   # 1920×1080 畫布座標 → EMU
 

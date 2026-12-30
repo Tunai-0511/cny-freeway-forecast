@@ -1,4 +1,4 @@
-/* 5 分鐘版的 11 頁。只在 ?v=5 時定義；id 和完整版相同的頁，D.flow 以後定義的為準，所以完整版不受影響。
+/* 5 分鐘版的各頁。只在 ?v=5 時定義；id 和完整版相同的頁，D.flow 以後定義的為準，所以完整版不受影響。
  * 每頁：一句話標題 → 一張大圖（真實資料）→ 一兩句話。路面就是圖表：資料畫在柏油路上，零件和用色規則在 road.js。
  * 資料線、長條、色帶、色格用 SVG 照數值畫；p5.brush 只畫路身、門架、指示牌、遠山、紅筆和箭頭。數字全從 data.js、trip.js。 */
 (function () {
@@ -76,9 +76,9 @@
     // 門架橫跨兩條路，情報板掛在橫樑下（圖的柱腳踩在 GS 那個距離的地面上）
     const g0 = X(WAY[0][0] - 26, GS), g1 = X(WAY[1][1] + 44, GS), gw = (g1 - g0) * 1.053;
     const gantry = Rd.img('gantry', (g0 + g1) / 2 - gw / 2, BY - 34, gw, Y(GS) - BY + 34, 'bare');
-    html += tx('h1', LX, 46, '連假返鄉，', 0, 'font-size:142px');
+    html += tx('h1', LX, 46, '走國道，', 0, 'font-size:142px');
     html += tx('h1', LX, 212, '幾點出門最不塞？', 0.1, 'font-size:142px');
-    html += tx('p', LX + 4, 390, `以國道 ETC 門架資料，預測 ${FY} 年春節各時段的行車時間`, 0.3, 'font-size:34px');
+    html += tx('p', LX + 4, 390, `以連假返鄉為例，用 ETC 門架資料預測 ${FY} 年春節各時段的行車時間`, 0.3, 'font-size:34px');
     html += tx('sm', LX + 4, 484, '資料科學期末報告', 0.4, 'color:var(--ink2)');
     html += tx('sm', LX + 4, 522, `2026 年 12 月`, 0.4, 'color:var(--ink2)');
     html += tx('sm', LX + 4, 560, `${fill(A.name)}　${fill(A.id)}`, 0.4, 'color:var(--ink2)');
@@ -94,7 +94,7 @@
     const BG = window.ART.cover_bg, scene = Rd.img('cover_bg', 0, H - (BG.horizon * 1920) / BG.w, 1920);   // 地平線對準路的消失點
     D.page({
       id: 'cover', name: '封面', dur: 2.0, html: G.svg(scene, 0) + G.svg(road + gantry + svg, 0.4) + G.svg(sh, 0.5) + html, street: false,
-      short: `大家好，我們的題目是「連假返鄉，幾點出門最不塞」，用國道 ETC 門架資料，預測 ${FY} 年春節各時段的行車時間。`,
+      short: `大家好，我們的題目是「走國道，幾點出門最不塞」。以連假返鄉為例，用國道 ETC 門架資料，預測 ${FY} 年春節各時段的行車時間。`,
     });
   }
 
@@ -828,7 +828,7 @@
     const jamAt = (d) => { const h = N.hourly2027[GO.corridor][d]; for (let i = run[0]; i <= run[1]; i++) if (h.tt[i] / h.ff >= CR) return i; return -1; };
     const ex = N.forecast.reco.filter((x) => x.corridor === GO.corridor && jamAt(x.date) >= 0);
     if (ex.length !== 1) console.error('答案頁：建議時段不適用的日子變了，說法要改', ex.map((x) => x.date).join());
-    const EX = ex[0], exH = jamAt(EX.date), CW = 27.5, CH = 32, Y0 = 378, GX = [276, 1140], TK = [1530, 74, 270, 92];
+    const EX = ex[0], exH = jamAt(EX.date), CW = 27.5, CH = 32, Y0 = 378, GX = [276, 1140];
     let svg = '', cells = '', box = '', html = '';
     [[GO, '返鄉'], [BACK, '回程']].forEach(([r, name], k) => {
       const H = N.hourly2027[r.corridor], days = Object.keys(H).sort(), X0 = GX[k], W = CW * 24, at = 0.3 + k * 0.3;
@@ -852,14 +852,40 @@
     html += sub(`每格為該日該整點出發的預測行車時間；黑框為上方情報板的日期，藍框為該日的建議時段`);
     const lg = Rd.levels(LX, 846, [['ok', `順暢（不塞車時的 ${CR} 倍以內）`], ['slow', `壅塞（${CR}～${JR} 倍）`], ['jam', `嚴重壅塞（${JR} 倍以上）`]], 1.0);
     html += tx('key', LX, 896, `兩趟皆建議 ${E(`${run[0]}～${run[1]}`)} 時出發`, 1.5, 'font-size:42px') + tx('sm', 700, 908, `其他日期不同，例如${EX.day_label}南下 ${exH} 時已壅塞；測試中尖峰平均低估 ${R(-pk)} 分鐘，應預留時間`, 1.6);
-    svg += [60, TK[2] - 60].map((dx) => Rd.post(TK[0] + dx, TK[1] + TK[3] - 3, 238)).join('') + Rd.plate(...TK);
-    html += tx('key wht c', TK[0] + TK[2] / 2, TK[1] + 17, '謝謝大家', 1.6, 'font-weight:800');
     D.page({
       id: 'answer-N1_TXG_TPE', title: `${FY} 年春節預測與出發建議`, dur: 2.4, html: G.svg(svg, 0.3) + G.svg(cells, 0.5) + G.svg(box, 0.9) + lg + html,
       foot: `資料截至 ${ymd(N.design.last_day)}；回程尖峰的預測區間 ${R(BACK.worst_lo)}～${R(BACK.worst_hi)} 分，區間目標涵蓋率 80%、測試結果 ${pc0(IV.coverage)}；其餘 ${T.corridors.length - 2} 條路線見書面報告`,
       short: `返鄉以${GO.day_label}為例，五股到台中，${D.clock(bh)}約 ${R(ttAt(GO, bh))} 分鐘，${D.clock(GO.worst_hour)}約 ${R(GO.worst_tt)} 分鐘。`
         + `回程以${BACK.day_label}為例，${D.clock(bh)}約 ${R(BACK.best_tt)} 分鐘，${D.clock(BACK.worst_hour)}約 ${R(BACK.worst_tt)} 分鐘。`
         + `兩趟都建議 ${run[0]} 到 ${run[1]} 點出發；尖峰平均低估 ${R(-pk)} 分鐘，請預留時間。`,
+    });
+  }
+
+  // ============================================================ 18 結尾：和封面同一座門架，掛兩面指示牌，各一個 QR code
+  {
+    const M = 11, QUIET = 4, SW = 620, SH = 612, SY = 330, HEAD = 84;   // M＝一格幾 px；四周留白 4 格是 QR code 的規定，少了會掃不到
+    /** 白底深色格；整個碼畫成一條路徑，放大或轉 PDF 才不會在格子之間露出細縫 */
+    const code = (q, x, y) => {
+      const n = q.rows.length, side = (n + 2 * QUIET) * M;
+      let d = '';
+      q.rows.forEach((r, j) => { for (const m of r.matchAll(/1+/g)) d += `M${x + (QUIET + m.index) * M} ${y + (QUIET + j) * M}h${m[0].length * M}v${M}h${-m[0].length * M}z`; });
+      return G.rect(x, y, side, side, { fill: '#ffffff', rx: 6 }) + `<path d="${d}" fill="#14171a" shape-rendering="crispEdges"/>`;
+    };
+    const side = (window.QR.repo.rows.length + 2 * QUIET) * M;
+    let signs = '', html = sub('掃描 QR code，開啟專案的原始碼與影片示範');
+    [[window.QR.repo, 'GitHub 原始碼'], [window.QR.film, '影片示範（45 秒）']].forEach(([q, name], k) => {
+      const cx = 960 + (k ? 370 : -370), at = 0.6 + k * 0.2;
+      signs += Rd.plate(cx - SW / 2, SY, SW, SH) + code(q, cx - side / 2, SY + HEAD);
+      html += tx('key wht c', cx, SY + 18, name, at, 'font-size:40px;font-weight:800');
+      html += tx('sm wht c', cx, SY + HEAD + side + 16, q.url.replace('https://', ''), at, 'font-size:25px');
+    });
+    // 影片介紹的網站和前面的模型是兩種算法，要講清楚。年底：網站日曆到 2027-12-31；26 個：平常日的取樣數（都在 web-next/trip.js）
+    html += tx('lab', 1010, 80, '影片中的網站：freeway.tun9i.com', 0.4) + tx('sm', 1010, 134, '可查詢 2027 年底前任何一天的行車時間', 0.4, dim) + tx('sm', 1010, 174, '不用前面的模型，取過去同類日子（如最近 26 個週日）的中位數', 0.4, dim);
+    const BG = window.ART.cover_bg, bgH = (1920 * BG.h) / BG.w, gate = Rd.img('gantry', 130, 262, 1660, Rd.Y - 262, 'bare');
+    D.page({
+      id: 'end', title: '謝謝大家', dur: 2.0, html: G.svg(Rd.img('cover_bg', 0, Rd.Y - 3 - bgH, 1920), 0) + G.svg(gate, 0.3) + G.svg(signs, 0.5) + html,
+      foot: 'GitHub 專案包含資料處理與訓練的程式、書面報告和簡報；影片中的手機對話為示意，路線與時間由網站程式實際計算',
+      short: '專案的原始碼和 45 秒的影片示範，都可以掃描畫面上的 QR code 開啟。影片裡的網站可以查 2027 年底前的任何一天，取的是過去同類日子的中位數。',
     });
   }
 })();

@@ -1,7 +1,7 @@
 """原始程式碼壓縮檔（交件用）：程式、套件版本、說明、手動整理的颱風日清單、報告用的數字。
 
 用 Python zipfile 壓縮，中文檔名存成 UTF-8（Windows 解壓縮不會亂碼）。不含資料（2 GB 以上，可用 s1_etl.py 重新下載）。
-用法：python -I pipeline/w3_package.py   → report/連假返鄉幾點出門最不塞_原始程式碼.zip
+用法：python -I pipeline/w3_package.py   → report/走國道幾點出門最不塞_原始程式碼.zip
 """
 import sys
 import zipfile
@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 
-TOP = "連假返鄉幾點出門最不塞"
+TOP = "走國道幾點出門最不塞"
 
 
 def files():

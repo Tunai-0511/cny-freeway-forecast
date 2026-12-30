@@ -27,9 +27,9 @@
     const [road, od] = r.name.split(' ');   // 「國1」「台中→五股」
     const dir = r.corridor.split('_')[1] === 'TPE' ? '南下' : '北上';   // 從台北端（TPE：五股、土城、南港）出發的是南下
     let html = '';
-    html += tx('h1', 120, 230, '連假返鄉，', 0, 'font-size:132px');
+    html += tx('h1', 120, 230, '走國道，', 0, 'font-size:132px');
     html += tx('h1', 120, 390, '幾點出門最不塞？', 0.15, 'font-size:132px');
-    html += tx('p', 124, 590, '用高速公路 ETC 門架的紀錄，預測春節幾點出門要開多久', 0.4, 'font-size:40px;white-space:nowrap');
+    html += tx('p', 124, 572, '以連假返鄉為例，用高速公路 ETC 門架的紀錄，<br>預測春節幾點出門要開多久', 0.4, 'font-size:40px;white-space:nowrap');
     html += tx('p', 124, 760, '資料科學期末報告　2026 年 12 月', 0.6, 'font-size:30px;color:var(--ink2)');
     const A = window.AUTHOR || {}, fill = (v) => (v ? v : '<span style="background:#f4c95a">（請填寫）</span>');
     html += tx('p', 124, 820, `姓名：${fill(A.name)}　學號：${fill(A.id)}`, 0.6, 'font-size:30px;color:var(--ink2)');
@@ -39,8 +39,8 @@
     html += tx('led', CX + 40, CY + 216, `${r.worst_hour}時出發　約${Math.round(r.worst_tt)}分`, 1.3, 'font-size:48px');
     D.page({
       id: 'cover', name: '封面', dur: 1.8, html,
-      short: `大家好，我們的題目是「連假返鄉，幾點出門最不塞」：用高速公路 ETC 門架的紀錄，預測 ${yr} 年春節幾點出門要開多久。`,
-      notes: '大家好，我們的題目是「連假返鄉，幾點出門最不塞」。我們用高速公路 ETC 門架的紀錄，預測春節期間每條返鄉路線、每一天、每個時間出門要開多久，再挑出最快的出門時間。'
+      short: `大家好，我們的題目是「走國道，幾點出門最不塞」：用高速公路 ETC 門架的紀錄，預測 ${yr} 年春節幾點出門要開多久。`,
+      notes: '大家好，我們的題目是「走國道，幾點出門最不塞」。我們以連假返鄉為例，用高速公路 ETC 門架的紀錄，預測春節期間每條返鄉路線、每一天、每個時間出門要開多久，再挑出最快的出門時間。'
         + `右邊這塊看板，就是最後答案的樣子：${yr} 年春節${r.day_label}，走${say(r.name)}，${clock(r.best_hour)}出發大約 ${Math.round(r.best_tt)} 分鐘，${clock(r.worst_hour)}出發要 ${Math.round(r.worst_tt)} 分鐘。`,
       draw(t) { K.cms(CX, CY, CW, CH, { reveal: K.at(t, 0.7, 0.4), postH: 120, seed: 21 }); },
     });

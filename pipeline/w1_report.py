@@ -4,7 +4,7 @@ numbers.json 沒有的少數數字直接讀檔，例如成本的原始秒數、�
 6.7 節的分裂次數與 SHAP（results/params/ 的 CSV）。
 
 封面的姓名、學號讀 deck/author.js；空著的話顯示黃底「（請填寫）」。
-用法：python -I pipeline/w1_report.py   → report/連假返鄉幾點出門最不塞_期末報告.docx
+用法：python -I pipeline/w1_report.py   → report/走國道幾點出門最不塞_期末報告.docx
 """
 import datetime as dt
 import json
@@ -687,8 +687,8 @@ def cover(r):
     for _ in range(5):
         r.doc.add_paragraph()
     r.p("資料科學期末報告", indent=False, align="center", size=14)
-    r.p("**連假返鄉，幾點出門最不塞？**", indent=False, align="center", size=26, after=6)
-    r.p("用高速公路 ETC 門架資料預測連假每個出發時刻的行車時間", indent=False, align="center", size=14, after=60)
+    r.p("**走國道，幾點出門最不塞？**", indent=False, align="center", size=26, after=6)
+    r.p("以連假返鄉為例，用 ETC 門架資料預測 2027 年春節各時段的行車時間", indent=False, align="center", size=14, after=60)
     for _ in range(4):
         r.doc.add_paragraph()
     r.p("課程：資料科學", indent=False, align="center", size=13)
@@ -3599,7 +3599,7 @@ def main():
     bad = format_issues(r.doc)
     if bad:
         raise SystemExit("報告裡的寫法前後不一：\n" + "\n".join(bad))
-    path = OUT / "連假返鄉幾點出門最不塞_期末報告.docx"
+    path = OUT / "走國道幾點出門最不塞_期末報告.docx"
     r.doc.save(path)
     pages = head_pages(path, heads)                                   # 先量每個標題在第幾頁，再填回目錄
     if pages:
