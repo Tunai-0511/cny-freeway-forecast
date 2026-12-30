@@ -276,7 +276,7 @@
       id: 'log', title: '對數轉換與標準化', dur: 2.0, html: G.svg(svg, 0.4) + html,
       foot: `${SRC}；分布圖為 ${Q.until.slice(0, 4)} 年底以前連假日間 ${fmt(Q.n)} 筆，縱軸為占樣本的比例；最小最大縮放＝將數值換算到 0～1`,
       short: `路線有長有短，不塞車時最短 ${R(Math.min(...ffs))} 分鐘、最長 ${R(Math.max(...ffs))} 分鐘，不能直接比分鐘數，所以先換成「不塞車時的幾倍」。例如台中到五股，不塞車要 ${R(EX.ff)} 分鐘，初四${D.clock(EX.hour)}開了 ${R(e1.tt)} 分鐘，就是 ${e1.ratio.toFixed(2)} 倍。`
-        + `再取對數，偏態係數從 ${Q.ratio.skew.toFixed(1)} 降到 ${Q.log.skew.toFixed(1)}，減少極端值的影響。日曆特徵有的是天數、有的只有 0 和 1，要先標準化、統一單位，KNN 的驗證誤差從 ${none.toFixed(2)} 降到 ${std.toFixed(2)} 分鐘。`,
+        + `左邊灰色的圖是連假各時段的倍數：${binShare(0, CR)}% 的時段不到 ${CR} 倍，都集中在左側；超過 ${JR} 倍的只有 ${binShare(JR, 99)}%，在右側拉出很長的尾巴。模型訓練時容易受這些少數的極端值影響，所以再取對數，就是綠色這張圖：右側的差距縮小了，偏態係數從 ${Q.ratio.skew.toFixed(1)} 降到 ${Q.log.skew.toFixed(1)}，越接近 0 表示越對稱。`,
     });
   }
 
