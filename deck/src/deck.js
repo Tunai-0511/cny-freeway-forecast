@@ -12,7 +12,7 @@
   if (D.short) { K.C.paper = '#ffffff'; document.documentElement.classList.add('v5'); }
   D.add = (s) => D.slides.push(Object.assign({ dur: 2.5, html: '', draw() {} }, s));
 
-  D.SECS = D.short ? ['', '問題', '資料前處理', '模型訓練與評估', '預測與建議'] : ['', '做什麼', '資料來源', '模型訓練', '視覺化圖表', '結論'];
+  D.SECS = D.short ? ['', '問題', '資料前處理', '模型訓練與評估', '成果展示'] : ['', '做什麼', '資料來源', '模型訓練', '視覺化圖表', '結論'];
   /** 整份簡報的段落與頁序只在這裡定：parts＝[[段落, [頁 id…]], …]；每頁的段落（右上角指示牌）由這裡決定，沒列到的頁不播 */
   D.flow = function (parts) {
     const byId = new Map(D.slides.map((s) => [s.id, s])), out = [];

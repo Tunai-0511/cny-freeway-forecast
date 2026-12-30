@@ -7,6 +7,7 @@
 
   M1b 分時段 Ridge：正則化強度 alpha（越大越簡單）
   M2 KNN：鄰居數 K（越小越複雜；K＝1 就是照抄最像的那一天）
+  M3 k-means：分群數 K（越大越複雜；其餘設定固定在選定的那一組）
   M4 LightGBM：樹的棵數、每棵樹的葉子數
 另外：
   - LightGBM 換亂數種子的差距（驗證期差零點零幾分是不是雜訊）
@@ -15,7 +16,7 @@ M5 LSTM、M6 混合專家的修正實驗（拿掉 7 個「認得是哪一次連�
 在各自程式的 fixcheck 模式（python -I pipeline/m5_lstm.py fixcheck、python -I pipeline/m6_moe.py fixcheck），
 結果在 results/params/M5_lstm_fixcheck.json、M6_moe_fixcheck.json。
 
-輸出 results/eval/fitcheck.json。用法：python -I pipeline/e2_fitcheck.py
+輸出 results/eval/fitcheck.json。用法：python -I pipeline/e2_fitcheck.py（全部）｜ python -I pipeline/e2_fitcheck.py kmeans（只重算 k-means 那一段，其餘沿用）
 """
 import json
 import sys
@@ -40,6 +41,7 @@ PARAMS = RESULTS / "params"
 COLS = ["corridor", "t", "date", "hour", "hol_ref", "y", "tt", "ff", "usable"]
 RIDGE_A = [1, 3, 10, 30, 100, 300, 1000]
 KNN_K = [1, 2, 3, 5, 8, 12, 20, 30]
+KM_K = [2, 3, 4, 5, 6, 8, 10, 12]          # 和 m3_kmeans.tune 試過的群數一樣
 M4_NS = [15, 30, 60, 90, 150, 210, 300, 450, 600, 900, 1200, 1800]
 M4_LEAVES = [4, 7, 15, 31, 63, 127]
 M4_SEEDS = [42, 43, 44, 45, 46]
@@ -122,6 +124,26 @@ def simple_models(folds):
     return ({"param": "alpha", "cfg": {k: rb[k] for k in ("scope", "keys")}, "rows": curve(ridge, RIDGE_A, rb["alpha"])},
             {"param": "k", "cfg": {k: kb[k] for k in ("scaling", "weights", "scope")}, "rows": curve(knn, KNN_K, kb["k"]),
              "train_note": "訓練誤差把自己那一天從鄰居裡拿掉"})
+
+
+def kmeans_curve(folds):
+    """M3 的分群數 K：分群範圍、分類器設定固定在選定的那一組，只轉 K。"""
+    kb = json.loads((PARAMS / "M3_kmeans.json").read_text())["best"]
+    acc = {k: {"valid": [], "train": []} for k in KM_K}
+    for f in folds:
+        t0 = time.time()
+        train, test = bt.fold_data(f)
+        trw = train_window(train)
+        for k in KM_K:
+            m = m3.KMeansRegime(k=k, scope=kb["scope"], C=kb["C"], by=kb["by"], soft=kb["soft"])
+            m.fit(train)
+            acc[k]["valid"].append(frame(test, m.predict(test), f["holiday"]))
+            acc[k]["train"].append(frame(trw, m.predict(trw), f["holiday"]))
+        print(f"  {f['holiday']}：k-means 完成（{time.time() - t0:.0f}s）", flush=True)
+    rows = curve(acc, KM_K, kb["k"])
+    pub = float(bt.score(bt.load_pred("M3_kmeans", "valid"))["mae"])
+    assert abs(pub - next(r["valid"] for r in rows if r["selected"])) < 0.01     # 和正式的驗證期預測一致
+    return {"param": "k", "cfg": {x: kb[x] for x in ("scope", "C", "by", "soft")}, "rows": rows}
 
 
 def fixed_models(folds):
@@ -221,12 +243,18 @@ def main():
     t0 = time.time()
     folds = bt.folds("valid")
     assert len(folds) == 6 and all(f["split"] == "valid" for f in folds)
+    if sys.argv[1:] == ["kmeans"]:
+        res = json.loads(OUT.read_text())
+        res["M3_kmeans"] = kmeans_curve(folds)
+        OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+        print("M3_kmeans", [(r["x"], r["train"], r["valid"]) for r in res["M3_kmeans"]["rows"]])
+        return
     ridge, knn = simple_models(folds)
-    res = {"note": "只用驗證期 6 個連假；訓練誤差＝每個 fold 訓練資料裡的連假窗口列", "M1b_ridge": ridge, "M2_knn": knn,
+    res = {"note": "只用驗證期 6 個連假；訓練誤差＝每個 fold 訓練資料裡的連假窗口列", "M1b_ridge": ridge, "M2_knn": knn, "M3_kmeans": kmeans_curve(folds),
            "fixed": fixed_models(folds), "M4_lgbm": lgbm_checks(), "selection": selection_stability()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str))
-    for k in ("M1b_ridge", "M2_knn"):
+    for k in ("M1b_ridge", "M2_knn", "M3_kmeans"):
         print(k, [(r["x"], r["train"], r["valid"]) for r in res[k]["rows"]])
     print("固定設定", {m: (v["train"], v.get("train_loho"), v["valid"]) for m, v in res["fixed"].items()})
     print("M4 棵數", [(r["x"], r["train"], r["valid"]) for r in res["M4_lgbm"]["trees"]])

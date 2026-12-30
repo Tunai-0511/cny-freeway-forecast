@@ -19,7 +19,7 @@
   // 「壅塞」全簡報只有這一種定義：行車時間是不塞車時的幾倍。第 2 頁的時速也由它換算
   const CR = N.design.congest_ratio, JR = 2;
   const byRatio = (r) => (r < CR ? 'ok' : r < JR ? 'slow' : 'jam');
-  // 返鄉＝南下（連假第一天）、回程＝北上（預測最塞那天）；封面和答案頁用同一組
+  // 返鄉＝南下（連假第一天）、回程＝北上（預測最塞那天）；封面用
   const GO = N.forecast.reco.find((x) => x.corridor === 'N1_TPE_TXG' && x.date === N.calendar.cny_2027.start);
   const BACK = N.forecast.reco.filter((x) => x.corridor === 'N1_TXG_TPE').reduce((a, b) => (b.worst_tt > a.worst_tt ? b : a));
   const ttAt = (r, h) => N.hourly2027[r.corridor][r.date].tt[h];
@@ -37,7 +37,7 @@
 
   // ============================================================ 1 封面：同一條路，早上 6 點和上午 11 點
   {
-    const r = GO, bh = BACK.best_hour;   // 早上那個整點和答案頁同一個
+    const r = GO, bh = BACK.best_hour;   // 早上比較的整點：回程那天預測最快的鐘點
     const A = window.AUTHOR || {}, fill = (v) => (v ? v : '<span style="background:#f4c95a">（請填寫）</span>');
     // 透視：所有縱向的線收到同一個消失點；s＝1 是畫面底、越遠越小
     const VX = 1110, H = 694, X = (xb, s) => VX + (xb - VX) * s, Y = (s) => H + (1080 - H) * s, FAR = 0.035;
@@ -318,7 +318,6 @@
     html += tx('sm', LX + 420, 644, '相關係數 r 介於 −1 與 1，越接近 1，', 1.2) + tx('sm', LX + 420, 682, '兩年同增同減的程度越高', 1.2);
     html += tx('p', LX, 746, '<b style="font-weight:800">解讀</b>　返鄉與收假的日期固定，出門時間也相近', 1.3, 'font-size:30px');
     html += tx('p', LX, 796, '<b style="font-weight:800">應用</b>　將歷年同時段的中位數作為模型特徵', 1.4, 'font-size:30px');
-    html += tx('p', LX, 846, '<b style="font-weight:800">限制</b>　相關性不代表因果關係', 1.5, 'font-size:30px');
     D.page({
       id: 'eda-pct', title: '前後兩年同時段的相關分析', dur: 2.0, html: G.svg(svg, 0.4) + G.svg(dots, 0.6) + G.svg(cut + mark, 0.9) + html,
       foot: `${FO.until.slice(0, 4)} 年底以前的資料，圖上隨機抽樣 ${fmt(Q.dots.length)} 個；同一時段＝同路線、同連假的同一天、同一小時；壅塞＝不塞車時的 ${CR} 倍以上；x、y 為兩年的倍數取對數`,
@@ -400,7 +399,7 @@
     NAMED.forEach((m) => { if (!m.ok(m.x) || (m.share && m.share(m.x) < 0.5)) console.error(`分群頁：「${m.nm}」和資料不符，名稱要改`); });
     KMN = Object.fromEntries(NAMED.map((m) => [m.x.k, { nm: m.nm, col: m.col }]));
     const col = Object.fromEntries(NAMED.map((m) => [m.x.k, m.col])), GREY = '#b9c1be', rest = Q.n - NAMED.reduce((q, m) => q + m.x.n, 0);
-    const ks = Object.entries(Q.mae_by_k).map(([k, v]) => [+k, v]), best = ks.reduce((p, q) => (q[1] < p[1] ? q : p));
+    const ks = N.fitcheck.M3_kmeans.rows.map((x) => [x.x, x.valid]), best = ks.reduce((p, q) => (q[1] < p[1] ? q : p));
     if (best[0] !== Q.k) console.error('分群頁：驗證誤差最低的群數不是採用的群數');
     let svg = '', html = sub(`每一天以 24 個整點的行車時間表示，歸入距離最近的群中心，中心再移到該群的平均，重複至穩定`);
     html += fx(LX, 244, `min Σ${sb('k')} Σ${sb('x∈C<sub style="font-size:.8em">k</sub>')} ${NB} x − μ${sb('k')} ${NB}<sup style="font-size:.62em;line-height:0">2</sup>`, 0.3, 44);
@@ -442,14 +441,27 @@
     });
   }
 
+  // 五種模型各自的平均絕對誤差：驗證（選設定用）和測試（評估用），公式頁和各模型頁共用。vMin、tMin＝五種裡最低，vMax、tMax＝最高
+  const M5 = { B1_lookup: '查表法', M1b_ridge: '複迴歸', M2_knn: 'KNN', M3_kmeans: 'k-means', M4_lgbm: 'LightGBM' }, nF = (k) => DD.folds.filter((f) => f.split === k).length;
+  const MAE5 = (id) => {
+    const col = (k) => Object.keys(M5).map((m) => N.eval[k].find((x) => x.model === m).mae), v = col('scores_valid'), t = col('scores_test'), i = Object.keys(M5).indexOf(id);
+    return { valid: v[i], test: t[i], vMin: v[i] === Math.min(...v), tMin: t[i] === Math.min(...t), vMax: v[i] === Math.max(...v), tMax: t[i] === Math.max(...t) };
+  };
+  const LOW = (k) => Object.keys(M5).filter((m) => MAE5(m)[k]).map((m) => M5[m]).join();
+  const errRow = (id) => {
+    const e = MAE5(id), say = (a, b, w) => (a && b ? `，都是五種模型中最${w}` : a ? `；驗證誤差是五種模型中最${w}` : b ? `；測試誤差是五種模型中最${w}` : '');
+    return ['誤差', `平均絕對誤差：驗證資料 ${e.valid.toFixed(2)} 分鐘，測試資料 ${e.test.toFixed(2)} 分鐘${say(e.vMin, e.tMin, '低') || say(e.vMax, e.tMax, '高')}`];
+  };
+
   // ============================================================ 8 五種預測模型的公式
   {
     const V8 = DD.vote, got = (m) => V8.members.find((x) => x.model === m).tt, P5 = N.params, rb = P5.M1b_ridge.best, kb = P5.M2_knn.best, cb = P5.M3_kmeans.best, lc = P5.M4_lgbm.final_cfg;
     if (!(kb.weights === 'distance' && kb.scaling === 'standard' && cb.soft && cb.k === PREP.kmeans.k && lc.variant === 'resid')) console.error('公式頁：模型的設定變了，公式要改');
     let svg = '', html = sub('模型預測的 y 是「不塞車時的幾倍」取對數後的值，預測完再換算回分鐘');
     html += fx(LX, 248, `y = ln(T ÷ ${T0})`, 0.3, 42) + tx('p', LX + 330, 254, '換算回分鐘', 0.3, dim) + fx(LX + 520, 248, `${TH} = ${T0} · e<sup style="font-size:.66em;line-height:0">ŷ</sup>`, 0.3, 42) + note(LX + 780, 262, `T：行車時間；${T0}：自由流，不塞車時的行車時間`, 0.3);
-    const XF = 370, XN = 790, XS = 1500, YH = 316, Y0 = 376, RH = 106, sq = '<sup style="font-size:.62em;line-height:0">2</sup>';
+    const XF = 330, XN = 700, XS = 1352, XV = 1478, XT = 1592, YH = 316, Y0 = 376, RH = 106, sq = '<sup style="font-size:.62em;line-height:0">2</sup>';
     html += tx('sm', LX, YH, '模型', 0.5, dim) + tx('sm', XF, YH, '預測公式', 0.5, dim) + tx('sm', XN, YH, '符號說明', 0.5, dim) + tx('sm', XS, YH, '設定', 0.5, RT + dim)
+      + tx('sm', XV, YH, '驗證誤差', 0.5, RT + dim) + tx('sm', XT, YH, '測試誤差', 0.5, RT + dim)
       + tx('sm', RX, YH - 36, `範例：初二 10 時`, 0.5, RT + 'font-weight:800').replace('初二 10', `${V8.day_label} ${V8.hour}`) + tx('sm', RX, YH, rn(corr(V8.code).name), 0.5, RT + dim);
     svg += G.line(LX, Y0 - 14, RX, Y0 - 14, { w: 3 });
     [['查表法', '歷史中位數', [`ŷ = median { y${sb('i')} }`], [`y${sb('i')}：往年同路線、同假期位置、同一小時的 y`, '假期位置：例如初四、連假前一天'], '無', 'B1_lookup'],
@@ -463,14 +475,16 @@
       if (f.length === 2) html += fx(XF, y - 1, f[0], at, 36) + fx(XF, y + 46, f[1], at, 32);
       else html += fx(XF, y + (/display:block/.test(f[0]) ? 2 : 24), f[0], at, /display:block/.test(f[0]) ? 34 : 38);
       nt.forEach((s, j) => { html += tx('sm', XN, y + 8 + j * 40, s, at, 'font-size:25px'); });
-      html += tx('p', XS, y + 24, set, at, RT) + tx('p', RX, y + 24, `${got(id).toFixed(1)} 分`, at + 0.1, RT + 'font-weight:800');
+      const e = MAE5(id);
+      html += tx('p', XS, y + 24, set, at, RT) + [[XV, e.valid, e.vMin], [XT, e.test, e.tMin]].map(([x, v, b]) => tx('p', x, y + 24, v.toFixed(2), at + 0.1, RT + (b ? 'font-weight:800;color:var(--red)' : 'font-weight:700'))).join('') + tx('p', RX, y + 24, `${got(id).toFixed(1)} 分`, at + 0.1, RT + 'font-weight:800');
       if (i < 4) svg += G.line(LX, y + RH - 11, RX, y + RH - 11, { stroke: K.C.band, w: 1.5 });
     });
     D.page({
       id: 'formulas', title: '五種預測模型的公式', dur: 2.2, html: G.svg(svg, 0.4) + html,
-      foot: `範例為 ${FY} 年春節；設定由驗證誤差選出；標準化＝將各特徵統一單位；複迴歸為每條路線、每小時各一條方程式，共 ${T.corridors.length * 24} 條；查表法和複迴歸各有多個版本，列出主要的一種`,
+      foot: `誤差：平均絕對誤差（分鐘），紅字為最低；驗證 ${nF('valid')} 個連假用於選設定，測試 ${nF('test')} 個連假用於評估；標準化：將各特徵統一單位；範例為 ${FY} 年春節；查表法、複迴歸列出主要版本`,
       short: `接下來說明五種預測模型，公式都列在這張表。每個模型預測的 y，就是前面說的「不塞車時的幾倍」取對數後的值，預測完再換算回分鐘。`
-        + `後面用同一個範例，${V8.day_label}${D.clock(V8.hour)}、五股到台中，逐一說明每個模型怎麼算。`,
+        + `後面用同一個範例，${V8.day_label}${D.clock(V8.hour)}、五股到台中，逐一說明每個模型怎麼算。`
+        + `表格也列出每個模型的平均絕對誤差：驗證資料上最低的是 ${LOW('vMin')}，測試資料上最低的是 ${LOW('tMin')}。`.replace(/是 (?=[一-龥])/g, '是'),
     });
   }
 
@@ -479,7 +493,7 @@
   const ST = DD.steps, SA = ST.hour, CNM = rn(corr(ST.code).name), EXN = `${FY} 年春節${ST.day_label} ${SA} 時，${CNM}`, m1 = (v) => v.toFixed(1);
   if (ST.date !== DD.vote.date || ST.hour !== DD.vote.hour || ST.code !== DD.vote.code) console.error('模型頁：範例和加權平均頁不是同一格');
   const posOf = (k) => { const v = +k.replace('cny', ''); return v < 0 ? (v === -1 ? '除夕' : '小年夜') : '初' + '一二三四五六七八'[v]; };
-  const YB3 = 806;   // 下面三行：範例、解讀、限制
+  const YB3 = 806;   // 下面三行：範例、解讀、誤差（模型的限制不放在畫面上，寫在書面報告）
   const three = (rows) => rows.map(([k, v], i) => tx('p', LX, YB3 + i * 46, `<b style="font-weight:800">${k}</b>　${v}`, 1.3 + i * 0.15, 'font-size:29px')).join('');
   // 24 小時曲線：lines＝[{v, col, w, op}]，直線標出範例的時刻
   const day24 = (X0, X1, Y0, Y1, lines, at) => {
@@ -514,7 +528,7 @@
     });
     html += three([['範例', `${EXN}，預測為 ${E(m1(mid.x))} 分鐘`],
       ['解讀', `春節的國曆日期每年不同；改以農曆對齊後，驗證誤差由 ${sv('B1_lookup_naive').toFixed(2)} 分降為 ${sv('B1_lookup').toFixed(2)} 分`],
-      ['限制', `每個時段只有 ${L.length} 筆往年紀錄，且未考慮當天是星期幾`]]);
+      errRow('B1_lookup')]);
     D.page({
       id: 'm-lookup', title: '以查表法預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
       foot: '取對數前先換成不塞車時的幾倍，圖中已換算為分鐘；系統另採用兩種查表版本：以連假的第幾天對齊，以及依近期壅塞水準調整',
@@ -554,7 +568,7 @@
     A.forEach(([a, v]) => { html += tx('sm c', px(a) + (a === 100 ? 6 : 0), py(v) + (a === best.alpha || a === 100 ? 18 : -46), v.toFixed(2), 0.9, `font-weight:800;${a === best.alpha ? 'color:var(--red)' : ''}`); });
     html += three([['範例', `${EXN}：T${sb('0')} · e<sup style="font-size:.66em;line-height:0">ŷ</sup> ＝ ${m1(ST.ff)} × e<sup style="font-size:.66em;line-height:0">${f3(tot)}</sup> ＝ ${E(m1(ST.ff * Math.exp(Q.y)))} 分鐘`],
       ['解讀', `「${ST.day_label}」這個特徵的影響最大；α ＝ ${best.alpha} 時驗證誤差最低，因此採用`],
-      ['限制', '各特徵的影響只能相加，無法自動學習特徵之間的搭配']]);
+      errRow('M1b_ridge')]);
     if (Math.abs(ST.ff * Math.exp(tot) - ST.ff * Math.exp(Q.y)) > 0.06) console.error('複迴歸頁：照畫面的數字算不出範例的分鐘數');
     D.page({
       id: 'm-ridge', title: '以複迴歸預測行車時間', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(c2, 0.9) + html,
@@ -584,10 +598,9 @@
       html += tx('sm', X[0], y + 1, d.date.replace(/-0?/g, '/'), at, b) + tx('sm', X[1], y + 1, `${posOf(d.pos)}（週${W[d.weekday - 1]}）`, at, b) + tx('sm', X[2], y + 1, d.d.toFixed(2), at, RT + b)
         + tx('sm', X[3] + bw(d.w) + 10, y + 1, pc0(d.w), at, b) + tx('sm', X[4], y + 1, `${m1(d.tt[SA])} 分`, at, RT + b);
     });
-    const k0 = Q.k[0], k1 = Q.k[Q.k.length - 1];
     html += three([['範例', `${EXN}，加權平均為 ${E(m1(ST.ff * Math.exp(Q.y)))} 分鐘`],
       ['解讀', `最相似的是 ${a.date.slice(0, 4)} 年${posOf(a.pos)}，兩天同為週${W[a.weekday - 1]}，權重占 ${pc0(a.w)}`],
-      ['設定', `K ＝ ${best.k} 時驗證誤差 ${best.mae.toFixed(2)} 分最低；K ＝ ${k0[0]} 時 ${k0[1].toFixed(2)} 分，K ＝ ${k1[0]} 時 ${k1[1].toFixed(2)} 分`]]);
+      errRow('M2_knn')]);
     D.page({
       id: 'm-knn', title: '以 KNN 預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
       foot: `KNN：K 個最近鄰居；特徵包含星期、假期位置、連假長度等 ${Q.n_feat} 項；加權平均在取對數後計算，再換算回分鐘；相似日限同一條路線`,
@@ -621,7 +634,7 @@
     });
     html += three([['範例', `${EXN}，加權後為 ${E(m1(me))} 分鐘`],
       ['解讀', `機率最高的是「${CN[L[0].k].nm}」，「${CN[3].nm}」只有 ${pc0(hol.p)}，因此低於其他四種模型的 ${R(Math.min(...others))}～${R(Math.max(...others))} 分`],
-      ['限制', `「${CN[3].nm}」在這條路線的訓練資料中只有 ${nH} 天，邏輯斯迴歸可學習的例子較少`]]);
+      errRow('M3_kmeans')]);
     D.page({
       id: 'm-kmeans', title: '以 k-means 分群結果預測行車時間', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(K1.c, 0.7) + html + lg.html,
       foot: `各群的平均為${CNM}的資料；加權在取對數後計算，圖表已換算為分鐘；南下、北上各訓練一個邏輯斯迴歸；線越粗表示機率越高`,
@@ -659,8 +672,8 @@
     html += tx('lab', 950, 332, '範例的預測值隨樹的數量變化', 0.6) + note(1420, 338, '縱軸：分鐘', 0.6) + ya.html + G.xTicks({ ticks: [0, 50, 100, 200, 300], px, y: 744, fmt: (v) => `${v} 棵`, at: 0.6 });
     html += tx('sm', px(0) + 20, py(tt[0]) - 14, `F${sb('0')} ＝ ${m1(tt[0])} 分`, 1.0, 'font-weight:800') + tx('sm', px(n), py(last) + 20, `${m1(last)} 分`, 1.3, RT + 'font-weight:800;color:var(--red)');
     html += three([['範例', `${EXN}：由 ${m1(tt[0])} 分修正為 ${E(m1(last))} 分鐘`],
-      ['解讀', `前 50 棵樹的修正最多，由 ${m1(tt[0])} 分增加到 ${m1(t50)} 分，之後只做小幅調整`],
-      ['優點', '決策樹依序判斷多個條件，可以學習特徵之間的搭配，例如「春節」與「路線」']]);
+      ['解讀', `前 50 棵樹的修正最多，之後只做小幅調整；決策樹可以學習特徵之間的搭配，例如「春節」與「路線」`],
+      errRow('M4_lgbm')]);
     D.page({
       id: 'm-lgbm', title: '以 LightGBM 預測行車時間', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(c2, 0.9) + html,
       foot: `F 為取對數後的值，圖中已換算為分鐘；F${sb('0')} 採用依近期壅塞水準調整的查表版本，因此與查表法的 ${m1(ST.ff * Math.exp(ST.lookup.y))} 分不同；決策樹只畫出範例經過的條件`,
@@ -669,10 +682,10 @@
     });
   }
 
-  // ============================================================ 14 訓練：依時間切分、逐棵修正、過度擬合
+  // ============================================================ 14 訓練：依時間切分、各模型防止過度擬合的做法、訓練與驗證誤差
   {
     const Rw = DD.train_rows, cfg = N.params.M4_lgbm.final_cfg;
-    const tr = N.fitcheck.M4_lgbm.trees, sel = tr.find((r) => r.selected), last = tr[tr.length - 1];
+    const tr = N.fitcheck.M4_lgbm.trees, sel = tr.find((r) => r.selected);
     if (cfg.n_estimators !== sel.x || cfg.objective !== 'huber' || cfg.variant !== 'resid') console.error('訓練頁：LightGBM 的設定變了，公式和說明要改');
     // 左上：資料切分。一格一個連假，依時間先後排，格數就是比例（照日期畫的話，相鄰的連假會疊在一起數不出來）
     const F = [...DD.folds].sort((a, b) => a.win_start.localeCompare(b.win_start)), X0a = LX, X1a = 800, by = (k) => F.filter((f) => f.split === k), TL = 410, CW = (X1a - X0a) / F.length;
@@ -690,40 +703,45 @@
     [...new Set(F.map((f) => f.holiday.slice(0, 4)))].forEach((y) => { const L = F.filter((f) => f.holiday.slice(0, 4) === y), x = X0a + F.indexOf(L[0]) * CW; svg += G.line(x + 3, TL + 8, x + L.length * CW - 3, TL + 8, { w: 3 }); html += tx('sm c', x + L.length * CW / 2, TL + 14, y, 0.4, 'font-size:24px'); });
     const ex = by('valid').find((f) => /春節/.test(f.holiday));
     html += tx('sm', LX, TL + 54, `例：驗證 ${ex.holiday.slice(0, 4)} 春節時，訓練資料截至 ${ymd(ex.train_end)}`, 0.7);
-    // 左下：各模型的設定都由驗證誤差決定（LightGBM 的公式在它自己的頁）
+    // 左下：五種模型各自怎麼防止過度擬合
     {
-      const P5 = N.params, rg = (L) => [Math.min(...L), Math.max(...L)].join('～'), kb = Object.keys(P5.M3_kmeans.best_by_k).map(Number), X = [LX, 296, 632, 800];
-      const M = [['查表法', '無', '—', N.eval.scores_valid.find((x) => x.model === 'B1_lookup').mae], ['複迴歸', `α：${rg(ST.ridge.alpha.map((x) => x[0]))}`, P5.M1b_ridge.best.alpha, P5.M1b_ridge.best.mae], ['KNN', `K：${rg(ST.knn.k.map((x) => x[0]))}`, P5.M2_knn.best.k, P5.M2_knn.best.mae],
-        ['k-means', `分群數 K：${rg(kb)}`, P5.M3_kmeans.best.k, P5.M3_kmeans.best.mae], ['LightGBM', `棵數：${rg(tr.map((x) => x.x))}`, sel.x, sel.valid]];
-      html += tx('lab', LX, 524, '各模型的設定', 0.8) + note(LX + 220, 528, '取驗證誤差最低者', 0.8);
-      ['模型', '嘗試的範圍', '採用', '驗證誤差'].forEach((t, i) => { html += tx('sm', X[i], 576, t, 0.9, dim + (i > 1 ? RT : '')); });
+      const P5 = N.params, FC4 = N.fitcheck.M4_lgbm.cfg;
+      if (P5.M2_knn.best.k < 2 || FC4.num_leaves !== cfg.num_leaves) console.error('訓練頁：防止過度擬合的說法要改');
+      html += tx('lab', LX, 524, '各模型防止過度擬合的做法', 0.8) + note(LX, 570, '過度擬合：只記住訓練資料，對新資料的預測失準', 0.8);
       svg += G.line(LX, 616, 800, 616, { w: 3 });
-      M.forEach(([a, b, c, e], i) => {
+      [['查表法', '取歷年中位數，降低極端值的影響'], ['複迴歸', `以 α ＝ ${P5.M1b_ridge.best.alpha} 限制係數的大小`], ['KNN', `取 ${P5.M2_knn.best.k} 個相似日平均，不只依據一天`],
+        ['k-means', `只分為 ${P5.M3_kmeans.best.k} 群，避免分群過細`], ['LightGBM', `限制為 ${cfg.n_estimators} 棵樹，每棵最多 ${cfg.num_leaves} 片葉子`]].forEach(([a, b], i) => {
         const y = 628 + i * 57, at = 1.0 + i * 0.1;
-        html += tx('p', X[0], y, a, at, 'font-weight:800;font-size:29px') + tx('p', X[1], y, b, at, 'font-size:29px') + tx('p', X[2], y, String(c), at, RT + 'font-size:29px;font-weight:700') + tx('p', X[3], y, `${e.toFixed(2)} 分`, at, RT + 'font-size:29px');
+        html += tx('p', LX, y, a, at, 'font-weight:800;font-size:29px') + tx('p', 282, y, b, at, 'font-size:29px');
         svg += G.line(LX, y + 48, 800, y + 48, { stroke: K.C.band, w: 1.5 });
       });
     }
-    // 右：樹的數量 × 平均絕對誤差
-    const X0 = 960, X1 = 1774, Y0 = 740, Y1 = 330;
-    const lx = G.lin(Math.log10(tr[0].x), Math.log10(last.x), X0, X1), px = (v) => lx(Math.log10(v)), py = G.lin(3, 6.5, Y0, Y1);
-    const ya = G.yAxis({ x0: X0, x1: X1, ticks: [3, 4, 5, 6], py, at: 0.6, size: 26 });
-    svg += G.rect(px(sel.x), Y1, X1 - px(sel.x), Y0 - Y1, { fill: '#f7dcd7' }) + ya.svg + G.line(X0, Y0, X1, Y0, { w: 3 });
-    const c2 = G.path(tr.map((r) => [px(r.x), py(r.train)]), { stroke: '#7d858b', w: 5, dash: '4 11' })
-      + G.path(tr.map((r) => [px(r.x), py(r.valid)]), { stroke: INK, w: 7 }) + G.dot(px(sel.x), py(sel.valid), 11, { fill: C.jam, stroke: '#ffffff', w: 3 });
-    html += ya.html + G.xTicks({ ticks: [15, 60, 300, 1800], px, y: Y0 + 12, at: 0.6, size: 26 });
-    const val = (r, k, dx, dy, st = '') => tx('sm c', px(r.x) + dx, py(r[k]) + dy, r[k].toFixed(2), 1.2, `font-weight:700;${st}`);
-    html += val(tr[0], 'valid', 38, 12) + val(sel, 'valid', -46, 24, 'color:var(--red)') + val(last, 'valid', -34, -46) + val(last, 'train', -92, -4);
-    html += tx('lab', X0 - 40, 246, '樹的數量與平均絕對誤差', 0.6) + note(X0 - 40, Y1 - 44, '分鐘', 0.6) + tx('sm c', (X0 + X1) / 2, Y0 + 48, '樹的數量', 0.6, dim);
-    html += tx('lab', X0 + 140, py(tr[0].valid) - 62, '驗證誤差（未參與訓練）', 1.1) + tx('lab', X0 + 20, py(4.86), '訓練誤差', 1.1, 'color:#646c72');
-    html += tx('lab', px(sel.x) + 22, Y1 + 14, '過度擬合', 1.3, 'color:var(--red)');
-    html += tx('key', X0 - 40, 836, `取驗證誤差最低的 ${E(sel.x)} 棵`, 1.5);
-    html += note(X0 - 40, 904, '過度擬合：只記住訓練資料，對新資料的預測失準', 1.6);
+    // 右：四種可以調整複雜度的模型，訓練誤差 × 驗證誤差。四張圖都是往右越複雜、縱軸都涵蓋 4.5 分鐘，斜率可以互相比較
+    const FC = N.fitcheck, XR = 880, only = (rows, L) => rows.filter((x) => L.includes(x.x)), PW = 364, PH = 166, SPAN = 4.5;
+    const PN = [['複迴歸', 'α 越小越複雜', only(FC.M1b_ridge.rows, ST.ridge.alpha.map((x) => x[0])).slice().reverse(), true, null],
+      ['KNN', '相似日數 K 越小越複雜', only(FC.M2_knn.rows, ST.knn.k.map((x) => x[0])).slice().reverse(), true, null],
+      ['k-means', '群數 K 越大越複雜', FC.M3_kmeans.rows, false, [2, 4, 6, 8, 10, 12]],
+      ['LightGBM', '樹越多越複雜', tr, true, [15, 60, 300, 1800]]];
+    html += tx('lab', XR, 246, '訓練誤差與驗證誤差', 0.6) + note(XR + 310, 250, '縱軸：平均絕對誤差（分鐘）；往右模型越複雜', 0.6);
+    const lg = G.legend([{ kind: 'line', color: INK, w: 7, label: '驗證誤差' }, { kind: 'dash', color: '#7d858b', w: 5, dash: '4 11', label: '訓練誤差' }, { kind: 'dot', color: C.jam, r: 11, label: '採用的設定' }, { kind: 'band', color: '#f7dcd7', fo: 1, label: '過度擬合' }], XR, 298, 0.7, 24);
+    let c2 = '';
+    PN.forEach(([nm, how, rows, log, ticks], i) => {
+      const X0 = XR + 44 + (i % 2) * 496, X1 = X0 + PW, T = 346 + (i > 1 ? 270 : 0), Y1 = T + 52, Y0 = Y1 + PH, at = 0.8 + i * 0.15, s = rows.find((x) => x.selected), a = rows[0], z = rows[rows.length - 1];
+      const g = log ? Math.log10 : (v) => v, lx = G.lin(g(a.x), g(z.x), X0, X1), px = (v) => lx(g(v)), all = rows.flatMap((x) => [x.valid, x.train]), lo = Math.round(Math.min(...all) + Math.max(...all) - 3.7) / 2, py = G.lin(lo, lo + SPAN, Y0, Y1);
+      if (!s || rows.some((x) => x.valid < s.valid) || !(z.train < s.train && z.valid > s.valid && a.valid > s.valid)) console.error(`訓練頁：${nm} 採用的設定不是驗證誤差最低的，或「再複雜就過度擬合」不成立`);
+      if (Math.min(...all) < lo || Math.max(...all) > lo + SPAN) console.error(`訓練頁：${nm} 的誤差超出圖的範圍`);
+      const ya = G.yAxis({ x0: X0, x1: X1, ticks: [0, 1, 2, 3, 4].map((v) => Math.ceil(lo) + v).filter((v) => v <= lo + SPAN), py, at });
+      svg += G.rect(px(s.x), Y1, X1 - px(s.x), PH, { fill: '#f7dcd7' }) + ya.svg + G.line(X0, Y0, X1, Y0, { w: 3 });
+      c2 += G.path(rows.map((r) => [px(r.x), py(r.train)]), { stroke: '#7d858b', w: 5, dash: '4 11' }) + G.path(rows.map((r) => [px(r.x), py(r.valid)]), { stroke: INK, w: 6 }) + G.dot(px(s.x), py(s.valid), 10, { fill: C.jam, stroke: '#ffffff', w: 3 });
+      html += tx('p', X0 - 44, T - 4, nm, at, 'font-weight:800;font-size:29px') + note(X0 - 44 + (i === 3 ? 154 : i === 1 ? 82 : i === 2 ? 132 : 106), T + 1, how, at) + ya.html + G.xTicks({ ticks: ticks || rows.map((x) => x.x), px, y: Y0 + 8, at });
+      [[a, 30, ''], [s, i === 2 ? -10 : 0, 'color:var(--red);'], [z, i === 2 ? 8 : -20, '']].forEach(([r, dx, st]) => { html += tx('sm c', px(r.x) + dx, py(r.valid) - 44, r.valid.toFixed(2), at + 0.3, `font-weight:800;${st}`); });
+    });
+    html += tx('p', XR, 884, '四種模型都採用驗證誤差最低的設定；再複雜，驗證誤差就會回升', 1.6, 'font-weight:700');
     D.page({
-      id: 'train', title: '模型訓練與過度擬合檢查', dur: 2.2, html: G.svg(svg, 0.4) + G.svg(c2, 0.8) + html,
-      foot: `曲線為 LightGBM 在 ${by('valid').length} 個驗證連假的誤差；LightGBM 採用連假前後的 ${fmt(Rw.win_rows)} 筆樣本；驗證誤差為全部時段的平均絕對誤差`,
-      short: `${known} 個連假依時間先後切分，約${tenth('train')}訓練、${tenth('valid')}驗證、${tenth('test')}測試。每預測一個連假，都只用它約 ${gapM} 個月以前的資料重新訓練，避免用到未來的資訊。各模型的設定都取驗證誤差最低的。LightGBM 的每棵新樹都修正前面累積的誤差；`
-        + `超過 ${sel.x} 棵，驗證誤差開始回升，就是過度擬合，所以取 ${sel.x} 棵。`,
+      id: 'train', title: '模型訓練與過度擬合檢查', dur: 2.2, html: G.svg(svg + lg.svg, 0.4) + G.svg(c2, 0.8) + html + lg.html,
+      foot: `誤差為 ${by('valid').length} 個驗證連假的平均絕對誤差；查表法沒有可調整的設定，因此沒有曲線；KNN 的訓練誤差不計入當天本身；LightGBM 採用連假前後的 ${fmt(Rw.win_rows)} 筆樣本`,
+      short: `${known} 個連假依時間先後切分，約${tenth('train')}訓練、${tenth('valid')}驗證、${tenth('test')}測試。每預測一個連假，都只用它約 ${gapM} 個月以前的資料重新訓練，避免用到未來的資訊。`
+        + `右邊檢查過度擬合，也就是只記住訓練資料。四張圖往右模型越複雜，訓練誤差越來越低，但驗證誤差降到最低點之後會回升，所以每個模型都採用驗證誤差最低的設定。查表法沒有可以調整的設定，取中位數就能降低極端值的影響。`,
     });
   }
 
@@ -820,48 +838,7 @@
     });
   }
 
-  // ============================================================ 17 預測與建議：返鄉、回程各一張 13 天 × 24 小時的圖
-  {
-    const bh = BACK.best_hour, both = GO.calm_hours.filter((h) => BACK.calm_hours.includes(h)), run = D.hourRuns(both).find(([a, b]) => a <= bh && bh <= b);
-    if (!run) console.error('答案頁：返鄉和回程沒有共同的順暢時段，標題要改');
-    // 建議時段只對圖上這兩趟成立：同一條路線找出「建議時段裡就已經壅塞」的日子，寫在下面
-    const jamAt = (d) => { const h = N.hourly2027[GO.corridor][d]; for (let i = run[0]; i <= run[1]; i++) if (h.tt[i] / h.ff >= CR) return i; return -1; };
-    const ex = N.forecast.reco.filter((x) => x.corridor === GO.corridor && jamAt(x.date) >= 0);
-    if (ex.length !== 1) console.error('答案頁：建議時段不適用的日子變了，說法要改', ex.map((x) => x.date).join());
-    const EX = ex[0], exH = jamAt(EX.date), CW = 27.5, CH = 32, Y0 = 378, GX = [276, 1140];
-    let svg = '', cells = '', box = '', html = '';
-    [[GO, '返鄉'], [BACK, '回程']].forEach(([r, name], k) => {
-      const H = N.hourly2027[r.corridor], days = Object.keys(H).sort(), X0 = GX[k], W = CW * 24, at = 0.3 + k * 0.3;
-      const label = Object.fromEntries(N.forecast.reco.filter((q) => q.corridor === r.corridor).map((q) => [q.date, q.day_label.replace(/(\d)天/, ' $1 天')]));
-      svg += Rd.plate(X0, 236, 196, 112);
-      html += tx('p wht', X0 + 24, 246, name, at, 'font-weight:800;font-size:36px') + tx('sm wht', X0 + 24, 298, od(r), at);
-      html += Rd.led(X0 + 210, 236, W - 210, 112, [{ t: `${md(r.date)}${r.day_label}  ${bh}時約${R(H[r.date].tt[bh])}分`, d: 17 }, { t: `${r.worst_hour}時約${R(r.worst_tt)}分`, d: 17 }], { pitch: 2.4, at: at + 0.3, gap: 4 });
-      days.forEach((d, j) => {
-        H[d].tt.forEach((v, i) => { cells += G.rect(X0 + i * CW + 1.2, Y0 + j * CH + 1.2, CW - 2.4, CH - 2.4, { fill: C[byRatio(v / H[d].ff)], rx: 4 }); });
-        html += tx('sm', X0 - 12, Y0 + j * CH + 1, `${md(d)} ${label[d]}`, at, RT + 'font-size:23px;' + (d === r.date ? 'font-weight:800' : ''));
-        if (d === r.date) {
-          box += G.rect(X0 - 3, Y0 + j * CH - 3, W + 6, CH + 6, { fill: 'none', stroke: INK, w: 5, rx: 7 });
-          box += G.rect(X0 + run[0] * CW - 1, Y0 + j * CH - 3, (run[1] - run[0] + 1) * CW + 2, CH + 6, { fill: 'none', stroke: '#ffffff', w: 11, rx: 6 }) + G.rect(X0 + run[0] * CW - 1, Y0 + j * CH - 3, (run[1] - run[0] + 1) * CW + 2, CH + 6, { fill: 'none', stroke: '#1d4fd7', w: 7, rx: 6 });
-        }
-      });
-      [0, 3, 6, 9, 12, 15, 18, 21].forEach((i) => { html += tx('sm c', X0 + (i + 0.5) * CW, Y0 + days.length * CH + 12, `${i} 時`, at, 'font-size:23px'); });
-    });
-    const pk = N.eval.decision_test.find((r) => r.model === DD.texts.final_model).peak_bias;
-    if (!(pk < 0)) console.error('答案頁：尖峰沒有低估，說法要改');
-    const IV = N.eval.intervals[DD.texts.final_model];
-    html += sub(`每格為該日該整點出發的預測行車時間；黑框為上方情報板的日期，藍框為該日的建議時段`);
-    const lg = Rd.levels(LX, 846, [['ok', `順暢（不塞車時的 ${CR} 倍以內）`], ['slow', `壅塞（${CR}～${JR} 倍）`], ['jam', `嚴重壅塞（${JR} 倍以上）`]], 1.0);
-    html += tx('key', LX, 896, `兩趟皆建議 ${E(`${run[0]}～${run[1]}`)} 時出發`, 1.5, 'font-size:42px') + tx('sm', 700, 908, `其他日期不同，例如${EX.day_label}南下 ${exH} 時已壅塞；測試中尖峰平均低估 ${R(-pk)} 分鐘，應預留時間`, 1.6);
-    D.page({
-      id: 'answer-N1_TXG_TPE', title: `${FY} 年春節預測與出發建議`, dur: 2.4, html: G.svg(svg, 0.3) + G.svg(cells, 0.5) + G.svg(box, 0.9) + lg + html,
-      foot: `資料截至 ${ymd(N.design.last_day)}；回程尖峰的預測區間 ${R(BACK.worst_lo)}～${R(BACK.worst_hi)} 分，區間目標涵蓋率 80%、測試結果 ${pc0(IV.coverage)}；其餘 ${T.corridors.length - 2} 條路線見書面報告`,
-      short: `返鄉以${GO.day_label}為例，五股到台中，${D.clock(bh)}約 ${R(ttAt(GO, bh))} 分鐘，${D.clock(GO.worst_hour)}約 ${R(GO.worst_tt)} 分鐘。`
-        + `回程以${BACK.day_label}為例，${D.clock(bh)}約 ${R(BACK.best_tt)} 分鐘，${D.clock(BACK.worst_hour)}約 ${R(BACK.worst_tt)} 分鐘。`
-        + `兩趟都建議 ${run[0]} 到 ${run[1]} 點出發；尖峰平均低估 ${R(-pk)} 分鐘，請預留時間。`,
-    });
-  }
-
-  // ============================================================ 18 結尾：和封面同一座門架，掛兩面指示牌，各一個 QR code
+  // ============================================================ 17 結尾：和封面同一座門架，掛兩面指示牌，各一個 QR code
   {
     const M = 11, QUIET = 4, SW = 620, SH = 612, SY = 330, HEAD = 84;   // M＝一格幾 px；四周留白 4 格是 QR code 的規定，少了會掃不到
     /** 白底深色格；整個碼畫成一條路徑，放大或轉 PDF 才不會在格子之間露出細縫 */

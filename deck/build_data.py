@@ -270,7 +270,6 @@ def prep_figs(n, route="N1_TPE_TXG", n_dots=1600):
                "am": r(np.exp(am[L == j].mean()), 3), "pm": r(np.exp(pm[L == j].mean()), 3), "curve": [r(np.exp(v), 3) for v in R.cent[route][j]]} for j in np.unique(L)]
     km = {"route": route, "k": b["k"], "n_all": len(R.labels), "n": int(m.sum()), "r": r(np.corrcoef(am, pm)[0, 1], 4), "groups": groups, "min_members": m3.MIN_MEMBERS,
           "dots": [[r(np.exp(p), 3), r(np.exp(q_), 3), int(j)] for p, q_, j in zip(am, pm, L)]}
-    km["mae_by_k"] = {int(j): r(v["mae"], 3) for j, v in sorted(n["params"]["M3_kmeans"]["best_by_k"].items(), key=lambda q: int(q[0]))}
     clean["example"] = sample_example(t)
     # 路線之間的相關：r2_detail.py 算好（和報告的圖核對過），報告和簡報用同一份
     routes = json.loads((ROOT / "results" / "detail.json").read_text())["explore"]["routes"]
