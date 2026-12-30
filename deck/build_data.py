@@ -248,11 +248,6 @@ def prep_figs(n, route="N1_TPE_TXG", n_dots=1600):
     ex = {"code": PROBLEM[0], "pos_key": pb["pos_key"], "hour": pb["hour"], "ff": r(pb["ff"], 3),
           "years": [{"date": str(q_["date"]), "tt": r(q_["tt"], 2), "ratio": r(q_["tt"] / q_["ff"], 4), "y": r(q_["y"], 4)} for q_ in two]}
     dist["ff"] = {str(c): r(v, 2) for c, v in sorted(t.group_by(pl.col("corridor").cast(pl.Utf8)).agg(pl.col("ff").first()).iter_rows())}
-    # 標準化的例子：不統一單位時，KNN 的距離有多少來自「距上／下一個假日幾天」這兩欄（各欄變異數的占比）
-    from m2_knn import KNN_COLS
-    fc = json.loads((ROOT / "results" / "detail.json").read_text())["features"]["cols"]
-    far = ("to_next_c", "from_prev_c")
-    dist["scale"] = {"max": fc[far[0]]["max"], "min": fc[far[0]]["min"], "share": r(sum(fc[c]["std"] ** 2 for c in far) / sum(fc[c]["std"] ** 2 for c in KNN_COLS), 4)}
     pair = {"ex": ex, "n": len(x), "r": r(np.corrcoef(x, y)[0, 1], 4), "dots": [[r(np.exp(x[j]), 3), r(np.exp(y[j]), 3)] for j in i]}
     # k-means：和 m3_kmeans.final("forecast") 同一組設定、同一份訓練資料
     b, f = n["params"]["M3_kmeans"]["best"], bt.folds("forecast")[0]

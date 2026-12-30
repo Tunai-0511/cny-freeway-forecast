@@ -15,7 +15,7 @@
     [4, ['part4', 'results', 'accuracy', 'paired', 'pred-actual', 'importance', 'fc-how', 'fc-heat', 'answer-N1_TPE_TXG', 'answer-N1_TXG_TPE', 'fc-cms', 'fc-lastday']],
     [5, ['part5', 'limits', 'conclusion']],
   ];
-  // 5 分鐘版：問題 → 前處理（清理、轉換、相關、分群）→ 訓練、加權、評估 → 網站、影片和原始碼
+  // 5 分鐘版：主題介紹 → 前處理（清理、轉換、相關、分群）→ 訓練、加權、評估 → 網站、影片和原始碼
   const SHORT = [
     [0, ['cover']],
     [1, ['problem']],
